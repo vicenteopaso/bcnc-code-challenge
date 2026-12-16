@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
+import { getSnapshot } from "@/lib/navigation-status";
 import { CatalogProvider } from "@/app/providers/CatalogProvider";
 import type { Podcast } from "@/lib/podcasts/schemas";
 import { HomeView } from "./HomeView";
@@ -96,5 +97,37 @@ describe("HomeView", () => {
     );
     expect(loading.slice(0, 8)).toEqual(Array(8).fill("eager"));
     expect(loading.slice(8)).toEqual(["lazy", "lazy"]);
+  });
+});
+
+// REQ-0008-12
+describe("HomeView loading bar", () => {
+  it("keeps the navigation active while tiles are waiting, and ends it when nothing matches", () => {
+    const { unmount } = renderHome(podcasts);
+    expect(getSnapshot()).toBe(true);
+
+    filterBy("zzz");
+    expect(getSnapshot()).toBe(false);
+
+    unmount();
+  });
+
+  it("ends the navigation when the view unmounts", () => {
+    const { unmount } = renderHome(podcasts);
+    expect(getSnapshot()).toBe(true);
+
+    unmount();
+
+    expect(getSnapshot()).toBe(false);
+  });
+
+  it("marks the page as loading until a tile is revealed, for the stylesheet to read", () => {
+    const { container, unmount } = renderHome(podcasts);
+    expect(container.querySelector("main")).toHaveAttribute("data-loading", "true");
+
+    filterBy("zzz");
+    expect(container.querySelector("main")).toHaveAttribute("data-loading", "false");
+
+    unmount();
   });
 });

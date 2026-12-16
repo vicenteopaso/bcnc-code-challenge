@@ -32,7 +32,7 @@ The challenge requires the top-100 list and each podcast's detail to be stored i
 
 - **Server tier.** Pages call `lib/infra/itunes-client.ts` with `next: { revalidate: 86400 }` and pass the result to client components as `initialData`. A failed server fetch is logged and passes `undefined`.
 - **Client tier.** `useCachedResource` reads `localStorage` first. A fresh entry (age at most one day) is used and nothing is requested. Otherwise it seeds the cache from `initialData`, or, when there is none (the server fetch failed), loads from the browser directly. Entries are `{ fetchedAt, data }`, validated by schema on read; corrupt entries are discarded.
-- **Keys.** `podcaster:top-podcasts:v1` and `podcaster:podcast:<id>:v1`. The `v1` suffix lets a schema change invalidate old entries.
+- **Keys.** `podcaster:top-podcasts:v2` and `podcaster:podcast:<id>:v3`. The version suffix lets a schema or mapping change invalidate old entries; both were bumped when text normalisation was added (SPEC-0008), so entries cached before it, with non-breaking spaces, are ignored.
 - **No proxy.** The browser and server call `itunes.apple.com` directly. `allorigins.win` is not used.
 - **Episode limit.** The lookup requests 200 episodes, the API maximum; the challenge URL's `limit=20` would list fewer than the podcast has. "Episodes: N" shows `trackCount`, which can exceed the rows shown.
 - **Layer.** A new `state` layer, `app/hooks` and `app/providers`, may import domain and infra and must not import UI. Route containers in `app/` compose UI, hooks and providers. `sdd.yaml` and lint enforce it.

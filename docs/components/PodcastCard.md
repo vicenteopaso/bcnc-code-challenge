@@ -5,7 +5,7 @@ One podcast in the home grid: artwork, title and author. Use it for podcast list
 | Field    | Value                                |
 | -------- | ------------------------------------ |
 | Location | `app/components/PodcastCard.tsx`     |
-| Type     | Server-compatible (no client state)  |
+| Type     | Client component (reveal state)      |
 | Status   | stable                               |
 | Spec     | SPEC-0003                            |
 
@@ -36,11 +36,14 @@ One podcast in the home grid: artwork, title and author. Use it for podcast list
 
 ## States
 
-Default, hover (artwork lifts), focus-visible (ring and lift). No disabled or loading state.
+Default, hover (artwork lifts), focus-visible (ring and lift). No disabled state.
+
+**Reveal.** The card is hidden (`data-revealed="false"`, opacity 0, 4px down, space reserved) until it is in the viewport and its artwork has loaded, failed, or 2 seconds have passed; then `lib/reveal-queue.ts` spaces reveals at least 20ms apart (never more than 400ms of delay) and the card rises and fades in over 150ms. The first reveal runs immediately. `onRevealed` reports it once; the home view uses it to end the navigation bar, which is active from the first paint (via `data-loading` on the server-rendered `main`) until the first tile appears. The tiles themselves stay hidden until hydration and their artwork, so a tile never shows without its image. Below-the-fold cards are not scheduled until scrolled to. Without JavaScript (`scripting: none`) and under reduced motion the card shows without movement. See SPEC-0008.
 
 ## Testing
 
 | Level     | File                                  | Covers                                  |
 | --------- | ------------------------------------- | --------------------------------------- |
 | Component | `app/components/PodcastCard.test.tsx` | Link name and href, artwork attributes  |
+| E2E       | `e2e/ui-polish.spec.ts`               | Hidden until artwork loads; timeout     |
 | A11y      | `e2e/views.a11y.ts`                   | axe on the home view                    |

@@ -13,7 +13,7 @@ import { useCachedResource, type CachedResource } from "./use-cached-resource";
 /** The top-100 list, cached in the browser for one day. */
 export function useTopPodcasts(initialData?: Podcast[]): CachedResource<Podcast[]> {
   return useCachedResource({
-    key: "podcaster:top-podcasts:v1",
+    key: "podcaster:top-podcasts:v2",
     schema: podcastListSchema,
     load: fetchTopPodcasts,
     initialData,
@@ -26,7 +26,7 @@ export function usePodcastDetail(
   initialData?: PodcastDetail,
 ): CachedResource<PodcastDetail> {
   return useCachedResource({
-    key: `podcaster:podcast:${podcastId}:v2`,
+    key: `podcaster:podcast:${podcastId}:v3`,
     schema: podcastDetailSchema,
     load: () => fetchPodcastDetail(podcastId),
     initialData,

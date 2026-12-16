@@ -1,4 +1,5 @@
 import { logWarning } from "../error-logging";
+import { normalizeSpaces } from "../text";
 import {
   lookupEpisodeSchema,
   lookupPodcastSchema,
@@ -14,11 +15,11 @@ export function parseTopPodcasts(json: unknown): Podcast[] {
   const { feed } = topPodcastsResponseSchema.parse(json);
   return feed.entry.map((entry) => ({
     id: entry.id.attributes["im:id"],
-    title: entry["im:name"].label,
-    author: entry["im:artist"].label,
+    title: normalizeSpaces(entry["im:name"].label),
+    author: normalizeSpaces(entry["im:artist"].label),
     // The feed lists images smallest first; the last one is the largest.
     image: entry["im:image"].at(-1)?.label ?? "",
-    summary: entry.summary?.label ?? "",
+    summary: normalizeSpaces(entry.summary?.label ?? ""),
   }));
 }
 
@@ -49,10 +50,10 @@ export function parsePodcastDetail(json: unknown, podcastId: string): PodcastDet
     }
     episodes.push({
       id: parsed.data.trackId,
-      title: parsed.data.trackName,
+      title: normalizeSpaces(parsed.data.trackName),
       releaseDate: parsed.data.releaseDate,
       durationMs: parsed.data.trackTimeMillis,
-      description: parsed.data.description ?? "",
+      description: normalizeSpaces(parsed.data.description ?? ""),
       audioUrl: parsed.data.episodeUrl,
     });
   }
@@ -60,8 +61,8 @@ export function parsePodcastDetail(json: unknown, podcastId: string): PodcastDet
   return {
     id: podcastId,
     episodeCount: podcast.data.trackCount,
-    title: podcast.data.collectionName ?? "",
-    author: podcast.data.artistName ?? "",
+    title: normalizeSpaces(podcast.data.collectionName ?? ""),
+    author: normalizeSpaces(podcast.data.artistName ?? ""),
     image: podcast.data.artworkUrl600 ?? "",
     episodes,
   };

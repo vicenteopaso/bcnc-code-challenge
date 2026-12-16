@@ -119,3 +119,37 @@ describe("parsePodcastDetail", () => {
     expect(() => parsePodcastDetail({}, "42")).toThrow();
   });
 });
+
+// REQ-0008-06
+describe("non-breaking spaces from Apple", () => {
+  it("normalizes them in feed text", () => {
+    const [podcast] = parseTopPodcasts(
+      feed([{ ...entry, summary: { label: "EPIC\u00a0Radio\u00a0is\u00a0back" } }]),
+    );
+
+    expect(podcast?.summary).toBe("EPIC Radio is back");
+  });
+
+  it("normalizes them in episode titles and descriptions", () => {
+    const detail = parsePodcastDetail(
+      {
+        results: [
+          { wrapperType: "track", kind: "podcast", trackCount: 1, collectionName: "A\u00a0B" },
+          {
+            wrapperType: "podcastEpisode",
+            trackId: 1,
+            trackName: "One\u00a0Two",
+            releaseDate: "2026-01-01T00:00:00Z",
+            trackTimeMillis: 1000,
+            description: "x\u00a0y",
+            episodeUrl: "https://example.com/a.mp3",
+          },
+        ],
+      },
+      "1",
+    );
+
+    expect(detail.title).toBe("A B");
+    expect(detail.episodes[0]).toMatchObject({ title: "One Two", description: "x y" });
+  });
+});

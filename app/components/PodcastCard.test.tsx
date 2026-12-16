@@ -1,5 +1,5 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { act, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Podcast } from "@/lib/podcasts/schemas";
 import { PodcastCard } from "./PodcastCard";
 
@@ -48,5 +48,123 @@ describe("PodcastCard", () => {
     const { container } = render(<PodcastCard podcast={podcast} eager />);
 
     expect(container.querySelector("img")).toHaveAttribute("loading", "eager");
+  });
+});
+
+// REQ-0008-08
+describe("PodcastCard reveal", () => {
+  let observe: IntersectionObserverCallback | undefined;
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        constructor(callback: IntersectionObserverCallback) {
+          observe = callback;
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+    observe = undefined;
+  });
+
+  const enterView = () =>
+    act(() => {
+      observe?.(
+        [{ isIntersecting: true } as IntersectionObserverEntry],
+        {} as IntersectionObserver,
+      );
+    });
+
+  it("stays hidden until it is in view", () => {
+    const { container } = render(<PodcastCard podcast={podcast} />);
+
+    act(() => {
+      vi.advanceTimersByTime(5000);
+    });
+
+    expect(container.querySelector("article")).toHaveAttribute("data-revealed", "false");
+  });
+
+  it("stays hidden in view until the artwork has loaded, then reveals", () => {
+    const { container } = render(<PodcastCard podcast={podcast} />);
+    enterView();
+    act(() => {
+      vi.advanceTimersByTime(500);
+    });
+    expect(container.querySelector("article")).toHaveAttribute("data-revealed", "false");
+
+    act(() => {
+      container.querySelector("img")?.dispatchEvent(new Event("load"));
+      vi.advanceTimersByTime(700);
+    });
+
+    expect(container.querySelector("article")).toHaveAttribute("data-revealed", "true");
+  });
+
+  it("reveals when the artwork fails to load", () => {
+    const { container } = render(<PodcastCard podcast={podcast} />);
+    enterView();
+
+    act(() => {
+      container.querySelector("img")?.dispatchEvent(new Event("error"));
+      vi.advanceTimersByTime(700);
+    });
+
+    expect(container.querySelector("article")).toHaveAttribute("data-revealed", "true");
+  });
+
+  it("reveals after the timeout when the artwork is very slow", () => {
+    const { container } = render(<PodcastCard podcast={podcast} />);
+    enterView();
+
+    act(() => {
+      vi.advanceTimersByTime(2000 + 700);
+    });
+
+    expect(container.querySelector("article")).toHaveAttribute("data-revealed", "true");
+  });
+
+  it("reveals a card without artwork as soon as it is in view", () => {
+    const { container } = render(<PodcastCard podcast={{ ...podcast, image: "" }} />);
+    enterView();
+
+    act(() => {
+      vi.advanceTimersByTime(700);
+    });
+
+    expect(container.querySelector("article")).toHaveAttribute("data-revealed", "true");
+  });
+
+  it("reveals when IntersectionObserver is unavailable", () => {
+    vi.stubGlobal("IntersectionObserver", undefined);
+    const { container } = render(<PodcastCard podcast={{ ...podcast, image: "" }} />);
+
+    act(() => {
+      vi.advanceTimersByTime(700);
+    });
+
+    expect(container.querySelector("article")).toHaveAttribute("data-revealed", "true");
+  });
+
+  it("reports once when it has been revealed", () => {
+    const onRevealed = vi.fn();
+    const { container } = render(<PodcastCard podcast={podcast} onRevealed={onRevealed} />);
+    enterView();
+    expect(onRevealed).not.toHaveBeenCalled();
+
+    act(() => {
+      container.querySelector("img")?.dispatchEvent(new Event("load"));
+      vi.advanceTimersByTime(700);
+    });
+
+    expect(onRevealed).toHaveBeenCalledTimes(1);
   });
 });

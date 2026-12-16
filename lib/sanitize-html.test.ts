@@ -67,4 +67,9 @@ describe("sanitizeHtml", () => {
     expect(sanitizeHtml("")).toBe("");
     expect(sanitizeHtml("1 < 2 & 3")).toBe("1 &lt; 2 &amp; 3");
   });
+
+  // REQ-0008-06
+  it("turns non-breaking spaces, literal or as an entity, into normal spaces", () => {
+    expect(sanitizeHtml("<p>a\u00a0b&nbsp;c</p>")).toBe("<p>a b c</p>");
+  });
 });

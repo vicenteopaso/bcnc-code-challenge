@@ -4,6 +4,20 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-16
+
+### Added
+
+- UI polish ([SPEC-0008](./docs/specs/0008-ui-polish/spec.md), [ADR-0013](./docs/adr/0013-violet-accent-sticky-header-and-squarer-controls.md)): electric violet accent (`#5b35f2`) with hover and soft tokens; a sticky, compact header; the navigation bar is now the header's always-present divider, thickening and sweeping while a navigation is pending.
+- Entrance animations: home tiles are revealed (4px rise and fade, 150ms) only once they are in view and their artwork has loaded, failed or taken 2 seconds, cascading 20ms apart through `lib/reveal-queue.ts` with the first reveal immediate; the navigation bar is active on the home page from the server-rendered first paint (before hydration) until the first tile is revealed; episode rows enter 15ms apart for the first 30 rows, each over 110ms. Both are off under `prefers-reduced-motion`, and tiles show without JavaScript.
+- `normalizeSpaces`: Apple's non-breaking spaces are replaced with normal spaces in titles, authors and descriptions, and sidebar text wraps instead of overflowing.
+
+### Changed
+
+- The filter input uses a small radius instead of a full pill, with a soft focus halo; the `--radius-full` token was removed.
+- The podcast and episode sidebars stick below the header; the document keeps focus targets clear of it (`scroll-padding-top`).
+- Cache keys bumped to `podcaster:top-podcasts:v2` and `podcaster:podcast:<id>:v3` so entries cached before the text fix are ignored.
+
 ### Changed
 
 - README and checklist link the live deployment, <https://bcnc.opa.so>; smoke test recorded.

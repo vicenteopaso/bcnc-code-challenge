@@ -32,7 +32,7 @@ Search field with a live count of matching podcasts. Use it above a filterable l
 
 ## Design tokens
 
-`--color-control-border`, `--color-focus`, `--color-text`, `--color-text-muted`, `--radius-full`, `--space-2`, `--space-4`, `--text-sm`, `--duration-fast`, `--ease-out`.
+`--color-control-border`, `--color-focus`, `--color-text`, `--color-text-muted`, `--radius-sm`, `--space-2`, `--space-4`, `--text-sm`, `--duration-fast`, `--ease-out`.
 
 ## States
 

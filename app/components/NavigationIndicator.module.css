@@ -1,27 +1,63 @@
 .root {
-  inset: 0 0 auto 0;
+  inset: auto 0 0 0;
   pointer-events: none;
   position: absolute;
 }
 
+/* The bar is the header's divider and is always present: a 1px hairline while idle that
+   thickens to 3px, tinted, with a sweeping accent segment while a navigation is pending. */
 .bar {
-  height: 2px;
-  opacity: 0;
+  height: 3px;
   overflow: hidden;
-  transition: opacity var(--duration-fast) var(--ease-out);
+  position: relative;
 }
 
-.bar[data-active="true"] {
-  opacity: 1;
+.bar::before {
+  background: var(--color-border);
+  content: "";
+  inset: 0;
+  position: absolute;
+  transform: scaleY(0.3334);
+  transform-origin: bottom;
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.bar[data-active="true"]::before {
+  background: var(--color-accent-soft);
+  transform: scaleY(1);
+}
+
+/* Before hydration the server-rendered home page marks itself `data-loading` until its first tile
+   is revealed; show the bar as active for that time too, so the page never looks empty while
+   scripts load (SPEC-0008). Without scripting nothing would end it, so it is limited to
+   scripting: enabled. */
+@media (scripting: enabled) {
+  :global(body):has(:global(main[data-loading="true"])) .bar::before {
+    background: var(--color-accent-soft);
+    transform: scaleY(1);
+  }
+
+  :global(body):has(:global(main[data-loading="true"])) .bar::after {
+    opacity: 1;
+  }
 }
 
 .bar::after {
   animation: slide 1.1s var(--ease-out) infinite;
   background: var(--color-accent);
   content: "";
-  display: block;
   height: 100%;
-  width: 35%;
+  inset: 0 auto 0 0;
+  opacity: 0;
+  position: absolute;
+  transition: opacity var(--duration-fast) var(--ease-out);
+  width: 40%;
+}
+
+.bar[data-active="true"]::after {
+  opacity: 1;
 }
 
 @keyframes slide {
@@ -30,7 +66,7 @@
   }
 
   to {
-    transform: translateX(286%);
+    transform: translateX(250%);
   }
 }
 

@@ -35,7 +35,7 @@ A podcast's episodes as a table: title (a link to the episode), release date and
 
 ## States
 
-Default, link hover. Date and duration use tabular numerals and are right-aligned.
+Default, link hover. Date and duration use tabular numerals and are right-aligned. Rows enter with a 110ms rise and fade, 15ms apart, for the first 30 rows (the rest share the last delay); the row index is passed as `--row-index`. Off under reduced motion (SPEC-0008).
 
 ## Testing
 
@@ -43,3 +43,4 @@ Default, link hover. Date and duration use tabular numerals and are right-aligne
 | --------- | ------------------------------------ | --------------------------------------- |
 | Component | `app/components/EpisodeTable.test.tsx` | Headers, rows, links, unknown duration |
 | E2E       | `e2e/podcast-view.spec.ts`           | Table in the podcast view               |
+| E2E       | `e2e/ui-polish.spec.ts`              | Stagger delays and cap                  |

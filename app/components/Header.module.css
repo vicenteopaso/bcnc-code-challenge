@@ -1,12 +1,26 @@
 .header {
-  position: relative;
-  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg);
+  height: var(--header-height);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* A translucent header lets content slide under it; without blur support it stays solid. */
+@supports (backdrop-filter: blur(1px)) {
+  .header {
+    backdrop-filter: blur(12px);
+    background: var(--color-header-bg);
+  }
 }
 
 .inner {
+  align-items: center;
+  display: flex;
+  height: 100%;
   margin: 0 auto;
   max-width: var(--content-max-width);
-  padding: var(--space-4) var(--space-6);
+  padding: 0 var(--space-6);
 }
 
 .title {

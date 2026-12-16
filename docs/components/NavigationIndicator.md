@@ -1,6 +1,6 @@
 # NavigationIndicator
 
-A thin bar along the top of the header while a link navigation is pending, with a polite status message for assistive technology. A deliberate deviation from the challenge's "upper right corner" ([ADR-0012](../adr/0012-top-progress-bar-for-navigation.md)).
+The header's bottom divider, which comes alive while a link navigation is pending: a 1px hairline when idle, thickening to 3px with a tinted track and a sweeping accent segment while pending. It is always present, so it never pops in from nothing. A polite status message serves assistive technology. A deliberate deviation from the challenge's "upper right corner" ([ADR-0012](../adr/0012-top-progress-bar-for-navigation.md)).
 
 | Field    | Value                                   |
 | -------- | --------------------------------------- |
@@ -29,9 +29,13 @@ The layout renders `NavigationStatus` (`app/NavigationStatus.tsx`), which feeds 
 - The bar is `aria-hidden`.
 - Under `prefers-reduced-motion` the bar is static instead of sliding.
 
+## Home page loading
+
+The home page renders `<main data-loading="true">` until its first tile is revealed. The bar's stylesheet reads it (`body:has(main[data-loading="true"])`, with `scripting: enabled`), so the bar is already active in the server HTML, before hydration. After hydration the home view holds a pending navigation for the same period. Browsers without `:has` simply show the bar from hydration on.
+
 ## Design tokens
 
-`--color-accent`, `--duration-fast`, `--ease-out`. The accent `#0a5bd3` on white is about 6:1, above the 3:1 needed for graphics.
+`--color-border`, `--color-accent`, `--color-accent-soft`, `--duration-fast`, `--ease-out`. The violet accent on white is 6.49:1, above the 3:1 needed for graphics.
 
 ## Known limit
 
