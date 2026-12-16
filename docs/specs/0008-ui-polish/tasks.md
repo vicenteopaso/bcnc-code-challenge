@@ -1,0 +1,9 @@
+# Tasks: SPEC-0008 UI polish
+
+- [ ] T-01 Accent tokens and replace hard-coded blue _(REQ-0008-01, -07)_
+- [ ] T-02 Sticky header, bottom bar, sidebar offset, scroll padding _(REQ-0008-02 to -04)_
+- [ ] T-03 Squarer filter input _(REQ-0008-05)_
+- [ ] T-04 Whitespace normalisation and wrapping, with tests _(REQ-0008-06)_
+- [ ] T-05 E2E (sticky bar, sidebar offset, NBSP) and axe _(AC-0008-01 to -04)_
+- [ ] T-06 Docs: design system, component docs, **README status table**, changelog 0.9.0, version
+- [ ] T-07 `pnpm verify`; spec status `implemented`
