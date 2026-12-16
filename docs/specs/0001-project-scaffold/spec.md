@@ -88,7 +88,7 @@ None. Decided: defer `sanitize-html` and `zod` to the step that uses them; place
 | Errors only in the console with message and trace; clean console (Guide 5) | **This step** (helper, lint, e2e); each later step |
 | Desktop Chrome only                                            | All steps (e2e on Chromium)                |
 | Public repo, tags per step, conventional commits and branches (Challenge, Guide 7) | **This step** and every step (ADR-0007)    |
-| README: technologies, architecture, patterns, test examples, design decisions, cache strategy (Guide 1, 4, 9, 14) | Skeleton here; full README in step 8       |
+| README: technologies, architecture, patterns, test examples, design decisions, cache strategy (Guide 1, 4, 9, 14) | Skeleton here; full README in step 8 ([SPEC-0007](../0007-final-readme-and-deployment/spec.md)) |
 | Readable, SOLID code (Guide 2)                                 | All steps; reviewed in `review-pr`         |
 | Zero lint alerts and a formatter (Guide 3)                     | **This step**                              |
 | Layered, modular architecture (Guide 4, 9)                     | **This step** (layer lint), all steps      |
@@ -100,8 +100,8 @@ None. Decided: defer `sanitize-html` and `zod` to the step that uses them; place
 | Components from scratch, no UI libraries, Context API (Guide 13, 18) | Steps 3–7; no UI dependency here (ADR-0005) |
 | Design fidelity to the mockups (Guide 15)                      | Deliberate deviation: own minimalist language ([ADR-0011](../../adr/0011-minimalist-visual-design-language.md)) |
 | SSR (Guide 19)                                                 | **This step** (App Router), steps 4–6      |
-| Deployment (Guide 19)                                          | Step 8 (Vercel)                            |
-| Requirements met exactly (Guide 17, 20)                        | Step 8 checklist against this matrix       |
+| Deployment (Guide 19)                                          | Step 8 (Vercel setup documented; live once the owner connects the project) |
+| Requirements met exactly (Guide 17, 20)                        | Step 8: [requirements checklist](../../REQUIREMENTS_CHECKLIST.md) |
 
 ## 9. References
 
