@@ -37,6 +37,10 @@ const UI_ONLY = [
 const INFRA = ["@/lib/infra", "@/lib/infra/*", "**/lib/infra", "**/lib/infra/*"];
 // Relative imports from inside lib/ (siblings and parents) that reach the infra folder.
 const INFRA_FROM_LIB = [...INFRA, "./infra", "./infra/*", "../infra", "../infra/*"];
+// Links go through NavLink so every navigation feeds the header indicator (SPEC-0006).
+const NEXT_LINK = ["next/link"];
+const NEXT_LINK_MESSAGE =
+  "Use NavLink (app/components/NavLink) instead of next/link so navigation shows the loading indicator (SPEC-0006).";
 const FRAMEWORK = ["react", "react-dom", "react/*", "react-dom/*", "next", "next/*"];
 
 export default defineConfig([
@@ -61,11 +65,37 @@ export default defineConfig([
   {
     // UI layer: no I/O adapters.
     files: ["app/components/**/*.{ts,tsx}"],
+    ignores: ["app/components/NavLink.tsx"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: [...INFRA, ...STATE],
+              message:
+                "The UI layer must not import the infra, hooks or providers layers (sdd.yaml layers).",
+            },
+            { group: NEXT_LINK, message: NEXT_LINK_MESSAGE },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    // NavLink is the one component that wraps next/link; it still must not reach infra or state.
+    files: ["app/components/NavLink.tsx"],
     rules: restrict(
       "The UI layer must not import the infra, hooks or providers layers (sdd.yaml layers).",
       INFRA,
       STATE,
     ),
+  },
+  {
+    // Route containers: free to compose layers, but links still go through NavLink.
+    files: ["app/**/*.{ts,tsx}"],
+    ignores: ["app/components/**", "app/hooks/**", "app/providers/**"],
+    rules: restrict(NEXT_LINK_MESSAGE, NEXT_LINK),
   },
   {
     // State layer (hooks and providers): domain and infra only, never UI.

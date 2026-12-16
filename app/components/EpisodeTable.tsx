@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { NavLink } from "./NavLink";
 import { formatDate, formatDuration } from "@/lib/podcasts/format";
 import type { Episode } from "@/lib/podcasts/schemas";
 import styles from "./EpisodeTable.module.css";
@@ -28,9 +28,9 @@ export function EpisodeTable({ podcastId, episodes }: EpisodeTableProps) {
         {episodes.map((episode) => (
           <tr key={episode.id}>
             <td>
-              <Link href={`/podcast/${podcastId}/episode/${episode.id}`} className={styles.link}>
+              <NavLink href={`/podcast/${podcastId}/episode/${episode.id}`} className={styles.link}>
                 {episode.title}
-              </Link>
+              </NavLink>
             </td>
             <td className={styles.numeric}>{formatDate(episode.releaseDate)}</td>
             <td className={styles.numeric}>{formatDuration(episode.durationMs)}</td>

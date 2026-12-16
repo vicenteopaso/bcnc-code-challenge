@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { NavLink } from "./NavLink";
 import styles from "./Breadcrumbs.module.css";
 
 export interface BreadcrumbItem {
@@ -15,9 +15,9 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
         {items.map((item) => (
           <li key={item.label} className={styles.item}>
             {item.href ? (
-              <Link href={item.href} className={styles.link}>
+              <NavLink href={item.href} className={styles.link}>
                 {item.label}
-              </Link>
+              </NavLink>
             ) : (
               <span aria-current="page" className={styles.current}>
                 {item.label}
