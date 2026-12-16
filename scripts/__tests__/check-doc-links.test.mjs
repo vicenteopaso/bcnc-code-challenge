@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { after, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
-import { check, extractLinks, isCheckable, stripCode } from "../check-doc-links.mjs";
+import { check, extractLinks, isCheckable, stripCode, stripComments } from "../check-doc-links.mjs";
 
 const repoRoot = fileURLToPath(new URL("../..", import.meta.url));
 const tempDirs = [];
@@ -37,6 +37,15 @@ describe("extractLinks", () => {
 describe("stripCode", () => {
   it("removes fenced blocks", () => {
     assert.equal(stripCode("a\n```\nb\n```\nc").replace(/\n+/g, "|"), "a|c");
+  });
+
+  it("removes comments rebuilt from nested input (regression: code-scanning alert 1)", () => {
+    assert.equal(stripComments("a<!<!-- x -->-- y -->b"), "ab");
+    assert.equal(stripComments("<!<!<!-- x -->-- y -->-- z -->"), "");
+  });
+
+  it("ignores links inside nested comments", () => {
+    assert.deepEqual(extractLinks("<!<!-- x -->-- [l](./missing.md) -->[ok](./a.md)"), ["./a.md"]);
   });
 });
 
