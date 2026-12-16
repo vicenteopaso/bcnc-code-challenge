@@ -47,3 +47,10 @@
   margin: var(--space-4) 0 0;
   padding-top: var(--space-4);
 }
+
+/* On narrow screens the sidebar stacks above the content; a smaller artwork keeps the content close. */
+@media (max-width: 47.99rem) {
+  .artwork {
+    max-width: 10rem;
+  }
+}

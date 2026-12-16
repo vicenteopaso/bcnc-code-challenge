@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { PodcastDetail } from "@/lib/podcasts/schemas";
+import { CatalogProvider } from "@/app/providers/CatalogProvider";
 import EpisodePage from "./page";
 
 const { loadPodcastDetail } = vi.hoisted(() => ({ loadPodcastDetail: vi.fn() }));
@@ -27,7 +28,11 @@ describe("EpisodePage", () => {
   it("loads the podcast detail on the server and renders the episode", async () => {
     loadPodcastDetail.mockResolvedValue(detail);
 
-    render(await EpisodePage({ params: Promise.resolve({ podcastId: "111", episodeId: "5001" }) }));
+    render(
+      <CatalogProvider>
+        {await EpisodePage({ params: Promise.resolve({ podcastId: "111", episodeId: "5001" }) })}
+      </CatalogProvider>,
+    );
 
     expect(loadPodcastDetail).toHaveBeenCalledWith("111");
     expect(screen.getByRole("heading", { level: 1, name: "Episode One" })).toBeInTheDocument();

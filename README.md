@@ -2,7 +2,20 @@
 
 Podcaster: a Next.js single-page app to browse Apple's top 100 music podcasts and play their episodes (BCNC front-end technical challenge).
 
-> **Status:** step 2 (`v0.2.0`): the app is scaffolded with its quality gates. The podcast features arrive in the next steps. Each step is tagged on `main` (`v0.0.0` is the untouched template clone).
+## Status
+
+Built in tagged steps, one pull request per step ([ADR-0007](./docs/adr/0007-merge-commits-and-a-tag-per-step.md)); `v0.0.0` is the untouched template clone. This section is updated in every step.
+
+| Step | Tag      | What it delivers                                                                 | State   |
+| ---- | -------- | -------------------------------------------------------------------------------- | ------- |
+| 1    | `v0.1.0` | Governance adapted to the challenge: project description and proposed ADRs        | Done    |
+| 2    | `v0.2.0` | Next.js scaffold with strict TypeScript, lint, tests and `pnpm verify`            | Done    |
+| 3    | `v0.3.0` | Data layer, one-day cache, hooks, Context state and the three routes              | Done    |
+| 4    | `v0.4.0` | Home view: card grid, instant filter and counter                                  | Done    |
+| 5    | `v0.5.0` | Podcast view: sidebar, episode count and episode table, `next/image`, breadcrumb  | Done    |
+| 6    | `v0.6.0` | Episode view: sanitized HTML description and native audio player                  | Done    |
+| 7    | —        | Header navigation indicator                                                       | Pending |
+| 8    | —        | Full README, Vercel deployment and the final requirements checklist               | Pending |
 
 ## What this is
 
@@ -20,6 +33,8 @@ Stack: Next.js App Router (server-rendered first load, client-side navigation), 
 | [0007](./docs/adr/0007-merge-commits-and-a-tag-per-step.md) | Merge commits and one tag per step |
 | [0008](./docs/adr/0008-right-size-quality-gates-for-the-challenge.md) | Right-size quality gates for the challenge |
 | [0009](./docs/adr/0009-sanitize-episode-html-in-one-helper.md) | Sanitize episode HTML in one helper |
+| [0010](./docs/adr/0010-two-tier-cache-and-hooks-layer.md) | Two-tier one-day cache and a hooks layer |
+| [0011](./docs/adr/0011-minimalist-visual-design-language.md) | Minimalist visual design language, not the mockups |
 
 ## How it works
 

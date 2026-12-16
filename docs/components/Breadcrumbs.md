@@ -1,6 +1,6 @@
 # Breadcrumbs
 
-A trail back through the views, ending at the current page: Podcasts › Podcast › Episode. Use it at the top of detail views.
+A trail back through the views, ending at the current page: Podcasts › Podcast › Episode. Used at the top of the podcast and episode views.
 
 | Field    | Value                              |
 | -------- | ---------------------------------- |

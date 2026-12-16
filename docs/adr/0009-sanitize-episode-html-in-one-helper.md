@@ -63,4 +63,4 @@ The episode view must render the episode description as HTML, as it comes from t
 ## Follow-ups
 
 - [x] `docs/FORBIDDEN_PATTERNS.md` FP-04 and `docs/SECURITY_POLICY.md` updated
-- [ ] Implement `sanitizeHtml` and `SafeHtml` with the episode view
+- [x] Implement `sanitizeHtml` and `SafeHtml` with the episode view (SPEC-0005)

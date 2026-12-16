@@ -1,7 +1,6 @@
 "use client";
 
-import { usePodcastDetail } from "@/app/hooks/use-podcasts";
-import { useCatalog } from "@/app/providers/CatalogProvider";
+import { usePodcastDetail, usePodcastSidebarData } from "@/app/hooks/use-podcasts";
 import { Breadcrumbs } from "@/app/components/Breadcrumbs";
 import { EpisodeTable } from "@/app/components/EpisodeTable";
 import { PodcastSidebar } from "@/app/components/PodcastSidebar";
@@ -16,17 +15,8 @@ export function PodcastView({
   podcastId: string;
   initialDetail?: PodcastDetail;
 }) {
-  const { podcasts } = useCatalog();
   const { data: detail, status } = usePodcastDetail(podcastId, initialDetail);
-  const catalogEntry = podcasts?.find((candidate) => candidate.id === podcastId);
-
-  // The catalog is the primary source; the detail covers podcasts outside the top 100.
-  const sidebar = {
-    title: catalogEntry?.title || detail?.title || `Podcast ${podcastId}`,
-    author: catalogEntry?.author || detail?.author || "",
-    image: catalogEntry?.image || detail?.image || "",
-    description: catalogEntry?.summary ?? "",
-  };
+  const sidebar = usePodcastSidebarData(podcastId, detail);
 
   return (
     <main className={styles.layout}>
