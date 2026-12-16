@@ -2,35 +2,35 @@
 
 Shared language for UI: tokens, patterns, and rules. Tokens are the contract between design and code; components consume tokens and never invent values.
 
-> **Template note:** this file defines the structure and rules. Fill the token tables with your brand's values and keep them in sync with the token source (CSS variables or Tailwind theme).
+> Styling is hand-written CSS: CSS Modules per component plus CSS custom properties for tokens. No Tailwind, CSS-in-JS, or UI component libraries ([ADR-0005](./adr/0005-hand-written-css-without-tailwind.md)). Token values are filled in from the challenge design in the scaffold step.
 
 ## 1. Principles
 
 1. **Tokens, not magic numbers.** Color, spacing, type, radius, shadow, and motion come from tokens.
 2. **Accessible by construction.** Approved color pairs already meet contrast. Using them is how you stay compliant.
-3. **Themeable.** Every token has a value per theme (light, dark, any high-contrast variant).
+3. **One theme.** A single light theme that follows the challenge design. Tokens stay in one file so a second theme could be added later.
 4. **Consistent patterns.** Reuse an existing component before creating a variant.
 5. **Documented.** A component without a doc in `docs/components/` is unfinished.
 
 ## 2. Token source of truth
 
-Tokens are defined once (default: CSS custom properties in `styles/tokens.css`, mapped into the Tailwind theme). Design tools and docs reference the same names.
+Tokens are defined once (CSS custom properties in `styles/tokens.css`, consumed by CSS Modules). Design tools and docs reference the same names.
 
 ### Color roles
 
 Define **roles**, not raw hues. Components reference roles.
 
-| Role                    | Light | Dark | Used for                         | Min contrast against `bg` |
-| ----------------------- | ----- | ---- | -------------------------------- | ------------------------- |
-| `--color-bg`            |       |      | Page background                  | —                         |
-| `--color-surface`       |       |      | Cards, dialogs                   | —                         |
-| `--color-text`          |       |      | Body text                        | 4.5:1                     |
-| `--color-text-muted`    |       |      | Secondary text                   | 4.5:1                     |
-| `--color-accent`        |       |      | Links, primary actions           | 4.5:1 (text), 3:1 (UI)    |
-| `--color-border`        |       |      | Dividers, inputs                 | 3:1 for input boundaries  |
-| `--color-focus`         |       |      | Focus ring                       | 3:1                       |
-| `--color-danger`        |       |      | Errors, destructive actions      | 4.5:1                     |
-| `--color-success`       |       |      | Confirmation                     | 4.5:1                     |
+| Role                    | Value | Used for                         | Min contrast against `bg` |
+| ----------------------- | ----- | -------------------------------- | ------------------------- |
+| `--color-bg`            |       | Page background                  | —                         |
+| `--color-surface`       |       | Cards, dialogs                   | —                         |
+| `--color-text`          |       | Body text                        | 4.5:1                     |
+| `--color-text-muted`    |       | Secondary text                   | 4.5:1                     |
+| `--color-accent`        |       | Links, primary actions           | 4.5:1 (text), 3:1 (UI)    |
+| `--color-border`        |       | Dividers, inputs                 | 3:1 for input boundaries  |
+| `--color-focus`         |       | Focus ring                       | 3:1                       |
+| `--color-danger`        |       | Errors, destructive actions      | 4.5:1                     |
+| `--color-success`       |       | Confirmation                     | 4.5:1                     |
 
 Validate pairs with a contrast checker or an automated test; record any exception as an ADR ([conforming alternate](./ACCESSIBILITY.md)).
 
@@ -68,24 +68,23 @@ Document each in `docs/components/` with the [template](./components/_TEMPLATE.m
 
 ## 4. Theming
 
-- Themes switch by attribute or class on the root element; the choice is persisted and respects `prefers-color-scheme` by default.
-- Avoid flash of wrong theme: set the theme before first paint.
-- Every theme is covered by visual and a11y tests.
+- One light theme only; no dark mode ([ADR-0008](./adr/0008-right-size-quality-gates-for-the-challenge.md)).
+- The theme is covered by a11y tests.
 
 ## 5. Usage guidelines
 
-**Do:** use tokens; compose existing components; test in all themes and at mobile and desktop widths; keep touch targets ≥ 44 px.
+**Do:** use tokens; compose existing components; check at desktop width (the challenge target) and keep layouts responsive; keep touch targets ≥ 44 px.
 **Don't:** hard-code hex colors or pixel sizes; use inline styles for design values; override focus outlines; build a one-off variant instead of extending the system.
 
 ## 6. Component checklist
 
 - [ ] Uses tokens only
 - [ ] Keyboard operable; focus visible; correct roles and names
-- [ ] Meets contrast in every theme and state
+- [ ] Meets contrast in every state
 - [ ] Responsive; works at 320 px and with 200% zoom
 - [ ] Props typed and minimal; no leaking implementation details
 - [ ] Doc written; examples included
-- [ ] Unit/component, a11y, and (if visual) visual tests added
+- [ ] Unit/component and a11y tests added
 
 ## Related
 

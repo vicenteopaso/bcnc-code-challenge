@@ -42,7 +42,7 @@ If a standard here conflicts with the Constitution or `sdd.yaml`, those win.
 ## 5. Accessibility
 
 - WCAG 2.1 AA is the floor (CONSTITUTION-12). Details in [Accessibility](./ACCESSIBILITY.md).
-- Automated: linting (`jsx-a11y`), axe checks in CI on key flows, Lighthouse accessibility budget.
+- Automated: linting (`jsx-a11y`), axe checks in CI on key flows.
 - Manual: keyboard-only pass and a screen-reader spot check for new interaction patterns.
 - A visible skip-to-content link and landmark structure on every page.
 
@@ -61,25 +61,23 @@ Strategy and templates are in [Testing](./TESTING.md). In short:
 
 - Behavior changes ship with tests; bug fixes ship with a regression test (CONSTITUTION-13).
 - Coverage thresholds in `sdd.yaml` are enforced in CI and MUST NOT be lowered to merge.
-- The pyramid: many fast unit tests, fewer component tests, a small set of e2e flows, targeted visual and a11y checks.
+- The pyramid: many fast unit tests, fewer component tests, a small set of e2e flows, targeted a11y checks.
 - Tests MUST be deterministic: no fixed sleeps, no real network, frozen time, seeded randomness.
 
 ## 8. Performance and Web Vitals _(web profile)_
 
-- Budgets are declared in `sdd.yaml` and enforced by Lighthouse CI.
+- No automated budgets in this project ([ADR-0008](./adr/0008-right-size-quality-gates-for-the-challenge.md)); measure with Chrome DevTools.
 - Targets: LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1 at the 75th percentile.
 - Optimize images and fonts, split bundles, avoid layout shift, defer non-critical scripts.
 - Measure before optimizing; record the measurement in the PR.
 
 ## 9. SEO and discoverability _(web profile)_
 
-- One module owns site config, per-page metadata, canonical URLs, and structured data. See [SEO Guide](./SEO_GUIDE.md).
-- Every indexable page has a unique title and description, a canonical URL, and valid structured data.
-- Sitemap and robots are generated, not hand-edited.
+Retired for this project ([ADR-0008](./adr/0008-right-size-quality-gates-for-the-challenge.md)). Each page still sets a meaningful `<title>` through Next.js metadata.
 
 ## 10. Observability
 
-- Central error logging with structured context; no ad-hoc `console.*` in application code.
+- Central error logging with structured context through `lib/error-logging.ts`, which is the only module that writes to the console ([ADR-0006](./adr/0006-log-errors-to-the-browser-console.md)); no ad-hoc `console.*` elsewhere.
 - Error tracking in client and server; release tagging so regressions map to deploys.
 - Web Vitals collected from real users _(web profile)_.
 - See [Observability](./OBSERVABILITY.md).

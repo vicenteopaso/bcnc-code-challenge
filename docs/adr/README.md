@@ -43,11 +43,16 @@ Never rewrite an accepted ADR to change the decision. Write a new ADR that super
 | ADR                                                | Title                                   | Status   | Date       |
 | -------------------------------------------------- | --------------------------------------- | -------- | ---------- |
 | [0000](./0000-adr-template.md)                     | ADR template                            | Template | —          |
-| [0001](./0001-adopt-architecture-decision-records.md) | Adopt Architecture Decision Records  | Accepted | {{YEAR}}-01-01 |
-| [0002](./0002-enforce-ai-guardrails-in-ci.md)      | Enforce AI guardrails in CI             | Accepted | {{YEAR}}-01-01 |
-| [0003](./0003-adopt-spec-driven-development.md)    | Adopt spec-driven development           | Accepted | {{YEAR}}-01-01 |
+| [0001](./0001-adopt-architecture-decision-records.md) | Adopt Architecture Decision Records  | Accepted | 2026-12-16 |
+| [0002](./0002-enforce-ai-guardrails-in-ci.md)      | Enforce AI guardrails in CI             | Accepted | 2026-12-16 |
+| [0003](./0003-adopt-spec-driven-development.md)    | Adopt spec-driven development           | Accepted | 2026-12-16 |
+| [0004](./0004-nextjs-ssr-with-client-side-navigation.md) | Next.js App Router with SSR and client-side navigation | Proposed | 2026-12-16 |
+| [0005](./0005-hand-written-css-without-tailwind.md) | Hand-written CSS with custom properties instead of Tailwind | Proposed | 2026-12-16 |
+| [0006](./0006-log-errors-to-the-browser-console.md) | Log errors to the browser console through one helper | Proposed | 2026-12-16 |
+| [0007](./0007-merge-commits-and-a-tag-per-step.md) | Merge commits and one tag per step | Proposed | 2026-12-16 |
+| [0008](./0008-right-size-quality-gates-for-the-challenge.md) | Right-size quality gates for the challenge | Proposed | 2026-12-16 |
+| [0009](./0009-sanitize-episode-html-in-one-helper.md) | Sanitize episode HTML in one helper | Proposed | 2026-12-16 |
 
-> Template note: ADRs 0001–0003 record decisions inherited from this template. Keep them as your project's history (update the dates), or supersede them as your practice evolves.
 
 ## Resources
 

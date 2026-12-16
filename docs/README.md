@@ -32,7 +32,6 @@ Start here. Documents are grouped by the question they answer. Precedence for co
 | [Design System](./DESIGN_SYSTEM.md)         | Which tokens and patterns do we use?     |
 | [Component docs](./components/README.md)    | How does each component behave?          |
 | [Accessibility](./ACCESSIBILITY.md)         | How do we meet WCAG 2.1 AA?              |
-| [SEO Guide](./SEO_GUIDE.md)                 | How do we stay discoverable?             |
 
 ## Verifying and reviewing
 

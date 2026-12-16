@@ -29,7 +29,7 @@ Accessibility is a release requirement, not a polish step. WCAG 2.1 AA is the fl
 ### Color and contrast
 
 - Body text ≥ 4.5:1; large text (≥ 24 px, or ≥ 19 px bold) and UI components/graphics ≥ 3:1.
-- Meet these in **every theme** (light, dark, any high-contrast variant), including states: hover, focus, disabled-looking-but-readable, error.
+- Meet these in the light theme (the only theme), including states: hover, focus, disabled-looking-but-readable, error.
 - Never use color alone to convey meaning.
 
 #### Conforming alternate pattern
@@ -71,8 +71,7 @@ If a brand color cannot meet contrast in one theme, WCAG allows a **conforming a
 | ---------- | ------------------------------------------------------------------------- |
 | Lint       | `eslint-plugin-jsx-a11y`; no disabled a11y rules ([FP-11](./FORBIDDEN_PATTERNS.md)) |
 | Component  | Query by role/name; assert focus behavior and live-region text            |
-| Automated  | axe on key pages and states in every theme (`pnpm test:a11y`)             |
-| Lighthouse | Accessibility score budget in `sdd.yaml`                                  |
+| Automated  | axe on key pages and states (`pnpm test:a11y`)                         |
 | Manual     | Keyboard-only walkthrough; screen reader (VoiceOver, NVDA) for new patterns; zoom to 200% and reflow at 320 px |
 
 Automated tools find only a portion of issues. A manual pass is part of review for any new interaction.

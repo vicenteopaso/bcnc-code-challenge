@@ -49,7 +49,7 @@
 - [ ] `pnpm test` passes; coverage thresholds met
 - [ ] Tests added or updated, citing requirement IDs where applicable
 - [ ] `pnpm test:e2e` passes (if routing or user flows changed)
-- [ ] Visual and accessibility tests updated (if UI changed)
+- [ ] Accessibility tests updated (if UI changed)
 - [ ] Reviewed against the [Review Checklist](../docs/REVIEW_CHECKLIST.md)
 
 ## AI Guardrails Compliance
@@ -58,7 +58,7 @@
 
 - [ ] Reviewed [AI Guardrails](../docs/AI_GUARDRAILS.md) and [Forbidden Patterns](../docs/FORBIDDEN_PATTERNS.md)
 - [ ] No security control, gate, or test was weakened, skipped, or removed
-- [ ] External input validated at the boundary; errors are generic to users and logged server-side
+- [ ] External input validated at the boundary; errors are generic to users and logged through `logError`
 - [ ] No secrets or credentials committed
 - [ ] Accessibility preserved (WCAG 2.1 AA): keyboard, focus, contrast, labels
 - [ ] Layer boundaries respected; diff is scoped to the request

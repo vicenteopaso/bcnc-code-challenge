@@ -114,4 +114,4 @@ AI agents are first-class contributors under the same rules.
 
 ## 9. Adopting this in a new project
 
-See [`TEMPLATE_SETUP.md`](../TEMPLATE_SETUP.md) for the first-run checklist, then read [`docs/README.md`](./README.md) for the full document map.
+Template setup is done (see the `chore: initialize from web-app-sdd-template` commit). Read [`docs/README.md`](./README.md) for the full document map.

@@ -23,7 +23,7 @@ pnpm verify     # full local verification; mirrors CI
 4. **Implement** in small commits with tests. Cite requirement IDs in test names.
 5. **Verify** locally: `pnpm verify` and `node scripts/check-sdd-refs.mjs && node scripts/check-doc-links.mjs`.
 6. **Open a PR** using the template. Title: `type: summary`. Explain what **and why**. Link the spec/ADR. List any skipped checklist item with the reason.
-7. **Review** against the [Review Checklist](./docs/REVIEW_CHECKLIST.md). Address comments with new commits; squash on merge.
+7. **Review** against the [Review Checklist](./docs/REVIEW_CHECKLIST.md). Address comments with new commits; merge with a merge commit (no squash), then tag `main` for the step ([ADR-0007](./docs/adr/0007-merge-commits-and-a-tag-per-step.md)).
 
 ## Commits
 
@@ -40,7 +40,6 @@ pnpm verify     # full local verification; mirrors CI
 | `pnpm test`        | Unit and component tests      |
 | `pnpm coverage`    | Tests with coverage thresholds |
 | `pnpm test:e2e`    | End-to-end tests              |
-| `pnpm test:visual` | Visual regression             |
 | `pnpm test:a11y`   | Accessibility audits          |
 | `pnpm verify`      | Everything CI runs            |
 
@@ -48,7 +47,7 @@ The authoritative list is `sdd.yaml` → `devex.commands`.
 
 ## What CI enforces
 
-`pr-template-check`, `test-coverage-check`, `sdd-check`, `audit-secrets`, `verify`, `test-e2e`, `test-a11y`, `codeql`, `lighthouse`. Details in [AI Guardrails §8](./docs/AI_GUARDRAILS.md). Don't bypass hooks (`--no-verify`) or gates; fix the cause.
+`pr-template-check`, `test-coverage-check`, `sdd-check`, `audit-secrets`, `verify`, `test-e2e`, `test-a11y`, `codeql`. Details in [AI Guardrails §8](./docs/AI_GUARDRAILS.md). Don't bypass hooks (`--no-verify`) or gates; fix the cause.
 
 ## Definition of done
 

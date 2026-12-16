@@ -1,6 +1,6 @@
 # Error Handling
 
-How errors are detected, contained, logged, and shown. Implements CONSTITUTION-11: no silent failures, generic messages for users, detail for operators.
+How errors are detected, contained, logged, and shown. Implements CONSTITUTION-19: no silent failures, generic messages for users, diagnostic detail in the browser console through one helper ([ADR-0006](./adr/0006-log-errors-to-the-browser-console.md)).
 
 ## 1. Philosophy
 
@@ -12,7 +12,7 @@ How errors are detected, contained, logged, and shown. Implements CONSTITUTION-1
 
 ## 2. The logging helper
 
-All application errors go through one module (default `lib/error-logging.ts`). Do not call `console.error` directly in application code.
+All application errors go through one module, `lib/error-logging.ts`. It is the only module allowed to call `console.error` and `console.warn`; ESLint `no-console` blocks them everywhere else. No `console.log` in application code, so the console stays clean unless something failed.
 
 ```typescript
 // lib/error-logging.ts (contract)
@@ -26,7 +26,7 @@ export function logError(error: unknown, ctx: LogContext): void;
 export function logWarning(message: string, ctx: LogContext): void;
 ```
 
-Responsibilities: normalize `unknown` errors, attach context, redact known-sensitive keys, forward to the error tracker in production, and print structured output in development.
+Responsibilities: normalize `unknown` errors, attach context, redact known-sensitive keys, and print the message and stack trace to the console in every environment (the browser console on the client, the server log during rendering). The challenge requires errors to appear only in the console; there is no error tracker.
 
 ## 3. Client-side
 
@@ -132,9 +132,8 @@ try {
 
 | Question                          | Where to look                                         |
 | --------------------------------- | ----------------------------------------------------- |
-| What failed for this request?     | Server logs by `requestId`                            |
-| Is this new since the last deploy? | Error tracker, filtered by release                    |
-| How many users are affected?      | Error tracker issue count and affected sessions        |
+| What failed in the browser?       | Browser console (message, stack, context)             |
+| What failed during server rendering? | Server log (Vercel function logs)                  |
 | Is it getting slower?             | Web Vitals / tracing in [Observability](./OBSERVABILITY.md) |
 
 Debugging workflow: reproduce → read the log with context → find the first failing boundary → write a failing test → fix → confirm the error rate drops after deploy.

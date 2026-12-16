@@ -77,7 +77,7 @@ sequenceDiagram
 | Config         | validated env module                 | [Configuration](./CONFIGURATION.md)         |
 | Observability  | logger, tracing, error tracker       | [Observability](./OBSERVABILITY.md)         |
 | Accessibility  | components, tokens, tests            | [Accessibility](./ACCESSIBILITY.md)         |
-| SEO            | single metadata module               | [SEO Guide](./SEO_GUIDE.md)                 |
+| Metadata       | Next.js `metadata` exports           | (SEO gates retired by ADR-0008)             |
 
 ## 7. Directory map (default)
 
@@ -110,12 +110,12 @@ scripts/                Repo automation (checks, audits, init)
 
 **Do I need a spec? An ADR?** See the change tiers in [SDD Guide §3](./SDD_GUIDE.md).
 
-**What tests do I add?** Pure logic: unit. Component behavior: component test with role queries. A user flow: e2e. Visual change: visual test. New interaction pattern: a11y check.
+**What tests do I add?** Pure logic: unit. Component behavior: component test with role queries. A user flow: e2e. New interaction pattern: a11y check.
 
 ## 9. Build and delivery
 
 1. Developer opens a PR from a short-lived branch.
-2. CI runs governance checks, lint, typecheck, unit tests with coverage, build, e2e, a11y, CodeQL, Lighthouse.
+2. CI runs governance checks, lint, typecheck, unit tests with coverage, build, e2e, a11y, CodeQL.
 3. A preview deployment is created per PR.
 4. After review and green checks, the PR merges to `main`.
 5. CI builds the production artifact and deploys it. See [Deployment](./DEPLOYMENT.md) and [Release Process](./RELEASE_PROCESS.md).
@@ -123,7 +123,7 @@ scripts/                Repo automation (checks, audits, init)
 ## 10. Performance
 
 - Server-render by default; hydrate only what is interactive.
-- Budgets live in `sdd.yaml` and `lighthouserc.json`.
+- No automated performance budgets ([ADR-0008](./adr/0008-right-size-quality-gates-for-the-challenge.md)); check with Chrome DevTools before each step tag.
 - Optimize images, fonts, and third-party scripts; avoid layout shift.
 
 ## 11. Related

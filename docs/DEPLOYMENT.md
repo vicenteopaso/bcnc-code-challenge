@@ -56,7 +56,7 @@ On `main`:
 - [ ] Require review from code owners
 - [ ] Require status checks listed in `sdd.yaml` (`devex.ci.required-checks`), with branches up to date
 - [ ] Restrict force pushes and deletions; do not allow bypass for admins
-- [ ] Require linear history or squash merging
+- [ ] Allow merge commits; do not require linear history or squash merging ([ADR-0007](./adr/0007-merge-commits-and-a-tag-per-step.md))
 - [ ] Enable secret scanning and push protection, Dependabot alerts, and code scanning (the `codeql` check needs it; private repositories need GitHub Code Security)
 
 ## 5. Local build
@@ -90,7 +90,7 @@ Database or data migrations must be backward compatible for one release so a rol
 
 - [ ] Smoke test the home page and one critical flow
 - [ ] Error tracker shows no new spike for the release
-- [ ] Web Vitals and Lighthouse budgets hold
+- [ ] Web Vitals look healthy (manual check)
 - [ ] Release notes drafted; version tag applied (see [Release Process](./RELEASE_PROCESS.md))
 
 ## 9. Troubleshooting

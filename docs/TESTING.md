@@ -20,8 +20,7 @@ How we prove behavior. Tests are the executable half of the spec: every requirem
 | Component      | Vitest + Testing Library      | One component, props and events, a11y roles | Many    | 10s of ms |
 | Route/contract | Vitest                        | API handlers with mocked infra              | Several | 10s of ms |
 | E2E            | Playwright                    | Critical user flows in a real browser       | Few     | seconds   |
-| Visual         | Playwright screenshots        | Layout and theme regressions                | Targeted | seconds  |
-| Accessibility  | axe via Playwright            | Violations per page/state/theme             | Targeted | seconds  |
+| Accessibility  | axe via Playwright            | Violations per page and state               | Targeted | seconds  |
 
 ## 3. What to test
 
@@ -31,13 +30,13 @@ How we prove behavior. Tests are the executable half of the spec: every requirem
 | New component         | Component: renders from props, events, keyboard, accessible roles/names         |
 | New route / action    | Route tests: success, validation failure, unauthorized, rate-limited, upstream failure |
 | New user flow         | E2E: happy path plus the primary failure path                                   |
-| UI change             | Visual (light/dark, mobile/desktop) and an axe check                            |
+| UI change             | An axe check, plus a manual look at desktop width                               |
 | Bug fix               | A regression test that fails before the fix and passes after                    |
 | Refactor              | Existing tests pass unmodified (that is the point)                              |
 
 ## 4. Coverage
 
-Thresholds are declared in `sdd.yaml` (`devex.ci.coverage-thresholds`) and enforced in the test runner config, so CI fails on violation. Defaults: lines 90, statements 90, functions 90, branches 85.
+Thresholds are declared in `sdd.yaml` (`devex.ci.coverage-thresholds`) and enforced in the test runner config, so CI fails on violation. Current values: lines 80, statements 80, functions 80, branches 75 ([ADR-0008](./adr/0008-right-size-quality-gates-for-the-challenge.md)).
 
 - Coverage measures what ran, not what was verified. Reviewers judge assertion quality.
 - Do not add assertion-free tests to move the number ([FP-21](./FORBIDDEN_PATTERNS.md)).
@@ -47,7 +46,7 @@ Thresholds are declared in `sdd.yaml` (`devex.ci.coverage-thresholds`) and enfor
 ## 5. Conventions
 
 - Unit/component tests live in `test/unit/` mirroring `app/` and `lib/` (or colocated `*.test.ts`; pick one per repo and say so in `sdd.yaml`).
-- E2E in `test/e2e/`, visual in `test/visual/`, accessibility in `test/a11y/`.
+- E2E in `test/e2e/`, accessibility in `test/a11y/`.
 - Name tests by behavior and cite requirements: `it("REQ-0007-01: rejects a malformed email")`.
 - Arrange–Act–Assert. One reason to fail per test.
 - Query by role and accessible name first (`getByRole`), then label/text; use test IDs only as a last resort.
@@ -100,18 +99,11 @@ test("REQ-0007: visitor can sign up", async ({ page }) => {
 
 ## 6. Visual regression
 
-Use visual tests to catch layout and theme regressions, not to assert behavior.
-
-- Cover critical pages and key components in light and dark themes, at mobile and desktop widths.
-- Wait for stable state with shared helpers (fonts loaded, images decoded, network idle, animation off) — never `waitForTimeout`.
-- Mask or freeze dynamic regions (dates, ads, charts with live data) and disable animations globally.
-- Keep a small tolerance (`maxDiffPixelRatio`) to absorb anti-aliasing noise; never raise it to hide a real diff.
-- Baselines are committed. Update them only for intentional changes, in the same PR, and review the image diff. Generate baselines in the same environment as CI (container or the CI workflow) to avoid OS rendering drift.
-- Suppress third-party widgets (analytics toolbars, consent banners) in test mode.
+Not used in this project ([ADR-0008](./adr/0008-right-size-quality-gates-for-the-challenge.md)). Layout is checked by hand at desktop width before each step tag.
 
 ## 7. Accessibility tests
 
-- Run axe on each key page and on interactive states (dialog open, menu expanded, error shown), in every theme.
+- Run axe on each key page and on interactive states (dialog open, menu expanded, error shown).
 - Automated checks catch roughly a third of issues; pair them with a keyboard-only walkthrough in review.
 - Assert focus order and focus return for dialogs and menus in component or e2e tests.
 
@@ -122,8 +114,6 @@ pnpm test              # unit + component
 pnpm test --watch      # watch mode
 pnpm coverage          # with thresholds
 pnpm test:e2e          # Playwright e2e (starts the app)
-pnpm test:visual       # visual regression
-pnpm test:visual:update # refresh baselines after an intentional change
 pnpm test:a11y         # axe audits
 pnpm verify            # lint + typecheck + coverage + build + e2e
 ```
@@ -145,17 +135,15 @@ A flaky test is a bug. Quarantining is a last resort and needs an issue.
 | `test-e2e`            | Playwright e2e against a production build         |
 | `test-a11y`           | axe audits                                        |
 | `test-coverage-check` | PR must change tests when it changes code paths   |
-| `lighthouse`          | Performance/a11y/SEO budgets                      |
 
-Failed e2e/visual runs upload the report and traces as artifacts.
+Failed e2e and a11y runs upload the report and traces as artifacts.
 
 ## 11. Troubleshooting
 
 | Symptom                           | Likely cause and fix                                                     |
 | --------------------------------- | ------------------------------------------------------------------------ |
-| Passes locally, fails in CI       | Node/browser version drift, timing, OS rendering. Match `.nvmrc`; use the CI container for visual baselines |
+| Passes locally, fails in CI       | Node/browser version drift, timing, OS rendering. Match `.nvmrc` |
 | E2E timeouts                      | App not built or port busy. Build first; use the config's `webServer`    |
-| Visual diffs of a few pixels      | Unmasked dynamic content or font loading. Mask/wait; do not raise tolerance blindly |
 | Coverage drops unexpectedly       | New file with no tests, or excluded path changed. Check the report       |
 | "Cannot find module" in tests     | Path alias missing in the runner config                                  |
 

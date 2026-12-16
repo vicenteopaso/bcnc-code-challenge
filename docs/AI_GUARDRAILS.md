@@ -49,7 +49,7 @@ A task is complete only when all of these hold, with evidence:
 
 - [ ] Acceptance criteria in the spec are demonstrated
 - [ ] Tests added or updated; `pnpm lint`, `pnpm typecheck`, `pnpm test` pass locally
-- [ ] For UI: rendered preview or screenshot checked against the spec, element by element, in light and dark themes and at mobile and desktop widths
+- [ ] For UI: rendered preview or screenshot checked against the spec, element by element, at desktop width in Chrome (the challenge target), with a quick check that the layout stays responsive
 - [ ] Docs, `sdd.yaml`, `.env.example` updated where behavior or config changed
 - [ ] No placeholder or partial work presented as finished. WIP is labelled WIP, with what is missing named
 
@@ -103,8 +103,8 @@ Machine enforcement beats reminders. Configure these in your linter (flat ESLint
 | --------------- | ------------------------------------------------------------------------------------ | ------------------------------------------ |
 | Type safety     | `@typescript-eslint/no-explicit-any`, `consistent-type-imports`, `no-non-null-assertion` | No silent loss of type information         |
 | Async safety    | `@typescript-eslint/no-floating-promises`, `no-misused-promises`                     | Unhandled rejections hide failures         |
-| Logging         | `no-console` (allow only inside the logging helper and server entry points)          | Central, structured error reporting        |
-| Security        | `eslint-plugin-security`, `no-eval`, `no-implied-eval`, `react/no-danger`            | Injection and XSS classes                  |
+| Logging         | `no-console` (allowed only in `lib/error-logging.ts`, ADR-0006)                      | Central, structured error reporting        |
+| Security        | `eslint-plugin-security`, `no-eval`, `no-implied-eval`, `react/no-danger` (one exception: `SafeHtml`, ADR-0009) | Injection and XSS classes                  |
 | Accessibility   | `eslint-plugin-jsx-a11y` (recommended + strict where practical)                      | Catch a11y bugs at author time             |
 | Architecture    | `no-restricted-imports` or `eslint-plugin-boundaries` mirroring `sdd.yaml` layers    | Enforce CONSTITUTION-04                    |
 | Imports         | `eslint-plugin-simple-import-sort`, `import/no-cycle`                                | Deterministic diffs, no cycles             |
@@ -133,7 +133,6 @@ Relax rules only where the context justifies it, and say so in the config:
 
 - Tests: allow `any` in mocks and DOM globals in assertions.
 - Scripts and tool config files: allow `console` and sync filesystem access.
-- API route handlers: allow `console.error` only if the central logger cannot be used.
 
 ## 6. Runtime assertions
 
@@ -198,7 +197,6 @@ if (!result.success) {
 | `test-e2e`            | Critical user flows                                                       |
 | `test-a11y`           | Automated accessibility audits                                            |
 | `codeql`              | Static security analysis                                                  |
-| `lighthouse`          | Performance, accessibility, SEO budgets                                   |
 
 **Auto-merge eligible** (if you enable it): dependency patch/minor updates from the dependency bot with green checks, and docs-only changes. **Always human-reviewed:** security, API, auth, architecture, new dependencies, breaking changes.
 
@@ -208,7 +206,7 @@ if (!result.success) {
 | --------------------------------- | ----------------------------------------------------------------------------------------------- |
 | CI failure                        | Read the logs, reproduce locally, fix the cause, rerun. Never bypass.                          |
 | Security finding                  | Stop. Read `docs/SECURITY_POLICY.md`. Fix, rescan. Document any accepted advisory in that file. |
-| Accessibility regression          | Fix with keyboard and screen-reader checks; update a11y and visual tests.                      |
+| Accessibility regression          | Fix with keyboard and screen-reader checks; update a11y tests.                                   |
 | Architecture violation            | Refactor to the layer contract, or write an ADR and get approval to change it.                 |
 | Request conflicts with Constitution | Explain the conflict and refuse; propose a compliant alternative.                             |
 
