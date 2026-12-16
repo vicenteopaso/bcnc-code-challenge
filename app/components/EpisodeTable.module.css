@@ -22,11 +22,11 @@
   text-align: left;
 }
 
-/* Rows enter one after another, 25ms apart; only the first 24 are staggered so a long list is not
+/* Rows enter one after another, 15ms apart; only the first 30 are staggered so a long list is not
    held back (SPEC-0008). */
 .table tbody tr {
-  animation: row-in 140ms var(--ease-out) both;
-  animation-delay: calc(min(var(--row-index, 0), 24) * 25ms);
+  animation: row-in 110ms var(--ease-out) both;
+  animation-delay: calc(min(var(--row-index, 0), 30) * 15ms);
 }
 
 @keyframes row-in {

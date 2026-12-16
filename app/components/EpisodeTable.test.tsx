@@ -48,7 +48,7 @@ describe("EpisodeTable", () => {
 
 // REQ-0008-10
 describe("EpisodeTable row stagger", () => {
-  it("gives each row its index for the 25ms entrance stagger", () => {
+  it("gives each row its index for the 15ms entrance stagger", () => {
     render(<EpisodeTable podcastId="111" episodes={episodes} />);
 
     const rows = screen.getAllByRole("row").slice(1);

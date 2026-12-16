@@ -17,6 +17,8 @@ interface PodcastCardProps {
   podcast: Podcast;
   /** Load the artwork immediately (above the fold) instead of lazily. */
   eager?: boolean;
+  /** Called once when the card has been revealed (SPEC-0008). */
+  onRevealed?: () => void;
 }
 
 /**
@@ -26,10 +28,14 @@ interface PodcastCardProps {
  * The card is revealed (a short rise and fade) once it is in the viewport and its artwork has
  * loaded, failed, or taken too long, so a tile never appears as an empty box (SPEC-0008).
  */
-export function PodcastCard({ podcast, eager = false }: PodcastCardProps) {
+export function PodcastCard({ podcast, eager = false, onRevealed }: PodcastCardProps) {
   const cardRef = useRef<HTMLElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
   const [revealed, setRevealed] = useState(false);
+  const onRevealedRef = useRef(onRevealed);
+  useEffect(() => {
+    onRevealedRef.current = onRevealed;
+  }, [onRevealed]);
 
   useEffect(() => {
     const card = cardRef.current;
@@ -46,7 +52,10 @@ export function PodcastCard({ podcast, eager = false }: PodcastCardProps) {
       if (done || !inView || !ready) return;
       done = true;
       clearTimeout(timeout);
-      cancelReveal = scheduleReveal(() => setRevealed(true));
+      cancelReveal = scheduleReveal(() => {
+        setRevealed(true);
+        onRevealedRef.current?.();
+      });
     };
     const onArtwork = () => {
       ready = true;

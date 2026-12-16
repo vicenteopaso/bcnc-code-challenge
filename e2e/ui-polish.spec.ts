@@ -113,10 +113,13 @@ test.describe("entrance animations", () => {
     await page.waitForTimeout(500);
     await expect(card).toHaveAttribute("data-revealed", "false");
     await expect(card).toHaveCSS("opacity", "0");
+    // AC-0008-07: the bar is on while no tile is shown yet.
+    await expect(page.locator("header [data-active]")).toHaveAttribute("data-active", "true");
 
     release();
     await expect(card).toHaveAttribute("data-revealed", "true");
     await expect(card).toHaveCSS("opacity", "1");
+    await expect(page.locator("header [data-active]")).toHaveAttribute("data-active", "false");
   });
 
   test("reveals a tile after the timeout if its artwork never arrives", async ({ page }) => {
@@ -131,7 +134,7 @@ test.describe("entrance animations", () => {
   });
 
   // AC-0008-06
-  test("staggers episode rows 25ms apart, capped after the first 24", async ({ page }) => {
+  test("staggers episode rows 15ms apart, capped after the first 30", async ({ page }) => {
     await page.goto("/podcast/111");
 
     const delays = await page
@@ -139,8 +142,8 @@ test.describe("entrance animations", () => {
       .evaluateAll((rows) => rows.map((row) => getComputedStyle(row).animationDelay));
 
     expect(delays[0]).toBe("0s");
-    expect(delays[1]).toBe("0.025s");
-    expect(delays[2]).toBe("0.05s");
-    if (delays.length > 24) expect(delays[delays.length - 1]).toBe("0.6s");
+    expect(delays[1]).toBe("0.015s");
+    expect(delays[2]).toBe("0.03s");
+    if (delays.length > 30) expect(delays[delays.length - 1]).toBe("0.45s");
   });
 });

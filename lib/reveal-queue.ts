@@ -14,6 +14,11 @@ export function scheduleReveal(callback: () => void): () => void {
   const now = Date.now();
   const at = Math.min(Math.max(now, nextSlot), now + REVEAL_MAX_DELAY_MS);
   nextSlot = at + REVEAL_STAGGER_MS;
+  // The first reveal runs at once: nothing but the stagger may hold a tile back.
+  if (at === now) {
+    callback();
+    return () => {};
+  }
   const timer = setTimeout(callback, at - now);
   return () => clearTimeout(timer);
 }

@@ -153,4 +153,18 @@ describe("PodcastCard reveal", () => {
 
     expect(container.querySelector("article")).toHaveAttribute("data-revealed", "true");
   });
+
+  it("reports once when it has been revealed", () => {
+    const onRevealed = vi.fn();
+    const { container } = render(<PodcastCard podcast={podcast} onRevealed={onRevealed} />);
+    enterView();
+    expect(onRevealed).not.toHaveBeenCalled();
+
+    act(() => {
+      container.querySelector("img")?.dispatchEvent(new Event("load"));
+      vi.advanceTimersByTime(700);
+    });
+
+    expect(onRevealed).toHaveBeenCalledTimes(1);
+  });
 });

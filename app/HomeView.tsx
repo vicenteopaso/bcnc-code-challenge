@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { beginNavigation } from "@/lib/navigation-status";
 import { filterPodcasts } from "@/lib/podcasts/filter";
 import { FilterBar } from "./components/FilterBar";
 import { PodcastCard } from "./components/PodcastCard";
@@ -16,6 +17,20 @@ export function HomeView() {
   const [query, setQuery] = useState("");
   const visible = filterPodcasts(podcasts ?? [], query);
 
+  // The navigation bar stays active from mount until the first tile is revealed, so a slow
+  // first paint of artwork reads as loading rather than as an empty page (SPEC-0008).
+  const endLoading = useRef<(() => void) | null>(null);
+  useEffect(() => {
+    const end = beginNavigation();
+    endLoading.current = end;
+    return end;
+  }, []);
+  const handleRevealed = useCallback(() => endLoading.current?.(), []);
+  const nothingToShow = visible.length === 0;
+  useEffect(() => {
+    if (nothingToShow) endLoading.current?.();
+  }, [nothingToShow]);
+
   return (
     <main className={styles.main}>
       <div className={styles.toolbar}>
@@ -30,7 +45,11 @@ export function HomeView() {
         <ul className={styles.grid}>
           {visible.map((podcast, index) => (
             <li key={podcast.id}>
-              <PodcastCard podcast={podcast} eager={index < EAGER_CARDS} />
+              <PodcastCard
+                podcast={podcast}
+                eager={index < EAGER_CARDS}
+                onRevealed={handleRevealed}
+              />
             </li>
           ))}
         </ul>

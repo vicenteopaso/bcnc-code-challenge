@@ -20,7 +20,6 @@ describe("scheduleReveal", () => {
     const callback = vi.fn();
 
     scheduleReveal(callback);
-    vi.advanceTimersByTime(0);
 
     expect(callback).toHaveBeenCalledTimes(1);
   });
@@ -51,6 +50,8 @@ describe("scheduleReveal", () => {
 
   it("does not run a cancelled reveal", () => {
     const callback = vi.fn();
+    // The first reveal runs at once; the second has to wait for the stagger, so it can be cancelled.
+    scheduleReveal(() => {});
 
     const cancel = scheduleReveal(callback);
     cancel();
