@@ -4,7 +4,7 @@
 | ------ | ---------------------------------------------------------------- |
 | Spec   | [spec.md](./spec.md)                                             |
 | ADR    | [ADR-0012](../../adr/0012-top-progress-bar-for-navigation.md)    |
-| Status | draft                                                            |
+| Status | implemented                                                            |
 
 ## 1. Approach
 

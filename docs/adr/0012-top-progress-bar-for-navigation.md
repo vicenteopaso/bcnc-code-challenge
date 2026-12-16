@@ -56,4 +56,4 @@ What stays the same: the indicator belongs to the header, appears when a navigat
 
 ## Follow-ups
 
-- [ ] README "design decisions" explains the deviation in step 8
+- [ ] (step 8) README "design decisions" explains the deviation in step 8
