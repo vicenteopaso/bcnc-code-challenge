@@ -93,3 +93,54 @@ test.describe("description wrapping", () => {
     await expect(page.getByRole("complementary")).toContainText("A long description whose words");
   });
 });
+
+test.describe("entrance animations", () => {
+  // AC-0008-05: a tile stays hidden while its artwork is held back, then is revealed.
+  test("reveals a tile only once its artwork has loaded", async ({ page }) => {
+    let release = () => {};
+    const held = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    await page.route("**/_next/image**", async (route) => {
+      await held;
+      await route.continue();
+    });
+
+    // Held images block the load event, so only wait for the response.
+    await page.goto("/", { waitUntil: "commit" });
+    const card = page.getByRole("article").first();
+
+    await page.waitForTimeout(500);
+    await expect(card).toHaveAttribute("data-revealed", "false");
+    await expect(card).toHaveCSS("opacity", "0");
+
+    release();
+    await expect(card).toHaveAttribute("data-revealed", "true");
+    await expect(card).toHaveCSS("opacity", "1");
+  });
+
+  test("reveals a tile after the timeout if its artwork never arrives", async ({ page }) => {
+    await page.route("**/_next/image**", () => new Promise(() => {}));
+
+    // Held images block the load event, so only wait for the response.
+    await page.goto("/", { waitUntil: "commit" });
+
+    await expect(page.getByRole("article").first()).toHaveAttribute("data-revealed", "true", {
+      timeout: 5000,
+    });
+  });
+
+  // AC-0008-06
+  test("staggers episode rows 25ms apart, capped after the first 24", async ({ page }) => {
+    await page.goto("/podcast/111");
+
+    const delays = await page
+      .locator("tbody tr")
+      .evaluateAll((rows) => rows.map((row) => getComputedStyle(row).animationDelay));
+
+    expect(delays[0]).toBe("0s");
+    expect(delays[1]).toBe("0.025s");
+    expect(delays[2]).toBe("0.05s");
+    if (delays.length > 24) expect(delays[delays.length - 1]).toBe("0.6s");
+  });
+});

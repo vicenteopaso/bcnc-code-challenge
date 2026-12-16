@@ -3,6 +3,29 @@
   flex-direction: column;
   gap: var(--space-1);
   position: relative;
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+/* Hidden until its artwork is ready and it is in view (SPEC-0008). The space stays reserved. */
+.card[data-revealed="false"] {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+/* Without JavaScript nothing would reveal the card, so show it. */
+@media (scripting: none) {
+  .card[data-revealed="false"] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card[data-revealed="false"] {
+    transform: none;
+  }
 }
 
 .artwork {

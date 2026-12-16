@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { NavLink } from "./NavLink";
 import { formatDate, formatDuration } from "@/lib/podcasts/format";
 import type { Episode } from "@/lib/podcasts/schemas";
@@ -25,8 +26,9 @@ export function EpisodeTable({ podcastId, episodes }: EpisodeTableProps) {
         </tr>
       </thead>
       <tbody>
-        {episodes.map((episode) => (
-          <tr key={episode.id}>
+        {episodes.map((episode, index) => (
+          // --row-index drives the staggered entrance in the stylesheet (SPEC-0008).
+          <tr key={episode.id} style={{ "--row-index": index } as CSSProperties}>
             <td>
               <NavLink href={`/podcast/${podcastId}/episode/${episode.id}`} className={styles.link}>
                 {episode.title}

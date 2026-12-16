@@ -45,3 +45,13 @@ describe("EpisodeTable", () => {
     expect(cells[2]).toHaveTextContent("");
   });
 });
+
+// REQ-0008-10
+describe("EpisodeTable row stagger", () => {
+  it("gives each row its index for the 25ms entrance stagger", () => {
+    render(<EpisodeTable podcastId="111" episodes={episodes} />);
+
+    const rows = screen.getAllByRole("row").slice(1);
+    expect(rows.map((row) => row.style.getPropertyValue("--row-index"))).toEqual(["0", "1"]);
+  });
+});
