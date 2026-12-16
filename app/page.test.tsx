@@ -22,7 +22,7 @@ describe("HomePage", () => {
       </CatalogProvider>,
     );
 
-    expect(screen.getByRole("heading", { level: 1, name: "Top 100 podcasts" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Top podcasts" })).toBeInTheDocument();
     await waitFor(() =>
       expect(screen.getByRole("link", { name: "Alpha Radio" })).toHaveAttribute(
         "href",

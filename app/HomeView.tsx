@@ -1,23 +1,40 @@
 "use client";
 
-import Link from "next/link";
+import { useState } from "react";
+import { filterPodcasts } from "@/lib/podcasts/filter";
+import { FilterBar } from "./components/FilterBar";
+import { PodcastCard } from "./components/PodcastCard";
 import { useCatalog } from "./providers/CatalogProvider";
 import styles from "./page.module.css";
 
-/** Home view container: unstyled list of the top podcasts until the designed view lands. */
+/** Cards loaded immediately; the rest load lazily as they scroll into view. */
+const EAGER_CARDS = 8;
+
+/** Home view container: owns the filter text and shows the matching podcasts. */
 export function HomeView() {
   const { podcasts } = useCatalog();
+  const [query, setQuery] = useState("");
+  const visible = filterPodcasts(podcasts ?? [], query);
 
   return (
     <main className={styles.main}>
-      <h1>Top 100 podcasts</h1>
-      <ul>
-        {podcasts?.map((podcast) => (
-          <li key={podcast.id}>
-            <Link href={`/podcast/${podcast.id}`}>{podcast.title}</Link> by {podcast.author}
-          </li>
-        ))}
-      </ul>
+      <div className={styles.toolbar}>
+        <h1 className={styles.heading}>Top podcasts</h1>
+        <FilterBar value={query} count={visible.length} onChange={setQuery} />
+      </div>
+      {visible.length === 0 ? (
+        <p role="status" className={styles.empty}>
+          {podcasts ? "No podcasts match your filter." : "No podcasts to show."}
+        </p>
+      ) : (
+        <ul className={styles.grid}>
+          {visible.map((podcast, index) => (
+            <li key={podcast.id}>
+              <PodcastCard podcast={podcast} eager={index < EAGER_CARDS} />
+            </li>
+          ))}
+        </ul>
+      )}
     </main>
   );
 }
