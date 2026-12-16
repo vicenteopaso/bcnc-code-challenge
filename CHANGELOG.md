@@ -4,6 +4,24 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-16
+
+### Fixed
+
+- Episode view: the sidebar's author now links to the podcast together with the artwork and title, as the challenge requires ([SPEC-0009](./docs/specs/0009-challenge-fidelity-fixes/spec.md)).
+- Plain-text episode descriptions keep their paragraphs (blank lines become paragraphs, single line breaks `br`) and long strings wrap inside the content column.
+
+### Added
+
+- Home cards show "Author: …" and the count is a badge with only the number, as in the challenge mockup; new token `--color-on-accent`.
+- Cache entries of older key versions are removed from `localStorage` on load.
+- [ADR-0014](./docs/adr/0014-breadcrumb-and-player-before-description.md): the breadcrumb and the player before the description, documented as deliberate UX decisions.
+- A "Deliberate deviations and extensions" table in the requirements checklist.
+
+### Changed
+
+- ADR-0011 and ADR-0012 amended and their follow-ups ticked; ADR-0012 now quotes the statement exactly ("upper right corner of the page") and describes the bar as the header's bottom divider (ADR-0013). README and checklist wording updated, including the tag range.
+
 ## [0.9.0] - 2026-12-16
 
 ### Added

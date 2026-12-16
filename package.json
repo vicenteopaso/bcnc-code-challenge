@@ -1,6 +1,6 @@
 {
   "name": "podcaster",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "private": true,
   "description": "Podcaster: browse Apple's top 100 music podcasts and play their episodes (BCNC front-end challenge).",
   "license": "MIT",

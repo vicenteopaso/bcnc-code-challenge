@@ -29,6 +29,7 @@ Define **roles**, not raw hues. Components reference roles.
 | `--color-accent`        | `#5b35f2` | Links, primary actions (electric violet, [ADR-0013](./adr/0013-violet-accent-sticky-header-and-squarer-controls.md)) | 6.49:1 on bg, 5.96:1 on surface |
 | `--color-accent-hover`  | `#4521d1` | Link hover                       | 4.5:1 (text)              |
 | `--color-accent-soft`   | `#efebff` | Tints: loading track, focus halo | decorative                |
+| `--color-on-accent`     | `#ffffff` | Text on an accent fill (count badge, SPEC-0009) | 6.49:1 on accent |
 | `--color-border`        | `#e8e8ec` | Dividers, inputs                 | 3:1 for input boundaries  |
 | `--color-focus`         | `#5b35f2` | Focus ring                       | 3:1                       |
 | `--color-control-border` | `#8e8e93` | Input boundary                   | 3:1                       |

@@ -27,7 +27,7 @@
       "trackName": "Episode Two",
       "releaseDate": "2016-02-18T08:00:00Z",
       "trackTimeMillis": 903000,
-      "description": "Plain text",
+      "description": "First paragraph of a plain-text description.\n\nSecond paragraph, line one.\nLine two ends with a long address: https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
       "episodeUrl": "http://localhost:3101/audio/5002.wav"
     },
     {

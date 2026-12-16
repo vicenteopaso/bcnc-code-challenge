@@ -2,7 +2,7 @@
 
 |                |                                                                          |
 | -------------- | ------------------------------------------------------------------------ |
-| **Status**     | Accepted                                                                 |
+| **Status**     | Accepted; accent amended by ADR-0013; mockup details restored by SPEC-0009 |
 | **Date**       | 2026-12-16                                                               |
 | **Deciders**   | Vicente Opaso                                                            |
 | **Area**       | Frontend · Design system                                                 |
@@ -32,11 +32,17 @@ Principles, expressed through `styles/tokens.css`:
 
 - **Quiet surfaces.** White background, no card borders, no heavy shadows; hairline dividers only where they aid scanning.
 - **Type does the work.** One system font stack (no font download), a clear size scale, light weights for large text, muted grey for secondary text, sentence case rather than uppercase.
-- **One accent.** A single deep blue for links and focus; everything else is neutral.
+- **One accent.** A single accent colour for links and focus; everything else is neutral. (Deep blue at first; electric violet since [ADR-0013](./0013-violet-accent-sticky-header-and-squarer-controls.md).)
 - **Generous space.** A 4px-based spacing scale with large gaps between items; content width capped for readability.
 - **Soft shapes.** Modest corner radius; artwork shown as rounded squares with a faint shadow.
 - **Restrained motion.** Short transitions on hover and focus only, disabled under `prefers-reduced-motion`.
 - **Not copied.** No Apple marks, icons, fonts by name or layouts; the stack is the generic `system-ui` family.
+
+## Amendments
+
+- [ADR-0013](./0013-violet-accent-sticky-header-and-squarer-controls.md) changed the accent to violet and made the header sticky.
+- [SPEC-0009](../specs/0009-challenge-fidelity-fixes/spec.md) brought back two mockup details that cost nothing to the language: the "Author:" prefix on the home cards and the count shown as a badge.
+- [ADR-0014](./0014-breadcrumb-and-player-before-description.md) records two layout differences from the mockups: the breadcrumb and the audio player before the description.
 
 ## Consequences
 
@@ -60,4 +66,4 @@ Principles, expressed through `styles/tokens.css`:
 
 ## Follow-ups
 
-- [ ] README "design decisions" section in step 8 explains the deviation
+- [x] README "design decisions" section in step 8 explains the deviation

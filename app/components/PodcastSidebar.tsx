@@ -11,13 +11,14 @@ interface PodcastSidebarProps {
   author: string;
   image: string;
   description: string;
-  /** When set, the artwork and title link here (the episode view links back to the podcast). */
+  /** When set, the artwork, title and author link here (the episode view links back to the podcast). */
   href?: string;
 }
 
 /**
  * Podcast summary shown beside its episodes: artwork, title, author and description. Without an
- * `href` the title is the page's `h1`; with one it is a link and the page supplies its own `h1`.
+ * `href` the title is the page's `h1`; with one, the artwork, title and author form one link back to
+ * the podcast (REQ-0009-01) and the page supplies its own `h1`.
  */
 export function PodcastSidebar({ title, author, image, description, href }: PodcastSidebarProps) {
   // Decorative: the title is the adjacent text, so the image has an empty alt.
@@ -39,14 +40,21 @@ export function PodcastSidebar({ title, author, image, description, href }: Podc
         <NavLink href={href} className={styles.link}>
           {artwork}
           <span className={styles.title}>{title}</span>
+          {/* The space keeps the link name readable ("Title Author"); flex layout hides it. */}
+          {author && (
+            <>
+              {" "}
+              <span className={styles.author}>{author}</span>
+            </>
+          )}
         </NavLink>
       ) : (
         <>
           {artwork}
           <h1 className={styles.title}>{title}</h1>
+          <p className={styles.author}>{author}</p>
         </>
       )}
-      <p className={styles.author}>{author}</p>
       {description && <p className={styles.description}>{description}</p>}
     </aside>
   );

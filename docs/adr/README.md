@@ -54,8 +54,9 @@ Never rewrite an accepted ADR to change the decision. Write a new ADR that super
 | [0009](./0009-sanitize-episode-html-in-one-helper.md) | Sanitize episode HTML in one helper | Accepted | 2026-12-16 |
 | [0010](./0010-two-tier-cache-and-hooks-layer.md) | Two-tier one-day cache and a hooks layer | Accepted | 2026-12-16 |
 | [0011](./0011-minimalist-visual-design-language.md) | Minimalist visual design language, not the mockups | Accepted | 2026-12-16 |
-| [0012](./0012-top-progress-bar-for-navigation.md) | A top progress bar for navigation, not a top-right indicator | Accepted | 2026-12-16 |
+| [0012](./0012-top-progress-bar-for-navigation.md) | A progress bar for navigation, not a top-right indicator | Accepted (amended by 0013) | 2026-12-16 |
 | [0013](./0013-violet-accent-sticky-header-and-squarer-controls.md) | Violet accent, a sticky header with a bottom progress bar, and squarer controls | Accepted | 2026-12-16 |
+| [0014](./0014-breadcrumb-and-player-before-description.md) | A breadcrumb, and the audio player before the description | Accepted | 2026-12-16 |
 
 
 ## Resources

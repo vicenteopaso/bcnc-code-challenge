@@ -42,6 +42,8 @@
 
 .description {
   max-width: 65ch;
+  /* Long unbroken strings (addresses, run-on words) wrap instead of overflowing (REQ-0009-04). */
+  overflow-wrap: anywhere;
 }
 
 .description p {

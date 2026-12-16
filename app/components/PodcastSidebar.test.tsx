@@ -24,13 +24,16 @@ describe("PodcastSidebar", () => {
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
   });
 
-  it("links the artwork and title when given an href", () => {
-    render(<PodcastSidebar {...props} href="/podcast/42" />);
+  // REQ-0009-01: the image, the title and the author all link back to the podcast.
+  it("links the artwork, title and author when given an href", () => {
+    const { container } = render(<PodcastSidebar {...props} href="/podcast/42" />);
 
-    expect(screen.getByRole("link", { name: "Song Exploder" })).toHaveAttribute(
-      "href",
-      "/podcast/42",
-    );
+    const link = screen.getByRole("link", { name: "Song Exploder Hrishikesh Hirway" });
+    expect(link).toHaveAttribute("href", "/podcast/42");
+    expect(screen.getAllByRole("link")).toHaveLength(1);
+    expect(link).toContainElement(container.querySelector("img"));
+    expect(link).toContainElement(screen.getByText("Song Exploder"));
+    expect(link).toContainElement(screen.getByText("Hrishikesh Hirway"));
   });
 
   it("renders no artwork when there is no image", () => {

@@ -1,6 +1,14 @@
 "use client";
 
+import { useEffect } from "react";
 import { fetchPodcastDetail, fetchTopPodcasts } from "@/lib/infra/itunes-client";
+import { pruneCacheEntries } from "@/lib/infra/storage-cache";
+import {
+  CACHE_KEY_PREFIX,
+  TOP_PODCASTS_CACHE_KEY,
+  isCurrentCacheKey,
+  podcastCacheKey,
+} from "@/lib/cache-policy";
 import {
   podcastDetailSchema,
   podcastListSchema,
@@ -13,7 +21,7 @@ import { useCachedResource, type CachedResource } from "./use-cached-resource";
 /** The top-100 list, cached in the browser for one day. */
 export function useTopPodcasts(initialData?: Podcast[]): CachedResource<Podcast[]> {
   return useCachedResource({
-    key: "podcaster:top-podcasts:v2",
+    key: TOP_PODCASTS_CACHE_KEY,
     schema: podcastListSchema,
     load: fetchTopPodcasts,
     initialData,
@@ -26,11 +34,18 @@ export function usePodcastDetail(
   initialData?: PodcastDetail,
 ): CachedResource<PodcastDetail> {
   return useCachedResource({
-    key: `podcaster:podcast:${podcastId}:v3`,
+    key: podcastCacheKey(podcastId),
     schema: podcastDetailSchema,
     load: () => fetchPodcastDetail(podcastId),
     initialData,
   });
+}
+
+/** Once per page load, removes cache entries left by older cache-key versions (REQ-0009-05). */
+export function usePruneStaleCache(): void {
+  useEffect(() => {
+    pruneCacheEntries(CACHE_KEY_PREFIX, isCurrentCacheKey);
+  }, []);
 }
 
 /** What the sidebar shows for a podcast. */

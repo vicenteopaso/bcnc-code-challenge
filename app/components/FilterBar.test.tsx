@@ -23,6 +23,9 @@ describe("FilterBar", () => {
     const { rerender } = render(<FilterBar value="" count={100} onChange={() => {}} />);
     expect(screen.getByRole("status")).toHaveTextContent("100 podcasts");
 
+    // REQ-0009-03: a badge shows only the number; the noun is for assistive technology.
+    expect(screen.getByText("100")).toBeVisible();
+
     rerender(<FilterBar value="" count={1} onChange={() => {}} />);
     expect(screen.getByRole("status")).toHaveTextContent("1 podcast");
   });

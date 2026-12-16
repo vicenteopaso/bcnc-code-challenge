@@ -5,8 +5,11 @@ export type StorageLike = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
 export type CacheEntry<T> = { fetchedAt: number; data: T };
 
+/** Storage whose keys can be listed, which pruning needs. */
+export type EnumerableStorage = StorageLike & Pick<Storage, "key" | "length">;
+
 /** The browser's localStorage, or null on the server or when access is blocked. */
-function defaultStorage(): StorageLike | null {
+function defaultStorage(): Storage | null {
   try {
     return typeof window === "undefined" ? null : window.localStorage;
   } catch (error) {
@@ -60,5 +63,33 @@ export function writeCacheEntry<T>(
       key,
       reason: error instanceof Error ? error.message : "unknown",
     });
+  }
+}
+
+/**
+ * Removes this app's entries (keys starting with `prefix`) that `isCurrent` rejects, such as
+ * entries left by an older cache-key version (REQ-0009-05). Other sites' and libraries' keys are
+ * never touched. Returns the number of entries removed; does nothing when storage is unavailable.
+ */
+export function pruneCacheEntries(
+  prefix: string,
+  isCurrent: (key: string) => boolean,
+  storage: EnumerableStorage | null = defaultStorage(),
+): number {
+  if (!storage) return 0;
+  try {
+    const stale: string[] = [];
+    for (let index = 0; index < storage.length; index += 1) {
+      const key = storage.key(index);
+      if (key !== null && key.startsWith(prefix) && !isCurrent(key)) stale.push(key);
+    }
+    stale.forEach((key) => storage.removeItem(key));
+    return stale.length;
+  } catch (error) {
+    logWarning("Could not prune old cache entries", {
+      context: "storage-cache",
+      reason: error instanceof Error ? error.message : "unknown",
+    });
+    return 0;
   }
 }

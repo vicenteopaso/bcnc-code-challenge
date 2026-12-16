@@ -32,3 +32,4 @@ The process is defined in [`../SDD_GUIDE.md`](../SDD_GUIDE.md). Start a new spec
 | 0006 | [Navigation indicator](./0006-navigation-indicator/spec.md) | implemented | 2 | ADR-0012 |
 | 0007 | [Final README, requirements checklist and deployment](./0007-final-readme-and-deployment/spec.md) | implemented | 2 | ADR-0007 |
 | 0008 | [UI polish](./0008-ui-polish/spec.md) | implemented | 2 | ADR-0013 |
+| 0009 | [Challenge fidelity fixes after the production audit](./0009-challenge-fidelity-fixes/spec.md) | implemented | 1 | ADR-0014 |

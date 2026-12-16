@@ -10,6 +10,8 @@
   --color-accent: #5b35f2;
   --color-accent-hover: #4521d1;
   --color-accent-soft: #efebff;
+  /* Text on an accent fill (the count badge): 6.49:1 on --color-accent. */
+  --color-on-accent: #ffffff;
   --color-border: #e8e8ec;
   --color-control-border: #8e8e93;
   --color-focus: #5b35f2;

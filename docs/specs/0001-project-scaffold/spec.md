@@ -82,8 +82,8 @@ None. Decided: defer `sanitize-html` and `zod` to the step that uses them; place
 | Top 100 list from Apple, filter by title and author, instant filtering | Step 4 ([SPEC-0003](../0003-home-view/spec.md)) |
 | Client cache, refetch only after one day (list and podcast detail) (Guide 14) | Step 3 ([SPEC-0002](../0002-data-layer-and-cache/spec.md)) |
 | Podcast sidebar and episode list (title, date, duration, count) | Step 5 ([SPEC-0004](../0004-podcast-view/spec.md)) |
-| Episode view: sidebar links, sanitized HTML description, native audio player | Step 6 ([SPEC-0005](../0005-episode-view/spec.md), ADR-0009) |
-| Header: title links home; loading indicator top right during navigation | Step 7 ([SPEC-0006](../0006-navigation-indicator/spec.md)); a top progress bar by owner decision ([ADR-0012](../../adr/0012-top-progress-bar-for-navigation.md)) |
+| Episode view: sidebar links, sanitized HTML description, native audio player | Step 6 ([SPEC-0005](../0005-episode-view/spec.md), ADR-0009); author link fixed in step 10 ([SPEC-0009](../0009-challenge-fidelity-fixes/spec.md)) |
+| Header: title links home; loading indicator top right during navigation | Step 7 ([SPEC-0006](../0006-navigation-indicator/spec.md)); a progress bar on the header's bottom edge by owner decision ([ADR-0012](../../adr/0012-top-progress-bar-for-navigation.md), [ADR-0013](../../adr/0013-violet-accent-sticky-header-and-squarer-controls.md)) |
 | allorigins proxy for CORS                                      | Not needed: iTunes sends CORS headers ([ADR-0010](../../adr/0010-two-tier-cache-and-hooks-layer.md)) |
 | Errors only in the console with message and trace; clean console (Guide 5) | **This step** (helper, lint, e2e); each later step |
 | Desktop Chrome only                                            | All steps (e2e on Chromium)                |
@@ -98,7 +98,7 @@ None. Decided: defer `sanitize-html` and `zod` to the step that uses them; place
 | Custom hooks (Guide 11)                                        | Steps 3–7                                  |
 | Full TypeScript typing (Guide 12)                              | **This step** (strict), all steps          |
 | Components from scratch, no UI libraries, Context API (Guide 13, 18) | Steps 3–7; no UI dependency here (ADR-0005) |
-| Design fidelity to the mockups (Guide 15)                      | Deliberate deviation: own minimalist language ([ADR-0011](../../adr/0011-minimalist-visual-design-language.md)) |
+| Design fidelity to the mockups (Guide 15)                      | Deliberate deviation: own minimalist language ([ADR-0011](../../adr/0011-minimalist-visual-design-language.md)), breadcrumb and player order ([ADR-0014](../../adr/0014-breadcrumb-and-player-before-description.md)) |
 | SSR (Guide 19)                                                 | **This step** (App Router), steps 4–6      |
 | Deployment (Guide 19)                                          | Step 8 (Vercel setup documented; live once the owner connects the project) |
 | Requirements met exactly (Guide 17, 20)                        | Step 8: [requirements checklist](../../REQUIREMENTS_CHECKLIST.md) |

@@ -112,7 +112,8 @@ export function PodcastCard({ podcast, eager = false, onRevealed }: PodcastCardP
       <NavLink href={`/podcast/${podcast.id}`} className={styles.link}>
         {podcast.title}
       </NavLink>
-      <p className={styles.author}>{podcast.author}</p>
+      {/* "Author:" prefix as in the challenge mockup (REQ-0009-02). */}
+      {podcast.author && <p className={styles.author}>Author: {podcast.author}</p>}
     </article>
   );
 }

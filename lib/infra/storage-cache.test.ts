@@ -1,6 +1,11 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
-import { readCacheEntry, writeCacheEntry, type StorageLike } from "./storage-cache";
+import {
+  pruneCacheEntries,
+  readCacheEntry,
+  writeCacheEntry,
+  type StorageLike,
+} from "./storage-cache";
 
 const schema = z.array(z.string());
 
@@ -87,5 +92,47 @@ describe("storage cache", () => {
     expect(readCacheEntry("k", schema)).toBeUndefined();
     expect(() => writeCacheEntry("k", ["a"], 1)).not.toThrow();
     expect(warn).toHaveBeenCalled();
+  });
+});
+
+// REQ-0009-05
+describe("pruneCacheEntries", () => {
+  afterEach(() => {
+    window.localStorage.clear();
+  });
+
+  it("removes only this app's entries that are not current", () => {
+    window.localStorage.setItem("app:old:v1", "1");
+    window.localStorage.setItem("app:old:v2", "2");
+    window.localStorage.setItem("app:current", "3");
+    window.localStorage.setItem("other-site-key", "4");
+
+    const removed = pruneCacheEntries("app:", (key) => key === "app:current");
+
+    expect(removed).toBe(2);
+    expect(window.localStorage.getItem("app:old:v1")).toBeNull();
+    expect(window.localStorage.getItem("app:old:v2")).toBeNull();
+    expect(window.localStorage.getItem("app:current")).toBe("3");
+    expect(window.localStorage.getItem("other-site-key")).toBe("4");
+  });
+
+  it("does nothing when storage is unavailable", () => {
+    expect(pruneCacheEntries("app:", () => false, null)).toBe(0);
+  });
+
+  it("logs and carries on when listing the keys fails", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const storage = {
+      get length(): number {
+        throw new Error("SecurityError");
+      },
+      key: () => null,
+      getItem: () => null,
+      setItem: () => {},
+      removeItem: () => {},
+    };
+
+    expect(pruneCacheEntries("app:", () => false, storage)).toBe(0);
+    expect(warn).toHaveBeenCalledOnce();
   });
 });
