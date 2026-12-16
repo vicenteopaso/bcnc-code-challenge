@@ -24,6 +24,4 @@ The process is defined in [`../SDD_GUIDE.md`](../SDD_GUIDE.md). Start a new spec
 
 | #   | Title | Status | Tier | Links |
 | --- | ----- | ------ | ---- | ----- |
-|     |       |        |      |       |
-
-_No specs yet. The first one is `0001-…`._
+| 0001 | [Project scaffold](./0001-project-scaffold/spec.md) | approved | 2 | ADR-0004 to ADR-0009 |
