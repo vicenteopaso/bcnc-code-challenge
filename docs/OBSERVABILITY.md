@@ -11,7 +11,7 @@ You cannot fix what you cannot see. This document defines what we collect, why, 
 | Web Vitals _(web)_ | Real-user performance (LCP, INP, CLS)    | Platform speed insights / RUM       |
 | Product analytics | Usage, privacy-respecting                 | Cookieless analytics                |
 | Traces/metrics | Latency and saturation of services          | OpenTelemetry-compatible backend    |
-| Synthetic checks | Is it up, and are budgets met?            | Lighthouse CI, uptime monitor       |
+| Synthetic checks | Is it up, and are budgets met?            | Uptime monitor, manual Lighthouse   |
 
 ## 2. Principles
 
@@ -39,11 +39,11 @@ Production checklist:
 
 ## 4. Web Vitals _(web profile)_
 
-Targets at the 75th percentile: LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1. Collect field data from real users and compare against the lab budgets enforced by Lighthouse CI. When field and lab disagree, trust the field and investigate.
+Targets at the 75th percentile: LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1. Collect field data from real users and check lab numbers in the browser's performance tools before each step tag. When field and lab disagree, trust the field and investigate.
 
 ## 5. Lighthouse CI
 
-Runs on each PR against a production build, asserting the budgets in `sdd.yaml` (`performance.budgets`) through `lighthouserc.json`. Results are attached to the run. Lab scores vary; use the median of several runs and treat small swings as noise.
+Not used in this project ([ADR-0008](./adr/0008-right-size-quality-gates-for-the-challenge.md)). Run Lighthouse by hand in Chrome DevTools when performance needs checking.
 
 ## 6. SLOs (lightweight)
 

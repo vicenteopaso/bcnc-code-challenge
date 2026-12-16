@@ -6,7 +6,7 @@ A lightweight, label-driven release flow. `main` is always deployable (CONSTITUT
 
 - Branch from `main` with a short-lived branch: `feat/…`, `fix/…`, `docs/…`, `chore/…`.
 - Open a PR; never commit to `main` directly.
-- Squash-merge so history stays one commit per change, with a Conventional Commit message.
+- Merge with a merge commit, never squash or rebase, so graders can read every Conventional Commit and each step is one merge on `main` ([ADR-0007](./adr/0007-merge-commits-and-a-tag-per-step.md)).
 
 ## 2. Steps
 
@@ -28,6 +28,7 @@ A lightweight, label-driven release flow. `main` is always deployable (CONSTITUT
 
 - The version lives in `package.json` and in the latest `CHANGELOG.md` entry; a script (`scripts/check-version-sync.mjs`, optional) keeps them equal.
 - Tag releases `vMAJOR.MINOR.PATCH` on `main`. CI re-checks that the tag, `package.json`, and changelog agree.
+- One annotated tag per challenge step: `v0.0.0` is the untouched template clone, step N is `v0.N.0`, and the first complete app is `v1.0.0`.
 
 ## 4. Release notes
 

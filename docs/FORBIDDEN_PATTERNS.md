@@ -84,10 +84,12 @@ element.innerHTML = externalData;
 ```
 
 ```tsx
-// ✅ Sanitize with an allow-list, or render through controlled components
-<div dangerouslySetInnerHTML={{ __html: sanitizeHtml(userContent) }} />
+// ✅ Render third-party HTML only through the SafeHtml component, which calls sanitizeHtml
+<SafeHtml html={episode.description} />
 <Markdown components={markdownComponents}>{content}</Markdown>
 ```
+
+`SafeHtml` is the only place allowed to use `dangerouslySetInnerHTML`, with one justified `react/no-danger` exception ([ADR-0009](./adr/0009-sanitize-episode-html-in-one-helper.md)).
 
 ### FP-05 Never expose internal errors
 
@@ -197,7 +199,7 @@ const cache = new Map<string, Data>(); // keyed, bounded
 
 ### FP-15 Never bypass centralized utilities
 
-Use the project's single implementation for error logging, sanitization, validation helpers, SEO metadata, HTTP clients, and date/number formatting. Ad-hoc `console.error`, hand-rolled `replace(/<script>/g, "")`, or copy-pasted metadata objects are forbidden.
+Use the project's single implementation for error logging, sanitization, validation helpers, SEO metadata, HTTP clients, and date/number formatting. Ad-hoc `console.*` outside `lib/error-logging.ts` ([ADR-0006](./adr/0006-log-errors-to-the-browser-console.md)), hand-rolled `replace(/<script>/g, "")`, or copy-pasted metadata objects are forbidden.
 
 ### FP-16 Never manipulate the DOM directly in React
 

@@ -23,7 +23,6 @@ Quick reference for AI coding agents (Claude Code, Copilot, Cursor, Codex, …).
 | `pnpm test`         | Unit and component tests                        |
 | `pnpm coverage`     | Tests with coverage thresholds                  |
 | `pnpm test:e2e`     | End-to-end tests                                |
-| `pnpm test:visual`  | Visual regression                               |
 | `pnpm test:a11y`    | Accessibility audits                            |
 | `pnpm verify`       | Everything CI runs, locally                     |
 | `node scripts/check-sdd-refs.mjs` | Validate Constitution ↔ `sdd.yaml` traceability and file references |
@@ -38,7 +37,7 @@ Commands come from `sdd.yaml` (`devex.commands`). If they differ, `sdd.yaml` win
 2. **Specify** (Tier 1–2): draft or update the spec; list open questions; stop for answers.
 3. **Plan** (Tier 2): write the plan and ADR; stop for human approval.
 4. **Implement** in small steps, tests first or alongside.
-5. **Verify** with `pnpm verify`; for UI, check a rendered result against the spec in both themes and at mobile and desktop widths.
+5. **Verify** with `pnpm verify`; for UI, check a rendered result against the spec at desktop width in Chrome, plus a quick narrow-width check.
 6. **Document**: update docs, `sdd.yaml`, `.env.example`, component docs, spec status.
 7. **Hand off** using the format below.
 

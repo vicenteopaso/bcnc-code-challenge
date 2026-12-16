@@ -51,8 +51,7 @@ Columns: **Scope** is where the value is available (`Server`, `Client`, `Build`,
 | `tsconfig.json`           | TypeScript (strict)                          |
 | `eslint.config.mjs`       | Lint rules, including layer boundaries       |
 | `vitest.config.ts`        | Unit tests and coverage thresholds           |
-| `playwright.config.ts`    | E2E, visual, and a11y projects               |
-| `lighthouserc.json`       | Lighthouse CI budgets                        |
+| `playwright.config.ts`    | E2E and a11y projects                        |
 | `next.config.mjs`         | Framework config and security headers        |
 | `.github/workflows/*`     | CI/CD                                        |
 

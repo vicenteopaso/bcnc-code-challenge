@@ -50,14 +50,14 @@ One checklist for every change, human or AI-authored. Automated checks cover a l
 - [ ] Every interactive element is reachable and operable by keyboard; focus is visible; no traps
 - [ ] Forms: labels bound to inputs; errors announced and associated (`aria-describedby`)
 - [ ] ARIA is used only where native HTML cannot do the job, and correctly
-- [ ] Contrast of at least 4.5:1 for text (3:1 for large text and UI components) in every theme
+- [ ] Contrast of at least 4.5:1 for text (3:1 for large text and UI components)
 - [ ] Images have meaningful `alt` or `alt=""`; media has captions or transcripts
 - [ ] Respects `prefers-reduced-motion`; nothing relies on color alone
 - [ ] Verified with axe and a manual keyboard pass (and a screen reader for new patterns)
 
 ## 4. Testing
 
-- [ ] New behavior has unit tests; user flows have e2e tests; UI changes have visual/a11y checks
+- [ ] New behavior has unit tests; user flows have e2e tests; UI changes have a11y checks
 - [ ] Bug fixes include a regression test that fails without the fix
 - [ ] Tests cite spec requirement IDs where applicable
 - [ ] Tests assert behavior, not implementation; no fixed sleeps; dynamic content is masked or frozen
@@ -70,20 +70,16 @@ One checklist for every change, human or AI-authored. Automated checks cover a l
 - [ ] Images sized and optimized; fonts loaded without layout shift
 - [ ] No large new dependency without a bundle-size check; granular imports
 - [ ] Data fetching avoids waterfalls and N+1 patterns; caching is keyed and bounded
-- [ ] Lighthouse/Core Web Vitals budgets still met
 
-## 6. SEO (public pages)
+## 6. SEO (retired, ADR-0008)
 
-- [ ] Unique `<title>` and meta description; canonical URL set
-- [ ] Open Graph and social metadata present; structured data valid
-- [ ] Indexability as intended (robots, sitemap, status codes); 404s are real 404s
-- [ ] Heading structure and internal links make sense without styling
+- [ ] Each page has a meaningful `<title>`; heading structure makes sense without styling
 
 ## 7. Architecture and maintainability
 
 - [ ] Layer boundaries respected; no cross-layer imports
 - [ ] No shared mutable state; side effects isolated in the right layer
-- [ ] Centralized utilities used (logging, sanitization, validation, metadata)
+- [ ] Centralized utilities used (`logError`, `sanitizeHtml`, validation, metadata)
 - [ ] The simplest design that meets the spec; no speculative abstractions
 - [ ] Failure modes handled: timeouts, retries with limits, partial failure, idempotency
 
@@ -129,7 +125,7 @@ One checklist for every change, human or AI-authored. Automated checks cover a l
 1. New env var missing from `.env.example` and `CONFIGURATION.md`
 2. Error path returns `error.message` to the client
 3. Missing validation on a new route or server action
-4. Contrast failure in dark theme or high-contrast mode
+4. Contrast failure in high-contrast mode
 5. Focus lost after closing a dialog
 6. Test passes only because it asserts nothing
 7. Spec or `sdd.yaml` not updated after a design change

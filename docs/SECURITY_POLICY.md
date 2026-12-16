@@ -16,7 +16,7 @@ Replace with your own. Review when the architecture or data changes.
 | Asset / surface        | Threats                                   | Controls                                              |
 | ---------------------- | ----------------------------------------- | ----------------------------------------------------- |
 | Public forms and APIs  | Spam, abuse, injection, enumeration       | Schema validation, rate limit, bot protection, generic errors |
-| Rendered user content  | XSS                                       | Sanitization, strict CSP, controlled markdown components |
+| Episode description HTML (iTunes) | XSS                            | `sanitizeHtml` allow-list rendered only via `SafeHtml` ([ADR-0009](./adr/0009-sanitize-episode-html-in-one-helper.md)), strict CSP |
 | Secrets and tokens     | Leak via repo, logs, client bundle        | Env vars, secret scanning, redacting logger, `NEXT_PUBLIC_*` discipline |
 | Dependencies           | Known CVEs, malicious packages            | Audit in CI, lockfile, update bot, review of new deps |
 | CI/CD                  | Token theft, workflow injection           | Least-privilege `permissions`, pinned actions, no untrusted input in `run:` |
