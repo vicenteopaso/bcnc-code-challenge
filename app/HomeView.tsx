@@ -25,14 +25,20 @@ export function HomeView() {
     endLoading.current = end;
     return end;
   }, []);
-  const handleRevealed = useCallback(() => endLoading.current?.(), []);
+  // Also rendered into the server HTML as `data-loading`, which the bar's stylesheet reads so the
+  // bar shows before hydration.
+  const [waiting, setWaiting] = useState(true);
+  const handleRevealed = useCallback(() => {
+    endLoading.current?.();
+    setWaiting(false);
+  }, []);
   const nothingToShow = visible.length === 0;
   useEffect(() => {
     if (nothingToShow) endLoading.current?.();
   }, [nothingToShow]);
 
   return (
-    <main className={styles.main}>
+    <main className={styles.main} data-loading={waiting && !nothingToShow}>
       <div className={styles.toolbar}>
         <h1 className={styles.heading}>Top podcasts</h1>
         <FilterBar value={query} count={visible.length} onChange={setQuery} />

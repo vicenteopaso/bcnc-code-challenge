@@ -120,4 +120,14 @@ describe("HomeView loading bar", () => {
 
     expect(getSnapshot()).toBe(false);
   });
+
+  it("marks the page as loading until a tile is revealed, for the stylesheet to read", () => {
+    const { container, unmount } = renderHome(podcasts);
+    expect(container.querySelector("main")).toHaveAttribute("data-loading", "true");
+
+    filterBy("zzz");
+    expect(container.querySelector("main")).toHaveAttribute("data-loading", "false");
+
+    unmount();
+  });
 });

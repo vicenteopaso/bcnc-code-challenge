@@ -29,6 +29,10 @@ The layout renders `NavigationStatus` (`app/NavigationStatus.tsx`), which feeds 
 - The bar is `aria-hidden`.
 - Under `prefers-reduced-motion` the bar is static instead of sliding.
 
+## Home page loading
+
+The home page renders `<main data-loading="true">` until its first tile is revealed. The bar's stylesheet reads it (`body:has(main[data-loading="true"])`, with `scripting: enabled`), so the bar is already active in the server HTML, before hydration. After hydration the home view holds a pending navigation for the same period. Browsers without `:has` simply show the bar from hydration on.
+
 ## Design tokens
 
 `--color-border`, `--color-accent`, `--color-accent-soft`, `--duration-fast`, `--ease-out`. The violet accent on white is 6.49:1, above the 3:1 needed for graphics.

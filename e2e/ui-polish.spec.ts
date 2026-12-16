@@ -122,6 +122,23 @@ test.describe("entrance animations", () => {
     await expect(page.locator("header [data-active]")).toHaveAttribute("data-active", "false");
   });
 
+  // AC-0008-08: without hydration the server-rendered page already shows the bar as active.
+  test("shows the bar before the page has hydrated", async ({ page }) => {
+    await page.route("**/_next/static/**/*.js", (route) => route.abort());
+
+    await page.goto("/");
+
+    const bar = page.locator("header [data-active]");
+    await expect(bar).toHaveAttribute("data-active", "false");
+    const style = await bar.evaluate((node) => {
+      const track = getComputedStyle(node, "::before");
+      const sweep = getComputedStyle(node, "::after");
+      return { track: track.backgroundColor, sweep: sweep.opacity };
+    });
+    expect(style.track).toBe("rgb(239, 235, 255)");
+    expect(style.sweep).toBe("1");
+  });
+
   test("reveals a tile after the timeout if its artwork never arrives", async ({ page }) => {
     await page.route("**/_next/image**", () => new Promise(() => {}));
 
