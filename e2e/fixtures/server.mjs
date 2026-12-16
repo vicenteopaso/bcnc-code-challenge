@@ -16,6 +16,11 @@ createServer(async (request, response) => {
   const url = new URL(request.url ?? "/", `http://localhost:${PORT}`);
 
   if (url.pathname === "/health") return send(response, 200, "{}");
+  if (url.pathname.startsWith("/audio/")) {
+    // A short silent clip so the native player can load metadata without the network.
+    response.writeHead(200, { "content-type": "audio/wav", "accept-ranges": "none" });
+    return response.end(await readFile(new URL("./silence.wav", import.meta.url)));
+  }
   if (url.pathname.startsWith("/art/")) {
     // A flat placeholder square so artwork requests succeed without touching the network.
     response.writeHead(200, { "content-type": "image/png" });

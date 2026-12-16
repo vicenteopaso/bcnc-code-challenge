@@ -1,5 +1,5 @@
 {
-  "resultCount": 3,
+  "resultCount": 4,
   "results": [
     {
       "wrapperType": "track",
@@ -18,7 +18,7 @@
       "releaseDate": "2016-03-01T08:00:00Z",
       "trackTimeMillis": 840000,
       "description": "<p>Hello <strong>world</strong></p>",
-      "episodeUrl": "https://example.test/5001.mp3"
+      "episodeUrl": "http://localhost:3101/audio/5001.wav"
     },
     {
       "wrapperType": "podcastEpisode",
@@ -28,7 +28,17 @@
       "releaseDate": "2016-02-18T08:00:00Z",
       "trackTimeMillis": 903000,
       "description": "Plain text",
-      "episodeUrl": "https://example.test/5002.mp3"
+      "episodeUrl": "http://localhost:3101/audio/5002.wav"
+    },
+    {
+      "wrapperType": "podcastEpisode",
+      "kind": "podcast-episode",
+      "trackId": 5003,
+      "trackName": "Hostile Episode",
+      "releaseDate": "2016-01-05T08:00:00Z",
+      "trackTimeMillis": 61000,
+      "description": "<p>Safe text</p><script>window.__pwned = true</script><img src=x onerror=\"window.__pwned = true\"><p><a href=\"javascript:window.__pwned = true\">bad link</a> and <a href=\"https://example.com/x\">good link</a></p>",
+      "episodeUrl": "http://localhost:3101/audio/5003.wav"
     }
   ]
 }
