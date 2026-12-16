@@ -39,11 +39,20 @@
     "jsdom": "^31.3.0",
     "lint-staged": "^17.7.0",
     "prettier": "^3.10.3",
-    "typescript": "^7.0.2",
+    "typescript": "^6.0.3",
     "vitest": "^5.1.2"
   },
   "packageManager": "pnpm@12.18.0",
   "engines": {
     "node": ">=24"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,mjs}": [
+      "prettier --write",
+      "eslint --max-warnings 0"
+    ],
+    "*.{css,json}": [
+      "prettier --write"
+    ]
   }
 }
