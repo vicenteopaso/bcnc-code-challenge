@@ -19,7 +19,7 @@ Review feedback on the running app: the accent colour is a default blue, the fil
 - A distinctive accent colour, applied through the existing role tokens.
 - A sticky, compact header with a more prominent progress bar on its bottom edge, visible at any scroll position.
 - A squarer filter input.
-- Home tiles reveal with a very short rise-and-fade once they are in view and their artwork has loaded; episode rows enter with a 25ms stagger.
+- Home tiles reveal with a very short rise-and-fade once they are in view and their artwork has loaded; episode rows enter with a 15ms stagger.
 - Descriptions and titles from Apple wrap correctly; nothing overflows the sidebar.
 
 **Non-goals**
@@ -46,7 +46,8 @@ Review feedback on the running app: the accent colour is a default blue, the fil
 - REQ-0008-06: Non-breaking spaces (U+00A0 and `&nbsp;`) in podcast summaries, episode titles and episode descriptions MUST be replaced with normal spaces before display, and long unbroken strings MUST wrap inside the sidebar.
 - REQ-0008-08: A home tile MUST stay hidden until it is in the viewport and its artwork has loaded (or failed, or 2 seconds have passed since it came into view), then rise 4px and fade in over 150ms; its space MUST be reserved so nothing shifts.
 - REQ-0008-09: Reveals MUST be at least 20ms apart (`lib/reveal-queue.ts`, domain layer), and a reveal MUST NOT be delayed more than 400ms by the queue.
-- REQ-0008-10: Episode rows MUST enter with a 25ms delay between consecutive rows, for the first 24 rows only (later rows share the 600ms delay), each over 140ms.
+- REQ-0008-10: Episode rows MUST enter with a 15ms delay between consecutive rows, for the first 30 rows only (later rows share the 450ms delay), each over 110ms.
+- REQ-0008-12: While the home page has podcasts to show, the navigation bar MUST be active from the moment the page mounts until the first tile is revealed (or there is nothing to reveal); a tile MUST NOT wait for anything beyond its own artwork and the viewport.
 - REQ-0008-11: Without JavaScript, and under `prefers-reduced-motion`, tiles and rows MUST be visible with no movement.
 - REQ-0008-07: No hard-coded colour values MUST remain outside `styles/tokens.css`.
 
@@ -57,7 +58,8 @@ Review feedback on the running app: the accent colour is a default blue, the fil
 - AC-0008-03 (REQ-0008-06): Given a description of words joined by U+00A0, then it wraps within the sidebar width, with no horizontal overflow.
 - AC-0008-04 (REQ-0008-01): axe reports no violations on any view.
 - AC-0008-05 (REQ-0008-08): Given an artwork request held back, then its tile stays hidden; when released, the tile is revealed.
-- AC-0008-06 (REQ-0008-10): Then the third row's animation delay is 50ms and the thirtieth's is 600ms.
+- AC-0008-07 (REQ-0008-12): Given every artwork request held back, then the bar is active; when released, the first tile is revealed and the bar goes idle.
+- AC-0008-06 (REQ-0008-10): Then the third row's animation delay is 30ms and the thirty-first's is 450ms.
 
 ## 6. Cross-cutting concerns
 

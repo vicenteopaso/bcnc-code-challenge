@@ -38,7 +38,7 @@ One podcast in the home grid: artwork, title and author. Use it for podcast list
 
 Default, hover (artwork lifts), focus-visible (ring and lift). No disabled state.
 
-**Reveal.** The card is hidden (`data-revealed="false"`, opacity 0, 4px down, space reserved) until it is in the viewport and its artwork has loaded, failed, or 2 seconds have passed; then `lib/reveal-queue.ts` spaces reveals at least 20ms apart (never more than 400ms of delay) and the card rises and fades in over 150ms. Below-the-fold cards are not scheduled until scrolled to. Without JavaScript (`scripting: none`) and under reduced motion the card shows without movement. See SPEC-0008.
+**Reveal.** The card is hidden (`data-revealed="false"`, opacity 0, 4px down, space reserved) until it is in the viewport and its artwork has loaded, failed, or 2 seconds have passed; then `lib/reveal-queue.ts` spaces reveals at least 20ms apart (never more than 400ms of delay) and the card rises and fades in over 150ms. The first reveal runs immediately. `onRevealed` reports it once; the home view uses it to end the navigation bar, which is active from mount until the first tile appears. Below-the-fold cards are not scheduled until scrolled to. Without JavaScript (`scripting: none`) and under reduced motion the card shows without movement. See SPEC-0008.
 
 ## Testing
 
