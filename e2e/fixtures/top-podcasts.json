@@ -7,13 +7,13 @@
         },
         "im:image": [
           {
-            "label": "https://example.test/111-55.png",
+            "label": "http://localhost:3101/art/111-55.svg",
             "attributes": {
               "height": "55"
             }
           },
           {
-            "label": "https://example.test/111-170.png",
+            "label": "http://localhost:3101/art/111-170.svg",
             "attributes": {
               "height": "170"
             }
@@ -37,13 +37,13 @@
         },
         "im:image": [
           {
-            "label": "https://example.test/222-55.png",
+            "label": "http://localhost:3101/art/222-55.svg",
             "attributes": {
               "height": "55"
             }
           },
           {
-            "label": "https://example.test/222-170.png",
+            "label": "http://localhost:3101/art/222-170.svg",
             "attributes": {
               "height": "170"
             }
@@ -67,13 +67,13 @@
         },
         "im:image": [
           {
-            "label": "https://example.test/999-55.png",
+            "label": "http://localhost:3101/art/999-55.svg",
             "attributes": {
               "height": "55"
             }
           },
           {
-            "label": "https://example.test/999-170.png",
+            "label": "http://localhost:3101/art/999-170.svg",
             "attributes": {
               "height": "170"
             }

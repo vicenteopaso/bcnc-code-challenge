@@ -13,7 +13,7 @@ test.describe("home view", () => {
 
     await page.goto("/");
 
-    await expect(page.getByRole("heading", { level: 1, name: "Top 100 podcasts" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Top podcasts" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Podcaster" })).toHaveAttribute("href", "/");
     expect(problems).toEqual([]);
   });

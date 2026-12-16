@@ -17,7 +17,7 @@ test("navigating between the three views never reloads the document", async ({ p
 
   await page.getByRole("link", { name: "Podcaster" }).click();
   await expect(page).toHaveURL(/\/$/);
-  await expect(page.getByRole("heading", { level: 1, name: "Top 100 podcasts" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Top podcasts" })).toBeVisible();
 
   const marker = await page.evaluate(() => (window as unknown as { __marker?: string }).__marker);
   expect(marker).toBe("kept");
