@@ -7,6 +7,10 @@
   padding: var(--space-12) var(--space-6) var(--space-16);
 }
 
+.breadcrumbs {
+  grid-column: 1 / -1;
+}
+
 .sidebar {
   max-width: 18rem;
 }

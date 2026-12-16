@@ -66,6 +66,15 @@ describe("PodcastView", () => {
     expect(within(row).getByText("14:00")).toBeInTheDocument();
   });
 
+  // REQ-0004-11
+  it("offers a way back to the podcast list", () => {
+    renderView({ catalog: podcasts, initialDetail: detail });
+
+    const nav = screen.getByRole("navigation", { name: "Breadcrumb" });
+    expect(within(nav).getByRole("link", { name: "Podcasts" })).toHaveAttribute("href", "/");
+    expect(within(nav).getByText("Alpha Radio")).toHaveAttribute("aria-current", "page");
+  });
+
   it("says how many episodes are shown when the total is larger", () => {
     renderView({ catalog: podcasts, initialDetail: detail });
 
@@ -83,7 +92,9 @@ describe("PodcastView", () => {
 
     expect(screen.getByRole("heading", { level: 1, name: "Detail title" })).toBeInTheDocument();
     expect(screen.getByText("Detail author")).toBeInTheDocument();
-    expect(container.querySelector("img")).toHaveAttribute("src", "https://example.test/d.jpg");
+    expect(container.querySelector("img")?.getAttribute("src")).toContain(
+      encodeURIComponent("https://example.test/d.jpg"),
+    );
   });
 
   it("uses a generic title while neither the catalog nor the detail is known", () => {

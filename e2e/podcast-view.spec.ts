@@ -55,4 +55,24 @@ test.describe("podcast view", () => {
     const wideTable = await table.boundingBox();
     expect(wideTable?.x).toBeGreaterThan((wideSidebar?.x ?? 0) + (wideSidebar?.width ?? 0));
   });
+
+  // REQ-0004-11
+  test("goes back to the list from the breadcrumb without reloading", async ({ page }) => {
+    await page.goto("/");
+    await page.evaluate(() => {
+      (window as unknown as { __marker: string }).__marker = "kept";
+    });
+    await page.getByRole("link", { name: "Alpha Radio" }).click();
+
+    await page
+      .getByRole("navigation", { name: "Breadcrumb" })
+      .getByRole("link", { name: "Podcasts" })
+      .click();
+
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Top podcasts" })).toBeVisible();
+    expect(await page.evaluate(() => (window as unknown as { __marker?: string }).__marker)).toBe(
+      "kept",
+    );
+  });
 });

@@ -2,6 +2,7 @@
 
 import { usePodcastDetail } from "@/app/hooks/use-podcasts";
 import { useCatalog } from "@/app/providers/CatalogProvider";
+import { Breadcrumbs } from "@/app/components/Breadcrumbs";
 import { EpisodeTable } from "@/app/components/EpisodeTable";
 import { PodcastSidebar } from "@/app/components/PodcastSidebar";
 import type { PodcastDetail } from "@/lib/podcasts/schemas";
@@ -29,6 +30,9 @@ export function PodcastView({
 
   return (
     <main className={styles.layout}>
+      <div className={styles.breadcrumbs}>
+        <Breadcrumbs items={[{ label: "Podcasts", href: "/" }, { label: sidebar.title }]} />
+      </div>
       <div className={styles.sidebar}>
         <PodcastSidebar {...sidebar} />
       </div>
