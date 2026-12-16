@@ -4,6 +4,22 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-16
+
+### Added
+
+- Data layer: zod-validated iTunes client (direct calls, 200-episode lookups, numeric-id check), `localStorage` cache adapter, pure helpers (`filterPodcasts`, `formatDuration`, `formatDate`, `isFresh`).
+- Two-tier one-day cache ([ADR-0010](./docs/adr/0010-two-tier-cache-and-hooks-layer.md)): server data cache seeded into the browser cache by `useCachedResource`, with a browser fallback when the server fetch fails.
+- Custom hooks (`useCachedResource`, `useTopPodcasts`, `usePodcastDetail`) and `CatalogProvider` Context.
+- Routes `/`, `/podcast/{id}` and `/podcast/{id}/episode/{id}` rendering real data on the server (unstyled until steps 4-6); invalid ids return 404.
+- E2E fixture server (`ITUNES_API_BASE_URL`), navigation, SSR and cache tests; axe audits all three views.
+- SPEC-0002 and ADR-0010.
+
+### Changed
+
+- New `state` layer (`app/hooks`, `app/providers`) in `sdd.yaml`, `docs/ARCHITECTURE.md` and the lint boundaries.
+- No CORS proxy: iTunes sends CORS headers, so `allorigins.win` is not used.
+
 ## [0.2.0] - 2026-12-16
 
 ### Added

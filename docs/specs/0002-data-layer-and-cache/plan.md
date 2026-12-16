@@ -4,7 +4,7 @@
 | ------ | ----------------------------------------------------------------------------- |
 | Spec   | [spec.md](./spec.md)                                                          |
 | ADR    | [ADR-0010](../../adr/0010-two-tier-cache-and-hooks-layer.md)                  |
-| Status | approved                                                                      |
+| Status | implemented                                                                      |
 
 ## 1. Approach
 
@@ -55,6 +55,6 @@ Merge with a merge commit; revert the merge to roll back. Tag `v0.3.0` only on e
 
 ## 7. Documentation to update
 
-- [ ] `sdd.yaml` (`state` layer, external services), `docs/ARCHITECTURE.md`
-- [ ] `docs/CONFIGURATION.md` and `.env.example` (`ITUNES_API_BASE_URL`)
-- [ ] SPEC-0001 matrix row for the proxy; `CHANGELOG.md`; ADR index
+- [x] `sdd.yaml` (`state` layer, external services), `docs/ARCHITECTURE.md`
+- [x] `docs/CONFIGURATION.md` and `.env.example` (`ITUNES_API_BASE_URL`)
+- [x] SPEC-0001 matrix row for the proxy; `CHANGELOG.md`; ADR index

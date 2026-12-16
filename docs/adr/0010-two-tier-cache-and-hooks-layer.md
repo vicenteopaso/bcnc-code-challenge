@@ -73,5 +73,5 @@ The challenge requires the top-100 list and each podcast's detail to be stored i
 
 ## Follow-ups
 
-- [ ] `sdd.yaml`, `docs/ARCHITECTURE.md`, `docs/CONFIGURATION.md` and `.env.example` updated in the SPEC-0002 PR
+- [x] `sdd.yaml`, `docs/ARCHITECTURE.md`, `docs/CONFIGURATION.md` and `.env.example` updated in the SPEC-0002 PR
 - [ ] README cache section in step 8
