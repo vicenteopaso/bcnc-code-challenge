@@ -20,7 +20,7 @@
           }
         ],
         "summary": {
-          "label": "Songs, dissected."
+          "label": "A\u00a0long\u00a0description\u00a0whose\u00a0words\u00a0are\u00a0joined\u00a0by\u00a0non-breaking\u00a0spaces\u00a0just\u00a0like\u00a0Apple\u00a0writes\u00a0some\u00a0of\u00a0its\u00a0feed\u00a0text\u00a0so\u00a0it\u00a0cannot\u00a0wrap\u00a0unless\u00a0normalized"
         },
         "im:artist": {
           "label": "Ana"

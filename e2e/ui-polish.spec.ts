@@ -1,0 +1,95 @@
+import { expect, test } from "@playwright/test";
+
+// SPEC-0008
+test.describe("sticky header and navigation bar", () => {
+  test("keeps the header at the top while scrolling", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 320 });
+    await page.goto("/podcast/111");
+
+    await page.evaluate(() => window.scrollTo(0, 400));
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+
+    const header = await page.getByRole("banner").boundingBox();
+    expect(header?.y).toBe(0);
+  });
+
+  // AC-0008-01: hold a navigation while scrolled; the bar must be on screen.
+  test("shows the bar inside the viewport while a navigation is pending after scrolling", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 320 });
+    await page.goto("/podcast/111");
+    await page.evaluate(() => window.scrollTo(0, 400));
+
+    let release = () => {};
+    const held = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    await page.route("**/podcast/111/episode/**", async (route) => {
+      const headers = route.request().headers();
+      if (headers["rsc"] && !headers["next-router-prefetch"]) await held;
+      await route.continue();
+    });
+
+    await page.getByRole("link", { name: "Episode One" }).click();
+
+    const bar = page.locator("header [data-active]");
+    await expect(bar).toHaveAttribute("data-active", "true");
+    const box = await bar.boundingBox();
+    expect(box?.y).toBeGreaterThanOrEqual(0);
+    expect((box?.y ?? 0) + (box?.height ?? 0)).toBeLessThanOrEqual(320);
+    expect(box?.height).toBeGreaterThanOrEqual(3);
+
+    release();
+    await expect(page.getByRole("heading", { level: 1, name: "Episode One" })).toBeVisible();
+  });
+
+  // AC-0008-02: the sidebar sticks below the header, never under it.
+  test("offsets the sticky sidebar by the header height", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/podcast/111");
+
+    const header = await page.getByRole("banner").boundingBox();
+    // The sticky wrapper is the sidebar's parent in the page layout.
+    const wrapper = await page.getByRole("complementary").evaluate((node) => {
+      const style = getComputedStyle(node.parentElement ?? node);
+      return { position: style.position, top: parseFloat(style.top) };
+    });
+
+    expect(wrapper.position).toBe("sticky");
+    expect(wrapper.top).toBeGreaterThanOrEqual(header?.height ?? Infinity);
+  });
+});
+
+test.describe("navigation bar track", () => {
+  // The divider is always present: the bar never appears from nothing.
+  test("keeps the bar's track in place while idle", async ({ page }) => {
+    await page.goto("/podcast/111");
+
+    const bar = page.locator("header [data-active]");
+    await expect(bar).toHaveAttribute("data-active", "false");
+    const box = await bar.boundingBox();
+    expect(box?.height).toBe(3);
+    const track = await bar.evaluate((node) => {
+      const style = getComputedStyle(node, "::before");
+      return { content: style.content, background: style.backgroundColor };
+    });
+    expect(track.content).not.toBe("none");
+    expect(track.background).not.toBe("rgba(0, 0, 0, 0)");
+  });
+});
+
+test.describe("description wrapping", () => {
+  // AC-0008-03: words joined by non-breaking spaces still wrap inside the sidebar.
+  test("does not overflow the sidebar with a non-breaking-space description", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/podcast/111");
+
+    const overflow = await page.getByRole("complementary").evaluate((node) => ({
+      scroll: node.scrollWidth,
+      client: node.clientWidth,
+    }));
+    expect(overflow.scroll).toBeLessThanOrEqual(overflow.client);
+    await expect(page.getByRole("complementary")).toContainText("A long description whose words");
+  });
+});

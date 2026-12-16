@@ -8,10 +8,10 @@ test("seeds the browser cache with the server-rendered list", async ({ page }) =
   await page.goto("/");
 
   await expect
-    .poll(() => page.evaluate(() => window.localStorage.getItem("podcaster:top-podcasts:v1")))
+    .poll(() => page.evaluate(() => window.localStorage.getItem("podcaster:top-podcasts:v2")))
     .not.toBeNull();
   const entry = await page.evaluate(() => {
-    const raw = window.localStorage.getItem("podcaster:top-podcasts:v1");
+    const raw = window.localStorage.getItem("podcaster:top-podcasts:v2");
     return JSON.parse(raw ?? "null") as { fetchedAt: number; data: unknown[] };
   });
   expect(typeof entry.fetchedAt).toBe("number");
