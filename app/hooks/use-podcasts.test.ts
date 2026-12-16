@@ -1,7 +1,7 @@
 import { renderHook, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Podcast, PodcastDetail } from "@/lib/podcasts/schemas";
-import { usePodcastDetail, useTopPodcasts } from "./use-podcasts";
+import { usePodcastDetail, usePruneStaleCache, useTopPodcasts } from "./use-podcasts";
 
 const { fetchTopPodcasts, fetchPodcastDetail } = vi.hoisted(() => ({
   fetchTopPodcasts: vi.fn(),
@@ -45,5 +45,22 @@ describe("usePodcastDetail", () => {
     await waitFor(() => expect(result.current.data).toEqual(detail));
     expect(fetchPodcastDetail).toHaveBeenCalledWith("7");
     expect(window.localStorage.getItem("podcaster:podcast:7:v3")).not.toBeNull();
+  });
+});
+
+// REQ-0009-05
+describe("usePruneStaleCache", () => {
+  it("removes entries of older cache-key versions and keeps current ones", () => {
+    window.localStorage.setItem("podcaster:top-podcasts:v1", "{}");
+    window.localStorage.setItem("podcaster:podcast:7:v2", "{}");
+    window.localStorage.setItem("podcaster:top-podcasts:v2", "{}");
+    window.localStorage.setItem("podcaster:podcast:7:v3", "{}");
+
+    renderHook(() => usePruneStaleCache());
+
+    expect(window.localStorage.getItem("podcaster:top-podcasts:v1")).toBeNull();
+    expect(window.localStorage.getItem("podcaster:podcast:7:v2")).toBeNull();
+    expect(window.localStorage.getItem("podcaster:top-podcasts:v2")).toBe("{}");
+    expect(window.localStorage.getItem("podcaster:podcast:7:v3")).toBe("{}");
   });
 });

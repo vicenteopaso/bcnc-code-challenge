@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { isFresh, ONE_DAY_MS } from "./cache-policy";
+import {
+  isCurrentCacheKey,
+  isFresh,
+  ONE_DAY_MS,
+  podcastCacheKey,
+  TOP_PODCASTS_CACHE_KEY,
+} from "./cache-policy";
 
 // REQ-0002-04 / AC-0002-02
 describe("isFresh", () => {
@@ -23,5 +29,24 @@ describe("isFresh", () => {
 
   it("honours a custom ttl", () => {
     expect(isFresh(now - 1001, now, 1000)).toBe(false);
+  });
+});
+
+// REQ-0009-05
+describe("cache keys", () => {
+  it("builds the current keys", () => {
+    expect(TOP_PODCASTS_CACHE_KEY).toBe("podcaster:top-podcasts:v2");
+    expect(podcastCacheKey("42")).toBe("podcaster:podcast:42:v3");
+  });
+
+  it.each([
+    ["podcaster:top-podcasts:v2", true],
+    ["podcaster:podcast:42:v3", true],
+    ["podcaster:top-podcasts:v1", false],
+    ["podcaster:podcast:42:v2", false],
+    ["podcaster:podcast::v3", false],
+    ["podcaster:something-else", false],
+  ])("%s is current: %s", (key, current) => {
+    expect(isCurrentCacheKey(key)).toBe(current);
   });
 });

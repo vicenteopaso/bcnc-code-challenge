@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useMemo, type ReactNode } from "react";
-import { useTopPodcasts } from "@/app/hooks/use-podcasts";
+import { usePruneStaleCache, useTopPodcasts } from "@/app/hooks/use-podcasts";
 import type { Podcast } from "@/lib/podcasts/schemas";
 import type { ResourceStatus } from "@/app/hooks/use-cached-resource";
 
@@ -20,6 +20,7 @@ export function CatalogProvider({
   initialPodcasts?: Podcast[];
   children: ReactNode;
 }) {
+  usePruneStaleCache();
   const { data, status } = useTopPodcasts(initialPodcasts);
   const value = useMemo(() => ({ podcasts: data, status }), [data, status]);
   return <CatalogContext value={value}>{children}</CatalogContext>;
