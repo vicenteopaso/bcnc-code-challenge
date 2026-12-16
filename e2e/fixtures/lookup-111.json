@@ -5,7 +5,10 @@
       "wrapperType": "track",
       "kind": "podcast",
       "collectionId": 111,
-      "trackCount": 66
+      "trackCount": 66,
+      "collectionName": "Alpha Radio",
+      "artistName": "Ana",
+      "artworkUrl600": "http://localhost:3101/art/111-600.svg"
     },
     {
       "wrapperType": "podcastEpisode",

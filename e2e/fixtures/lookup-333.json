@@ -1,0 +1,24 @@
+{
+  "resultCount": 2,
+  "results": [
+    {
+      "wrapperType": "track",
+      "kind": "podcast",
+      "collectionId": 333,
+      "trackCount": 1,
+      "collectionName": "Outsider Show",
+      "artistName": "Olga",
+      "artworkUrl600": "http://localhost:3101/art/333-600.svg"
+    },
+    {
+      "wrapperType": "podcastEpisode",
+      "kind": "podcast-episode",
+      "trackId": 6001,
+      "trackName": "Beat One",
+      "releaseDate": "2015-12-17T08:00:00Z",
+      "trackTimeMillis": 1227000,
+      "description": "Beats",
+      "episodeUrl": "https://example.test/6001.mp3"
+    }
+  ]
+}

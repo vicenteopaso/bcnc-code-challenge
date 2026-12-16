@@ -5,7 +5,10 @@
       "wrapperType": "track",
       "kind": "podcast",
       "collectionId": 999,
-      "trackCount": 5
+      "trackCount": 5,
+      "collectionName": "Gamma Waves",
+      "artistName": "Cy",
+      "artworkUrl600": "http://localhost:3101/art/999-600.svg"
     },
     {
       "wrapperType": "podcastEpisode",
