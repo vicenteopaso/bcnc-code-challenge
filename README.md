@@ -1,6 +1,6 @@
-# {{PROJECT_NAME}}
+# podcaster
 
-{{PROJECT_DESCRIPTION}}
+Podcaster: a Next.js single-page app to browse Apple's top 100 music podcasts and play their episodes (BCNC front-end technical challenge).
 
 > **Using this as a template?** Read [`TEMPLATE_SETUP.md`](./TEMPLATE_SETUP.md) first. It takes about 15 minutes and ends with a repository that has no placeholders left. Delete this notice when done.
 

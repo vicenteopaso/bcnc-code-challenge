@@ -3,8 +3,8 @@
 |                |                                    |
 | -------------- | ---------------------------------- |
 | **Status**     | Accepted                           |
-| **Date**       | {{YEAR}}-01-01                     |
-| **Deciders**   | {{GITHUB_OWNER}}                   |
+| **Date**       | 2026-12-16                     |
+| **Deciders**   | vicenteopaso                   |
 | **Area**       | CI, quality assurance              |
 | **Related**    | ADR-0001                           |
 

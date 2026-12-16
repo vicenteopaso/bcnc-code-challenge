@@ -10,9 +10,9 @@
 # `node scripts/init-template.mjs`.
 
 version: 1
-name: "{{PROJECT_NAME}}"
+name: "podcaster"
 description: >
-  {{PROJECT_DESCRIPTION}}
+  Podcaster: a Next.js single-page app to browse Apple's top 100 music podcasts and play their episodes (BCNC front-end technical challenge).
 status: active # draft | active | deprecated
 
 principles:
