@@ -2,7 +2,7 @@
 
 Podcaster: a Next.js single-page app to browse Apple's top 100 music podcasts and play their episodes (BCNC front-end technical challenge).
 
-> **Status:** governance set up; application code comes in the next steps. Each step is tagged on `main` (`v0.0.0` is the untouched template clone).
+> **Status:** step 2 (`v0.2.0`): the app is scaffolded with its quality gates. The podcast features arrive in the next steps. Each step is tagged on `main` (`v0.0.0` is the untouched template clone).
 
 ## What this is
 
@@ -46,14 +46,40 @@ Read [`docs/SDD_GUIDE.md`](./docs/SDD_GUIDE.md) for the workflow.
 
 The full map is in [`docs/README.md`](./docs/README.md).
 
-## Quick start (once the app is scaffolded)
+## Run it
+
+Requires Node 24 (see `.nvmrc`) and pnpm (`corepack enable`).
 
 ```bash
-corepack enable
 pnpm install
-pnpm dev
-pnpm verify        # what CI runs
 ```
+
+**Development mode** (unminified assets, source maps, hot reload) at <http://localhost:3000>:
+
+```bash
+pnpm dev
+```
+
+**Production mode** (minified, bundled assets) at <http://localhost:3000>:
+
+```bash
+pnpm build
+pnpm start
+```
+
+## Quality gates
+
+| Command | What it does |
+| ------- | ------------ |
+| `pnpm lint` | ESLint, zero warnings; also enforces the layer boundaries, `no-console` and `react/no-danger` |
+| `pnpm typecheck` | TypeScript in strict mode |
+| `pnpm format` | Prettier |
+| `pnpm test` / `pnpm coverage` | Vitest and Testing Library; coverage thresholds 80/80/75/80 |
+| `pnpm test:e2e` | Playwright on Desktop Chrome against the production build (run `pnpm build` first) |
+| `pnpm test:a11y` | axe audit (WCAG 2.1 AA) against the production build |
+| `pnpm verify` | lint, typecheck, coverage, build and e2e: what CI runs |
+
+First-time Playwright setup: `pnpm exec playwright install chromium`.
 
 Governance checks run without any application code:
 

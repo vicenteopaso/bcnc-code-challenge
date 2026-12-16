@@ -63,29 +63,22 @@ Handle three states explicitly: loading, success, failure. Failure UI says what 
 
 ## 4. Server-side
 
-### API routes
+### Data fetching (infra layer)
+
+There is no API of our own. Infra adapters call the iTunes APIs, validate the response with a schema, and throw on failure; the caller logs through the helper and renders a generic state.
 
 ```typescript
-export async function POST(request: Request) {
-  const requestId = crypto.randomUUID();
-  try {
-    const parsed = Schema.safeParse(await request.json());
-    if (!parsed.success) {
-      return problem(400, "invalid_request", "The request was not valid.", requestId);
-    }
-    const result = await execute(parsed.data);
-    return Response.json(result, { status: 201 });
-  } catch (error) {
-    logError(error, { context: "POST /api/things", requestId });
-    return problem(500, "internal_error", "Something went wrong. Please try again.", requestId);
-  }
+try {
+  return await fetchTopPodcasts();
+} catch (error) {
+  logError(error, { context: "load-top-podcasts" });
+  return [];
 }
 ```
 
-- Return the same error shape everywhere (see [API Patterns](./API_PATTERNS.md)).
-- Include a `requestId` in the response so support can find the log line.
-- Map known domain errors to specific statuses (400, 401, 403, 404, 409, 429). Everything else is 500.
-- Do not retry non-idempotent operations automatically.
+- Log with a `context` that names the action; never put secrets or personal data in the metadata.
+- Show a generic message, or nothing where the challenge says errors are console-only. Never show `error.message`.
+- Do not retry automatically; the one-day cache already avoids repeat calls.
 
 ### Rendering errors (SSR/SSG)
 

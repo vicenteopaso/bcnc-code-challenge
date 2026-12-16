@@ -4,7 +4,7 @@
 | ------ | --------------------------------------------- |
 | Spec   | [spec.md](./spec.md)                          |
 | ADR    | ADR-0004 to ADR-0009 (all Accepted)           |
-| Status | approved                                      |
+| Status | implemented                                      |
 
 ## 1. Approach
 
@@ -54,6 +54,6 @@ Merge with a merge commit (ADR-0007). Revert the merge commit to roll back. The 
 ## 7. Documentation to update
 
 - [x] ADR statuses and index
-- [ ] `sdd.yaml` layers; `docs/ARCHITECTURE.md`; `docs/ERROR_HANDLING.md` if needed
-- [ ] `README.md` run modes; `CHANGELOG.md`
+- [x] `sdd.yaml` layers; `docs/ARCHITECTURE.md`; `docs/ERROR_HANDLING.md`; `docs/TESTING.md`
+- [x] `README.md` run modes; `CHANGELOG.md`
 - [ ] `.env.example` and `docs/CONFIGURATION.md`: no new variables

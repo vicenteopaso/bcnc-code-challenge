@@ -45,8 +45,8 @@ Thresholds are declared in `sdd.yaml` (`devex.ci.coverage-thresholds`) and enfor
 
 ## 5. Conventions
 
-- Unit/component tests live in `test/unit/` mirroring `app/` and `lib/` (or colocated `*.test.ts`; pick one per repo and say so in `sdd.yaml`).
-- E2E in `test/e2e/`, accessibility in `test/a11y/`.
+- Unit and component tests are colocated with the code as `*.test.ts(x)` (recorded in `sdd.yaml`).
+- E2E flows live in `e2e/*.spec.ts` and axe audits in `e2e/*.a11y.ts`; they run against the production build.
 - Name tests by behavior and cite requirements: `it("REQ-0007-01: rejects a malformed email")`.
 - Arrange–Act–Assert. One reason to fail per test.
 - Query by role and accessible name first (`getByRole`), then label/text; use test IDs only as a last resort.

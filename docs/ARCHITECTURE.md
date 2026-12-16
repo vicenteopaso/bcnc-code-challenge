@@ -1,6 +1,6 @@
 # Architecture
 
-> **Template note:** this document ships with a sensible default for a server-rendered web app (Next.js App Router, TypeScript). Replace the diagrams, layer names, and directory map with your own. Keep it consistent with the `standards.architecture` section of `sdd.yaml` — when they disagree, `sdd.yaml` wins and this file is the bug.
+> Layers and the directory map below are enforced by `eslint.config.mjs` and mirror the `standards.architecture` section of `sdd.yaml`. When they disagree, `sdd.yaml` wins and this file is the bug.
 
 ## 1. Goals
 
@@ -9,58 +9,62 @@
 - **Changeable.** Clear layers and tests let people and agents modify the system without fear.
 - **Explainable.** Every significant decision has an ADR; every feature has a spec.
 
-Non-goals: _list what this system deliberately does not try to do._
+Non-goals: a backend, authentication, i18n, SEO budgets, a dark theme, and small-screen support beyond a responsive layout (desktop Chrome is the target, [ADR-0008](./adr/0008-right-size-quality-gates-for-the-challenge.md)).
 
 ## 2. System context
 
 ```mermaid
 flowchart LR
-  U[User / Browser] -->|HTTPS| E[Edge / CDN]
-  E --> A[Web app<br/>UI + API routes]
-  A --> D[(Datastore)]
-  A --> X[Third-party services]
-  A --> O[Observability<br/>logs, errors, metrics]
-  CI[CI/CD] -->|deploys prebuilt artifact| E
+  U[Browser] -->|first request| N[Next.js server<br/>server-rendered HTML]
+  U -->|client-side navigation| U
+  N -->|fetch| X[Apple iTunes RSS and Lookup APIs]
+  U -->|fetch, if CORS requires| P[allorigins.win proxy]
+  P --> X
+  U --- S[(localStorage<br/>one-day cache)]
+  CI[CI/CD] -->|deploys prebuilt artifact| V[Vercel]
+  V --> N
 ```
 
-Replace with your actual containers and external systems. Name every third-party service and record what data it receives in `sdd.yaml` (`security.external-services`).
+There is no backend of our own. Third-party services and the data they receive are listed in `sdd.yaml` (`security.external-services`).
 
 ## 3. Layers and boundaries
 
-| Layer  | Default location     | Responsibility                                           | May import      | Must not import |
-| ------ | -------------------- | -------------------------------------------------------- | --------------- | --------------- |
-| UI     | `app/components`     | Presentational components, layout, interaction           | domain          | api, infra      |
-| Routes | `app/**/page`, `app/api` | Wire requests to domain; validate input; shape responses | domain, infra   | ui internals    |
-| Domain | `lib`                | Pure business and content logic, schemas, formatting     | —               | ui, api, infra  |
-| Infra  | `lib/infra`          | Adapters for datastore, email, queues, external APIs; the only layer that reads secrets | domain | ui |
+| Layer  | Location          | Responsibility                                                         | May import | Must not import |
+| ------ | ----------------- | ---------------------------------------------------------------------- | ---------- | --------------- |
+| UI     | `app/components`  | Presentational components and interaction; props in, events out        | domain     | infra           |
+| Routes | `app/**/page`, `app/layout` | Fetch through infra, validate, pass data to UI; metadata     | ui, domain, infra | n/a      |
+| Domain | `lib`             | Pure logic, schemas, types, formatting; no React or Next               | n/a        | ui, infra       |
+| Infra  | `lib/infra`       | External I/O: iTunes client, proxy, browser-storage cache              | domain     | ui              |
 
 Rules (CONSTITUTION-04 to -07):
 
-1. Dependencies point inward: UI and routes depend on domain; domain depends on nothing.
-2. UI does no I/O and reads no secrets.
-3. API routes validate input, authorize, call domain/infra, and map results to responses. They contain no business rules.
+1. Dependencies point inward: UI, routes and infra depend on domain; domain depends on nothing.
+2. UI does no I/O: no `fetch`, no storage, no `process.env`.
+3. Infra is the only layer that calls `fetch` or `localStorage`, and it validates every response with a schema before returning it.
 4. A new layer needs an ADR and an `sdd.yaml` update.
-5. Boundaries are enforced by lint (`no-restricted-imports` or `eslint-plugin-boundaries`), mirroring `sdd.yaml`.
+5. Boundaries are enforced by `no-restricted-imports` in `eslint.config.mjs` (alias and relative paths), so a violation fails `pnpm lint`.
 
-## 4. Request flow
+## 4. Data flow
 
 ```mermaid
 sequenceDiagram
   participant B as Browser
-  participant R as Route handler
-  participant S as Schema (Zod)
-  participant D as Domain
+  participant P as Page (server or client)
   participant I as Infra adapter
-  B->>R: POST /api/things
-  R->>R: rate limit, origin check
-  R->>S: parse body
-  S-->>R: typed data or 400
-  R->>D: execute use case
-  D->>I: persist / call service
-  I-->>D: result
-  D-->>R: result
-  R-->>B: 2xx JSON or generic error (detail logged server-side)
+  participant S as Schema
+  participant D as Domain
+  B->>P: navigate to a view
+  P->>I: load podcasts or episodes
+  I->>I: cache fresh (under one day)? return it
+  I->>S: parse the API response
+  S-->>I: typed data, or an error logged through lib/error-logging.ts
+  I-->>P: typed data
+  P->>D: filter, format dates and durations
+  D-->>P: view data
+  P-->>B: HTML and props for UI components
 ```
+
+The cache step arrives with the data layer and its own ADR ([ADR-0004](./adr/0004-nextjs-ssr-with-client-side-navigation.md) follow-up).
 
 ## 5. Data and contracts
 
@@ -79,32 +83,27 @@ sequenceDiagram
 | Accessibility  | components, tokens, tests            | [Accessibility](./ACCESSIBILITY.md)         |
 | Metadata       | Next.js `metadata` exports           | (SEO gates retired by ADR-0008)             |
 
-## 7. Directory map (default)
+## 7. Directory map
 
 ```text
-app/                    Routes, layouts, and UI
-  components/           Shared presentational components
-  api/                  Route handlers (validate → delegate → respond)
-lib/                    Domain logic, schemas, helpers (no React)
-  infra/                External adapters; only place that reads secrets
-content/                Markdown/JSON content, schema-validated at load
-styles/                 Tokens and global styles
-public/                 Static assets
-test/
-  unit/                 Domain and component tests
-  e2e/                  Critical user flows
-  visual/               Visual regression
-  a11y/                 Axe audits
+app/                    Routes, layouts, global styles
+  components/           Presentational components (CSS Modules next to each)
+lib/                    Domain logic, schemas, types, error-logging.ts (no React)
+  infra/                External adapters: iTunes client, storage cache
+styles/                 Design tokens (tokens.css)
+e2e/                    Playwright flows (*.spec.ts) and axe audits (*.a11y.ts)
 docs/                   Governance, standards, ADRs, specs, component docs
-scripts/                Repo automation (checks, audits, init)
+scripts/                Repo automation (checks, audits)
 .github/                CI, templates, ownership, dependency automation
 ```
 
+Unit and component tests sit next to the code they cover as `*.test.ts(x)`.
+
 ## 8. Decision trees
 
-**Where do I add a page?** Create the route under `app/`, load data through a domain helper, set metadata via the metadata module, add an e2e test, and add the path to the sitemap source.
+**Where do I add a page?** Create the route under `app/`, load data through an infra adapter, add an e2e test and an axe test.
 
-**Where does this logic go?** If it has no React or I/O: `lib/`. If it needs a datastore or external API: `lib/infra`, called from a route or server component. If it only shapes pixels: `app/components`.
+**Where does this logic go?** If it has no React or I/O: `lib/`. If it calls `fetch` or `localStorage`: `lib/infra`, called from a page or hook. If it only shapes pixels: `app/components`.
 
 **Do I need to update `sdd.yaml`?** Yes when you add a layer, change a boundary, add an external service, change CI gates or coverage thresholds, or add a new class of dependency. Otherwise no.
 
