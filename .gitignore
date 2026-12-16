@@ -14,7 +14,6 @@ node_modules
 playwright-report
 test-results
 blob-report
-.lighthouseci
 
 # env files (keep the example)
 .env
