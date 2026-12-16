@@ -1,7 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 import styles from "./PodcastSidebar.module.css";
 
 const ARTWORK_SIZE = 240;
+/** Rendered width: the sidebar column on wide screens, up to its maximum on narrow ones. */
+const ARTWORK_SIZES = "(min-width: 48rem) 17rem, min(18rem, calc(100vw - 3rem))";
 
 interface PodcastSidebarProps {
   title: string;
@@ -19,8 +22,15 @@ interface PodcastSidebarProps {
 export function PodcastSidebar({ title, author, image, description, href }: PodcastSidebarProps) {
   // Decorative: the title is the adjacent text, so the image has an empty alt.
   const artwork = image ? (
-    // eslint-disable-next-line @next/next/no-img-element -- ADR-0011: plain img, no image proxy
-    <img className={styles.artwork} src={image} alt="" width={ARTWORK_SIZE} height={ARTWORK_SIZE} />
+    <Image
+      className={styles.artwork}
+      src={image}
+      alt=""
+      width={ARTWORK_SIZE}
+      height={ARTWORK_SIZE}
+      sizes={ARTWORK_SIZES}
+      preload
+    />
   ) : null;
 
   return (

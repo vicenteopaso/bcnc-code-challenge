@@ -6,6 +6,7 @@
 }
 
 .artwork {
+  display: block;
   aspect-ratio: 1;
   background: var(--color-surface);
   border-radius: var(--radius-md);

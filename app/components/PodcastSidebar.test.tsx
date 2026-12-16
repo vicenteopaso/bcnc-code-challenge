@@ -19,7 +19,7 @@ describe("PodcastSidebar", () => {
     expect(screen.getByText("Hrishikesh Hirway")).toBeInTheDocument();
     expect(screen.getByText("Musicians take apart their songs.")).toBeInTheDocument();
     const image = container.querySelector("img");
-    expect(image).toHaveAttribute("src", "https://example.test/a.jpg");
+    expect(image?.getAttribute("src")).toContain(encodeURIComponent("https://example.test/a.jpg"));
     expect(image).toHaveAttribute("alt", "");
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
   });
