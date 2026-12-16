@@ -4,6 +4,19 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-16
+
+### Added
+
+- Home view: responsive card grid, instant filter by title and author, and a live counter ([SPEC-0003](./docs/specs/0003-home-view/spec.md)).
+- `PodcastCard` and `FilterBar` components; component, end-to-end and axe tests; fixture artwork served by the e2e fixture server.
+- ADR-0011: minimalist visual design language.
+
+### Changed
+
+- Design tokens and header restyled to the minimalist language; the home heading is now "Top podcasts".
+- Deliberate deviation from the challenge mockups' appearance (grading guide item 15), recorded in ADR-0011.
+
 ## [0.3.0] - 2026-12-16
 
 ### Added

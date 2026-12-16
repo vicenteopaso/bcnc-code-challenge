@@ -2,7 +2,7 @@
 
 | Field   | Value                                                |
 | ------- | ---------------------------------------------------- |
-| Status  | draft                                                |
+| Status  | implemented                                                |
 | Tier    | 2                                                    |
 | Owner   | @vicenteopaso                                        |
 | Created | 2026-12-16                                           |
@@ -35,7 +35,7 @@ The home route lists podcasts as a plain bulleted list. The challenge requires a
 
 ## 4. Requirements
 
-- REQ-0003-01: Each podcast MUST render as a card with artwork, title and author; the whole card MUST be one link to `/podcast/{id}`.
+- REQ-0003-01: Each podcast MUST render as a card with artwork, title and author; the title MUST be the only link (to `/podcast/{id}`), stretched over the whole card.
 - REQ-0003-02: A labelled search input MUST filter the cards on every keystroke by title and author, case- and accent-insensitively, using `filterPodcasts`.
 - REQ-0003-03: A counter next to the input MUST show the number of visible podcasts (100 when the filter is empty).
 - REQ-0003-04: When no podcast matches, the view MUST say so in an `aria-live` region.
