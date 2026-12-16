@@ -1,0 +1,21 @@
+{
+  "resultCount": 2,
+  "results": [
+    {
+      "wrapperType": "track",
+      "kind": "podcast",
+      "collectionId": 222,
+      "trackCount": 1
+    },
+    {
+      "wrapperType": "podcastEpisode",
+      "kind": "podcast-episode",
+      "trackId": 6001,
+      "trackName": "Beat One",
+      "releaseDate": "2015-12-17T08:00:00Z",
+      "trackTimeMillis": 1227000,
+      "description": "Beats",
+      "episodeUrl": "https://example.test/6001.mp3"
+    }
+  ]
+}

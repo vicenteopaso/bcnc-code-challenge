@@ -1,0 +1,21 @@
+{
+  "resultCount": 2,
+  "results": [
+    {
+      "wrapperType": "track",
+      "kind": "podcast",
+      "collectionId": 999,
+      "trackCount": 5
+    },
+    {
+      "wrapperType": "podcastEpisode",
+      "kind": "podcast-episode",
+      "trackId": 7001,
+      "trackName": "Wave One",
+      "releaseDate": "2015-12-11T08:00:00Z",
+      "trackTimeMillis": 730000,
+      "description": "Waves",
+      "episodeUrl": "https://example.test/7001.mp3"
+    }
+  ]
+}

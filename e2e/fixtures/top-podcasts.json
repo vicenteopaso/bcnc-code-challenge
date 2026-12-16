@@ -1,0 +1,96 @@
+{
+  "feed": {
+    "entry": [
+      {
+        "im:name": {
+          "label": "Alpha Radio"
+        },
+        "im:image": [
+          {
+            "label": "https://example.test/111-55.png",
+            "attributes": {
+              "height": "55"
+            }
+          },
+          {
+            "label": "https://example.test/111-170.png",
+            "attributes": {
+              "height": "170"
+            }
+          }
+        ],
+        "summary": {
+          "label": "Songs, dissected."
+        },
+        "im:artist": {
+          "label": "Ana"
+        },
+        "id": {
+          "attributes": {
+            "im:id": "111"
+          }
+        }
+      },
+      {
+        "im:name": {
+          "label": "Beta Beats"
+        },
+        "im:image": [
+          {
+            "label": "https://example.test/222-55.png",
+            "attributes": {
+              "height": "55"
+            }
+          },
+          {
+            "label": "https://example.test/222-170.png",
+            "attributes": {
+              "height": "170"
+            }
+          }
+        ],
+        "summary": {
+          "label": "Beats and bars."
+        },
+        "im:artist": {
+          "label": "Ben"
+        },
+        "id": {
+          "attributes": {
+            "im:id": "222"
+          }
+        }
+      },
+      {
+        "im:name": {
+          "label": "Gamma Waves"
+        },
+        "im:image": [
+          {
+            "label": "https://example.test/999-55.png",
+            "attributes": {
+              "height": "55"
+            }
+          },
+          {
+            "label": "https://example.test/999-170.png",
+            "attributes": {
+              "height": "170"
+            }
+          }
+        ],
+        "summary": {
+          "label": "Server fetch always fails for this one."
+        },
+        "im:artist": {
+          "label": "Cy"
+        },
+        "id": {
+          "attributes": {
+            "im:id": "999"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "resultCount": 3,
+  "results": [
+    {
+      "wrapperType": "track",
+      "kind": "podcast",
+      "collectionId": 111,
+      "trackCount": 66
+    },
+    {
+      "wrapperType": "podcastEpisode",
+      "kind": "podcast-episode",
+      "trackId": 5001,
+      "trackName": "Episode One",
+      "releaseDate": "2016-03-01T08:00:00Z",
+      "trackTimeMillis": 840000,
+      "description": "<p>Hello <strong>world</strong></p>",
+      "episodeUrl": "https://example.test/5001.mp3"
+    },
+    {
+      "wrapperType": "podcastEpisode",
+      "kind": "podcast-episode",
+      "trackId": 5002,
+      "trackName": "Episode Two",
+      "releaseDate": "2016-02-18T08:00:00Z",
+      "trackTimeMillis": 903000,
+      "description": "Plain text",
+      "episodeUrl": "https://example.test/5002.mp3"
+    }
+  ]
+}

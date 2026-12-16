@@ -93,8 +93,8 @@ export default defineConfig([
     rules: { "no-console": "off" },
   },
   {
-    // Node CLI tooling prints to stdout by design.
-    files: ["scripts/**/*.mjs"],
+    // Node CLI tooling and the e2e fixture server print to stdout by design.
+    files: ["scripts/**/*.mjs", "e2e/fixtures/**/*.mjs"],
     rules: { "no-console": "off" },
   },
 ]);
