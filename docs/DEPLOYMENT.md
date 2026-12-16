@@ -48,6 +48,20 @@ Set in GitHub: **Settings → Secrets and variables → Actions**.
 
 Runtime application variables are set on the platform per environment. See [Configuration](./CONFIGURATION.md).
 
+### First-time setup for Podcaster (Vercel, one time, owner only)
+
+The app needs **no environment variables** in any environment, and `ITUNES_API_BASE_URL` must stay unset (it is for the end-to-end tests only).
+
+1. **Create the project.** In Vercel, _Add New → Project_, import `vicenteopaso/bcnc-code-challenge`, framework preset _Next.js_, leave build settings and environment variables as they are, and deploy once (or cancel the first build).
+2. **Turn off Git-triggered deploys.** Project → _Settings → Git_ → disable deployments from the Git integration (or set the ignored build step to `exit 0`), so only CI deploys.
+3. **Create a token.** Vercel account → _Settings → Tokens_ → create a token scoped to the team with a short expiry you will renew.
+4. **Find the IDs.** Project → _Settings → General_ → copy the **Project ID**; team → _Settings_ → copy the **Team ID** (for a personal account, the account ID).
+5. **Set them in GitHub** (_Settings → Secrets and variables → Actions_): secret `DEPLOY_TOKEN`, variables `DEPLOY_PROJECT_ID` and `DEPLOY_ORG_ID`. Create the GitHub environments `preview` and `production` if prompted.
+6. **Deploy.** Re-run the _Deploy_ workflow on `main` (_Actions → Deploy → Run workflow_). The workflow job stays skipped until `DEPLOY_PROJECT_ID` exists.
+7. **Verify** with the checklist in section 8, then put the production URL at the top of the README.
+
+Never commit the token. If it leaks, revoke it in Vercel at once.
+
 ## 4. Branch protection (set manually; not stored in git)
 
 On `main`:
@@ -88,8 +102,8 @@ Database or data migrations must be backward compatible for one release so a rol
 
 ## 8. Post-deploy verification
 
-- [ ] Smoke test the home page and one critical flow
-- [ ] Error tracker shows no new spike for the release
+- [ ] Smoke test: the home page lists 100 podcasts; filter "radio" updates the counter; a podcast opens with its episodes; an episode opens, its audio loads, and the description shows; the browser console has no errors
+- [ ] Open a deep link (an episode URL) in a new tab: it renders server-side
 - [ ] Web Vitals look healthy (manual check)
 - [ ] Release notes drafted; version tag applied (see [Release Process](./RELEASE_PROCESS.md))
 
