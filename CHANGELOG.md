@@ -4,6 +4,21 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-16
+
+### Added
+
+- Next.js App Router app with strict TypeScript and pnpm: root layout, header (title links home), placeholder home view, and design tokens.
+- `lib/error-logging.ts` (`logError`, `logWarning`): the only module allowed to write to the console (ADR-0006).
+- ESLint at zero warnings (layer boundaries, `no-console`, `react/no-danger`), Prettier, and lint-staged.
+- Vitest with Testing Library and coverage thresholds 80/80/75/80; Playwright e2e smoke test and axe accessibility audit; `pnpm verify`.
+- SPEC-0001 with a coverage matrix mapping the challenge statement and grading guide to steps.
+
+### Changed
+
+- ADRs 0004–0009 are Accepted.
+- `sdd.yaml` and `docs/ARCHITECTURE.md`: layers are ui, domain and infra (no `api` layer; there is no backend). `docs/ERROR_HANDLING.md` and `docs/TESTING.md` match.
+
 ## [0.1.0] - 2026-12-16
 
 ### Added

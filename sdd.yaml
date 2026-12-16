@@ -60,7 +60,7 @@ stack:
   state: react-context
   sanitizer: sanitize-html # ADR-0009
   validation: zod
-  testing:
+  testing: # unit and component tests are colocated as *.test.ts(x); e2e and a11y live in e2e/
     unit: vitest
     component: testing-library
     e2e: playwright
@@ -87,29 +87,24 @@ standards:
       - presentational-components
       - pure-logic-in-lib
       - schema-validated-boundaries
-    # Layer contract. Enforce with lint import rules (no-restricted-imports /
-    # eslint-plugin-boundaries / dependency-cruiser). Paths are TEMPLATE defaults.
+    # Layer contract, enforced by no-restricted-imports in eslint.config.mjs (ADR-0004).
+    # There is no backend, so there is no api layer.
     layers:
       ui:
         paths: ["app/components"]
         may-import: [domain]
-        must-not-import: [api, infra]
-        rules: "UI only. No fs, no process.env, no direct datastore access. Props in, events out."
-      api:
-        paths: ["app/api"]
-        may-import: [domain, infra]
-        must-not-import: [ui]
-        rules: "Schema validation, auth, and side effects only. Business rules live in the domain layer."
+        must-not-import: [infra]
+        rules: "Presentational UI. No fetch, no storage, no process.env. Props in, events out. Pages in app/ wire infra data into UI."
       domain:
         paths: ["lib"]
         may-import: []
-        must-not-import: [ui, api]
-        rules: "Pure, framework-agnostic helpers with unit tests. No React imports."
+        must-not-import: [ui, infra]
+        rules: "Pure, framework-agnostic helpers, schemas and types with unit tests. No React or Next imports."
       infra:
         paths: ["lib/infra"]
         may-import: [domain]
         must-not-import: [ui]
-        rules: "Adapters for external services (datastore, email, queues). Only layer allowed to read secrets."
+        rules: "Adapters for external I/O: the iTunes API client (via the CORS proxy if needed) and the browser-storage cache. The only layer that calls fetch or localStorage."
     prohibited:
       - shared mutable state across requests or routes
       - cross-layer imports that violate the layer contract
@@ -229,7 +224,7 @@ ai-governance:
     component-placement: |
       UI components belong in the ui layer (stateless, props in, events out).
       Business logic belongs in the domain layer (no framework imports).
-      API routes validate input and call services; they do not contain business rules.
+      Pages in app/ fetch through infra adapters and pass validated data to UI components.
     testing-expectations: |
       Coverage thresholds are enforced in CI (see devex.ci.coverage-thresholds).
       New behavior needs unit tests; user flows need e2e tests; UI changes need an a11y check.
