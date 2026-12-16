@@ -4,6 +4,18 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-16
+
+### Added
+
+- Full README: what it does, run in dev and production mode, technologies, architecture, patterns and hooks, cache strategy, tests with examples, design decisions, known limits ([SPEC-0007](./docs/specs/0007-final-readme-and-deployment/spec.md)).
+- [Requirements checklist](./docs/REQUIREMENTS_CHECKLIST.md): every challenge and guide item with status and evidence; the two deliberate deviations are marked.
+- Vercel first-time setup path in `docs/DEPLOYMENT.md` (CI-driven deploys through `deploy.yml`).
+
+### Changed
+
+- `.env.example` and `docs/CONFIGURATION.md` list only what the code reads (removed unused template variables).
+
 ## [0.7.0] - 2026-12-16
 
 ### Added

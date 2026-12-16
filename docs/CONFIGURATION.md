@@ -13,35 +13,16 @@ The inventory of every environment variable and configuration file. **This file 
 
 ## 2. Variable inventory
 
-Replace the example rows. Keep one table per concern.
-
 Columns: **Scope** is where the value is available (`Server`, `Client`, `Build`, `Both`); **Secret** means it must never reach the client or logs.
 
 ### Application
 
 | Variable               | Scope  | Required | Secret | Description                                      |
 | ---------------------- | ------ | -------- | ------ | ------------------------------------------------ |
-| `NEXT_PUBLIC_SITE_URL` | Client | Yes      | No     | Canonical origin, no trailing slash              |
 | `NODE_ENV`             | Both   | Auto     | No     | Set by the framework/runtime                     |
 | `ITUNES_API_BASE_URL`  | Server | No       | No     | Base URL for server-side iTunes calls; defaults to `https://itunes.apple.com`. Set only by the e2e suite to point at the fixture server (ADR-0010); because Next bakes image settings into the build, it is also read by `next.config.mjs` at build time to allow the fixture artwork host and local addresses. Never set it for a production build. The browser always calls Apple. |
 
-### Error tracking
-
-| Variable                    | Scope  | Required | Secret | Description                                   |
-| --------------------------- | ------ | -------- | ------ | --------------------------------------------- |
-| `SENTRY_DSN`                | Server | Prod     | No\*   | DSN for the server SDK                        |
-| `NEXT_PUBLIC_SENTRY_DSN`    | Client | Prod     | No     | DSN for the browser SDK                       |
-| `SENTRY_ENVIRONMENT`        | Both   | No       | No     | `development` / `preview` / `production`      |
-| `SENTRY_AUTH_TOKEN`         | Build  | Prod     | Yes    | Source map upload token                       |
-| `SENTRY_TRACES_SAMPLE_RATE` | Both   | No       | No     | 0.0–1.0, default 0.1                          |
-
-\* Treat DSNs as low-sensitivity but do not publish server DSNs unnecessarily.
-
-### Example: third-party integration
-
-| Variable          | Scope  | Required | Secret | Description                       |
-| ----------------- | ------ | -------- | ------ | --------------------------------- |
-| `EXAMPLE_API_KEY` | Server | Yes      | Yes    | Key for the example service       |
+No other variables are read. Add a section here, with its `.env.example` line, when one is introduced.
 
 ## 3. Configuration files
 

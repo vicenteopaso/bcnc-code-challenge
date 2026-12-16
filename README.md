@@ -1,6 +1,8 @@
 # podcaster
 
-Podcaster: a Next.js single-page app to browse Apple's top 100 music podcasts and play their episodes (BCNC front-end technical challenge).
+Podcaster: a Next.js single-page app to browse Apple's top 100 music podcasts and play their episodes (BCNC / Inditex front-end technical challenge).
+
+**Live app:** _to be added once the Vercel project is connected, see [Deployment](./docs/DEPLOYMENT.md)._ · **Requirements:** [checklist](./docs/REQUIREMENTS_CHECKLIST.md)
 
 ## Status
 
@@ -15,51 +17,17 @@ Built in tagged steps, one pull request per step ([ADR-0007](./docs/adr/0007-mer
 | 5    | `v0.5.0` | Podcast view: sidebar, episode count and episode table, `next/image`, breadcrumb  | Done    |
 | 6    | `v0.6.0` | Episode view: sanitized HTML description and native audio player                  | Done    |
 | 7    | `v0.7.0` | Header navigation indicator: a top progress bar (deliberate deviation, ADR-0012)  | Done    |
-| 8    | —        | Full README, Vercel deployment and the final requirements checklist               | Pending |
+| 8    | `v0.8.0` | Full README, requirements checklist and Vercel deployment setup                    | Done    |
 
-## What this is
+## What it does
 
-A solution to the BCNC / Inditex front-end technical challenge, built with **spec-driven development (SDD)**: humans and AI agents work from the same written, versioned, machine-checked intent. The repository started from [web-app-sdd-template](https://github.com/vicenteopaso/web-app-sdd-template) and was adapted to the challenge rules.
+| View | URL | Shows |
+| ---- | --- | ----- |
+| Home | `/` | The top 100 podcasts as cards, with an instant filter by title or author and a result counter |
+| Podcast | `/podcast/{id}` | Artwork, title, author, description, episode count and a table of episodes (title, date, duration) |
+| Episode | `/podcast/{id}/episode/{id}` | The episode with its sanitized description and a native audio player |
 
-Stack: Next.js App Router (server-rendered first load, client-side navigation), React with strict TypeScript, Context API, hand-written CSS with custom properties, pnpm, Vitest, Playwright, Vercel.
-
-## Design decisions
-
-| ADR | Decision |
-| --- | -------- |
-| [0004](./docs/adr/0004-nextjs-ssr-with-client-side-navigation.md) | Next.js App Router with server rendering and client-side navigation |
-| [0005](./docs/adr/0005-hand-written-css-without-tailwind.md) | Hand-written CSS with custom properties instead of Tailwind |
-| [0006](./docs/adr/0006-log-errors-to-the-browser-console.md) | Log errors to the browser console through one helper |
-| [0007](./docs/adr/0007-merge-commits-and-a-tag-per-step.md) | Merge commits and one tag per step |
-| [0008](./docs/adr/0008-right-size-quality-gates-for-the-challenge.md) | Right-size quality gates for the challenge |
-| [0009](./docs/adr/0009-sanitize-episode-html-in-one-helper.md) | Sanitize episode HTML in one helper |
-| [0010](./docs/adr/0010-two-tier-cache-and-hooks-layer.md) | Two-tier one-day cache and a hooks layer |
-| [0011](./docs/adr/0011-minimalist-visual-design-language.md) | Minimalist visual design language, not the mockups |
-| [0012](./docs/adr/0012-top-progress-bar-for-navigation.md) | A top progress bar for navigation, a deliberate deviation from "upper right corner" |
-## How it works
-
-```text
-Constitution  →  sdd.yaml  →  ADRs  →  Feature specs  →  Docs  →  Code & tests
- (invariants)   (system spec)  (why)     (what/how)       (how-to)  (reality)
-```
-
-Higher artifacts win. Changes are tiered by risk, so a typo fix stays a one-line PR while a new architectural layer gets a spec, plan, and ADR. CI checks that the system spec is valid, that every Constitution invariant has declared enforcement, that PRs carry tests and follow the template, and that docs do not have broken links.
-
-Read [`docs/SDD_GUIDE.md`](./docs/SDD_GUIDE.md) for the workflow.
-
-## What's included
-
-| Area                  | Contents                                                                                   |
-| --------------------- | ------------------------------------------------------------------------------------------ |
-| Governance            | [Constitution](./docs/CONSTITUTION.md), [`sdd.yaml`](./sdd.yaml) + schema, [ADRs](./docs/adr/README.md), [spec templates](./docs/specs/README.md) |
-| AI-agent setup        | [`AGENTS.md`](./AGENTS.md), [`CLAUDE.md`](./CLAUDE.md), Copilot instructions, [slash commands](./.claude/commands), [AI guardrails](./docs/AI_GUARDRAILS.md), [forbidden patterns](./docs/FORBIDDEN_PATTERNS.md) |
-| Engineering docs      | [Standards](./docs/ENGINEERING_STANDARDS.md), [architecture](./docs/ARCHITECTURE.md), [testing](./docs/TESTING.md), [errors](./docs/ERROR_HANDLING.md), [API patterns](./docs/API_PATTERNS.md), [accessibility](./docs/ACCESSIBILITY.md), [design system](./docs/DESIGN_SYSTEM.md) |
-| Operations docs       | [Configuration](./docs/CONFIGURATION.md), [deployment](./docs/DEPLOYMENT.md), [releases](./docs/RELEASE_PROCESS.md), [observability](./docs/OBSERVABILITY.md), [security](./docs/SECURITY_POLICY.md) |
-| Review                | [Review checklist](./docs/REVIEW_CHECKLIST.md), PR and issue templates                     |
-| Automation            | GitHub Actions (CI, CodeQL, audit, release notes, labels), Dependabot, CODEOWNERS          |
-| Scripts               | SDD traceability, doc links, PR checks, secret scan, template init (dependency-free Node)  |
-
-The full map is in [`docs/README.md`](./docs/README.md).
+Navigation between views never reloads the document, and a thin progress bar at the top of the header shows while a navigation is pending. Every view also works as a first, server-rendered request, so deep links work.
 
 ## Run it
 
@@ -82,27 +50,138 @@ pnpm build
 pnpm start
 ```
 
+No environment variables are needed. The app calls Apple's public iTunes API; see [Configuration](./docs/CONFIGURATION.md).
+
+## Technologies and why
+
+| Choice | Why |
+| ------ | --- |
+| Next.js (App Router) and React | Server-rendered first load with client-side navigation as a single-page app ([ADR-0004](./docs/adr/0004-nextjs-ssr-with-client-side-navigation.md)); the bundler is Turbopack |
+| TypeScript, strict | Full typing, no `any` (lint-enforced) |
+| React Context and hooks | State without a library; custom hooks hold the data logic ([ADR-0010](./docs/adr/0010-two-tier-cache-and-hooks-layer.md)) |
+| Hand-written CSS with custom properties | No UI library or Tailwind ([ADR-0005](./docs/adr/0005-hand-written-css-without-tailwind.md)); tokens in `styles/tokens.css`, CSS modules per component |
+| zod | Validates every response from Apple at the boundary |
+| sanitize-html | Episode descriptions are third-party HTML, so they are sanitized in one place ([ADR-0009](./docs/adr/0009-sanitize-episode-html-in-one-helper.md)) |
+| Vitest and Testing Library, Playwright, axe | Unit, component, end-to-end and accessibility tests |
+| pnpm, ESLint (zero warnings), Prettier | Reproducible installs and a clean codebase |
+
+The only runtime dependencies are `next`, `react`, `react-dom`, `zod` and `sanitize-html`.
+
+## Architecture
+
+Four layers, enforced by lint rules (`eslint.config.mjs`) so a wrong import fails the build:
+
+```text
+app/components   UI: presentational, no I/O          may import: domain
+app/hooks        State: hooks and providers          may import: domain, infra
+app/providers
+lib              Domain: pure types, rules, helpers  may import: nothing else
+lib/infra        Infra: iTunes client, storage cache may import: domain
+```
+
+Data flow: the server loads the list (and a podcast's detail) from Apple with a one-day data cache and passes it down as `initialData`; in the browser, hooks read a one-day `localStorage` cache and call Apple directly only when nothing fresh is stored.
+
+More detail: [Architecture](./docs/ARCHITECTURE.md), component docs in [`docs/components/`](./docs/components/README.md).
+
+## Patterns and custom hooks
+
+| Pattern | Where |
+| ------- | ----- |
+| Custom hooks | `useCachedResource` (generic cache plus fetch), `useTopPodcasts`, `usePodcastDetail`, `usePodcastSidebarData`, `useNavigationPending`: all in `app/hooks/` |
+| Context API | `app/providers/CatalogProvider.tsx` shares the podcast catalog across views |
+| Schema at the boundary | `lib/podcasts/schemas.ts` (zod) and `lib/podcasts/mappers.ts` turn Apple's payload into app types |
+| One helper per concern | `lib/error-logging.ts` (the only place that writes to the console), `lib/sanitize-html.ts` with `SafeHtml` (the only place that renders raw HTML), `NavLink` (the only link component) |
+| External store | `lib/navigation-status.ts` bridges `NavLink` and the header indicator without breaking layers |
+
+## Cache strategy
+
+Two tiers, one day of freshness ([ADR-0010](./docs/adr/0010-two-tier-cache-and-hooks-layer.md)):
+
+1. **Server:** Next's data cache keeps Apple's responses for 86,400 seconds, so the server-rendered HTML is built from cached data.
+2. **Browser:** `localStorage` entries `{ fetchedAt, data }`, validated with zod when read. A fresh entry is used as is; a stale or invalid one triggers a refetch. Keys are versioned (`podcaster:top-podcasts:v1`, `podcaster:podcast:<id>:v2`).
+
+Podcast detail is fetched with Apple's lookup API, which also supplies the episodes, so episode deep links work without visiting the podcast first. Apple's CORS headers allow direct browser calls, so the suggested CORS proxy is not used.
+
+## Tests
+
+| Level | Tool | Command | Example |
+| ----- | ---- | ------- | ------- |
+| Unit | Vitest | `pnpm test` | `lib/podcasts/filter.test.ts`, `lib/sanitize-html.test.ts` |
+| Component | Vitest and Testing Library | `pnpm test` | `app/components/FilterBar.test.tsx` |
+| End to end | Playwright (Desktop Chrome) | `pnpm test:e2e` | `e2e/episode-view.spec.ts`: a hostile description renders as safe text and its script never runs |
+| Accessibility | axe via Playwright | `pnpm test:a11y` | `e2e/views.a11y.ts`: no WCAG 2.1 AA violations on the three views |
+
+End-to-end tests run against a production build with a local fixture server standing in for Apple, so they are deterministic. Coverage thresholds are enforced by `pnpm coverage`.
+
+A representative test, from `lib/navigation-status.test.ts`:
+
+```ts
+it("stays pending until every overlapping navigation has ended", () => {
+  const first = beginNavigation();
+  const second = beginNavigation();
+
+  first();
+  expect(getSnapshot()).toBe(true);
+
+  second();
+  expect(getSnapshot()).toBe(false);
+});
+```
+
+## Design decisions
+
+The decisions are recorded as ADRs. Two are **deliberate deviations from the challenge text**, taken on purpose:
+
+1. **Own visual design instead of the mockups** ([ADR-0011](./docs/adr/0011-minimalist-visual-design-language.md)): a minimalist, clean language of my own, not copied from the mockups or from Apple.
+2. **A top progress bar instead of a top-right indicator** ([ADR-0012](./docs/adr/0012-top-progress-bar-for-navigation.md)): easier to notice, independent of the header layout and quieter.
+
+| ADR | Decision |
+| --- | -------- |
+| [0004](./docs/adr/0004-nextjs-ssr-with-client-side-navigation.md) | Next.js App Router with server rendering and client-side navigation |
+| [0005](./docs/adr/0005-hand-written-css-without-tailwind.md) | Hand-written CSS with custom properties instead of Tailwind |
+| [0006](./docs/adr/0006-log-errors-to-the-browser-console.md) | Log errors to the browser console through one helper |
+| [0007](./docs/adr/0007-merge-commits-and-a-tag-per-step.md) | Merge commits and one tag per step |
+| [0008](./docs/adr/0008-right-size-quality-gates-for-the-challenge.md) | Right-size quality gates for the challenge |
+| [0009](./docs/adr/0009-sanitize-episode-html-in-one-helper.md) | Sanitize episode HTML in one helper |
+| [0010](./docs/adr/0010-two-tier-cache-and-hooks-layer.md) | Two-tier one-day cache and a hooks layer |
+| [0011](./docs/adr/0011-minimalist-visual-design-language.md) | Minimalist visual design language, not the mockups |
+| [0012](./docs/adr/0012-top-progress-bar-for-navigation.md) | A top progress bar for navigation, a deliberate deviation from "upper right corner" |
+
+## Known limits
+
+- A podcast's episode list is capped at the 200 most recent episodes Apple's lookup returns; older episodes show "Episode not found." on a deep link.
+- The progress bar follows link clicks only; browser back and forward do not show it.
+- The feed's artwork is at most 170 px wide, so it looks slightly soft at about 200 px.
+- `preload="metadata"` makes the browser contact the podcast's audio host when an episode opens, so that host sees the visitor's IP address.
+- Desktop Chrome is the target; the layout is also responsive.
+
+## How it was built
+
+Spec-driven development: each step has a spec in [`docs/specs/`](./docs/specs/README.md), and requirements carry IDs that tests cite. The repository started from [web-app-sdd-template](https://github.com/vicenteopaso/web-app-sdd-template) and was adapted to the challenge. Work happened in tagged steps, one pull request per step, with conventional commits. Read [`docs/SDD_GUIDE.md`](./docs/SDD_GUIDE.md) for the workflow and [`AGENTS.md`](./AGENTS.md) for the AI-agent rules.
+
 ## Quality gates
 
 | Command | What it does |
 | ------- | ------------ |
-| `pnpm lint` | ESLint, zero warnings; also enforces the layer boundaries, `no-console` and `react/no-danger` |
+| `pnpm lint` | ESLint, zero warnings; also enforces the layer boundaries, `no-console`, `react/no-danger` and `NavLink` |
 | `pnpm typecheck` | TypeScript in strict mode |
 | `pnpm format` | Prettier |
-| `pnpm test` / `pnpm coverage` | Vitest and Testing Library; coverage thresholds 80/80/75/80 |
-| `pnpm test:e2e` | Playwright on Desktop Chrome against the production build (run `pnpm build` first) |
+| `pnpm test` / `pnpm coverage` | Vitest and Testing Library; coverage thresholds |
+| `pnpm test:e2e` | Playwright on Desktop Chrome against the production build |
 | `pnpm test:a11y` | axe audit (WCAG 2.1 AA) against the production build |
 | `pnpm verify` | lint, typecheck, coverage, build and e2e: what CI runs |
 
 First-time Playwright setup: `pnpm exec playwright install chromium`.
 
-Governance checks run without any application code:
+Governance checks:
 
 ```bash
 node scripts/check-sdd-refs.mjs
 node scripts/check-doc-links.mjs
 node scripts/scan-secrets.mjs
 ```
+
+The full documentation map is in [`docs/README.md`](./docs/README.md).
 
 ## Contributing
 
