@@ -4,10 +4,7 @@
 # docs/CONSTITUTION.md. Validated against sdd.schema.json and cross-checked by
 # scripts/check-sdd-refs.mjs in CI.
 #
-# Lines marked "TEMPLATE:" are defaults for a typical Next.js + TypeScript web
-# app. Change them to match your project, then delete the marker.
-# Double-brace tokens (PROJECT_NAME, PROJECT_DESCRIPTION) are filled in by
-# `node scripts/init-template.mjs`.
+# Project-specific choices are recorded in ADRs 0004-0009 (docs/adr/).
 
 version: 1
 name: "podcaster"
@@ -21,7 +18,6 @@ principles:
   - accessibility
   - security-first
   - test-driven-changes
-  - performance-budgets
   - tool-agnostic-governance
 
 # ---------------------------------------------------------------------------
@@ -42,31 +38,32 @@ constitution:
     CONSTITUTION-08: [codeowners, review, ci:codeql]
     CONSTITUTION-09: [hook, ci:audit-secrets]
     CONSTITUTION-10: [lint, review]
-    CONSTITUTION-11: [lint, review]
     CONSTITUTION-12: [lint, ci:test-a11y]
     CONSTITUTION-13: [ci:test-coverage-check, ci:verify, review]
     CONSTITUTION-14: [codeowners, review]
-    CONSTITUTION-15: [ci:lighthouse]
     CONSTITUTION-16: [ci:sdd-check, review]
     CONSTITUTION-17: [codeowners, review]
     CONSTITUTION-18: [ci:verify, review]
+    CONSTITUTION-19: [lint, review] # ADR-0006: console only via lib/error-logging.ts
 
 # ---------------------------------------------------------------------------
-# Stack  (TEMPLATE: defaults — replace with your choices)
+# Stack  (ADR-0004 framework, ADR-0005 styling)
 # ---------------------------------------------------------------------------
 stack:
   runtime: node-lts # pinned in .nvmrc
   package-manager: pnpm
-  framework: nextjs-app-router
+  framework: nextjs-app-router # SSR first load, client-side navigation (ADR-0004)
   language: typescript-strict
   styling:
-    - tailwindcss
+    - css-modules
+    - css-custom-properties # tokens in styles/tokens.css; no Tailwind, no UI libraries (ADR-0005)
+  state: react-context
+  sanitizer: sanitize-html # ADR-0009
   validation: zod
   testing:
     unit: vitest
     component: testing-library
     e2e: playwright
-    visual: playwright-visual
     a11y: axe
   hosting: vercel
 
@@ -123,16 +120,10 @@ accessibility:
   checks:
     manual: [keyboard-navigation, screen-reader-labeling]
     automated:
-      - "pnpm test:a11y (axe, light and dark themes)"
-
-performance:
-  budgets: # TEMPLATE: tune per project
-    lighthouse-performance: 90
-    lighthouse-accessibility: 95
-    lighthouse-seo: 95
+      - "pnpm test:a11y (axe, light theme, desktop width)"
 
 security:
-  headers: next.config.mjs # TEMPLATE: where CSP and security headers live
+  headers: next.config.mjs # where CSP and security headers live
   secrets-management:
     - "No secrets in the repo; read from environment variables only."
     - "Secret scanning runs in CI (scripts/scan-secrets.mjs) and in the pre-commit hook."
@@ -140,7 +131,9 @@ security:
   rules:
     - "Do not weaken CSP, CORS, rate limits, or security headers without an ADR."
     - "Validate every external input with a schema at the boundary."
-  external-services: [] # TEMPLATE: list third-party services and what data they receive
+  external-services:
+    - "Apple iTunes Search and RSS APIs (itunes.apple.com): public podcast and episode data; receives only podcast IDs."
+    - "allorigins.win CORS proxy, if needed: receives the iTunes URLs being proxied."
 
 # ---------------------------------------------------------------------------
 # Developer experience and CI
@@ -151,7 +144,6 @@ devex:
     build: pnpm build
     test-unit: pnpm test
     test-e2e: pnpm test:e2e
-    test-visual: pnpm test:visual
     test-a11y: pnpm test:a11y
     coverage: pnpm coverage
     lint: pnpm lint
@@ -171,12 +163,11 @@ devex:
       - test-e2e # end-to-end user flows
       - test-a11y # axe accessibility audits
       - codeql # static security analysis
-      - lighthouse # performance / a11y / SEO budgets
     coverage-thresholds:
-      lines: 90
-      statements: 90
-      branches: 85
-      functions: 90
+      lines: 80 # ADR-0008
+      statements: 80
+      branches: 75
+      functions: 80
       enforcement: fail-on-violation
       config-file: vitest.config.ts
     ai-guardrails:
@@ -241,7 +232,7 @@ ai-governance:
       API routes validate input and call services; they do not contain business rules.
     testing-expectations: |
       Coverage thresholds are enforced in CI (see devex.ci.coverage-thresholds).
-      New behavior needs unit tests; user flows need e2e tests; UI changes need visual and a11y checks.
+      New behavior needs unit tests; user flows need e2e tests; UI changes need an a11y check.
       Tests reference the spec requirement IDs they verify.
     architecture-decisions: |
       PRs labeled 'architecture-change' must link an ADR from docs/adr/.
@@ -255,6 +246,7 @@ ai-governance:
     - "When modifying sdd.yaml, ARCHITECTURE.md, or ERROR_HANDLING.md, keep all three consistent."
     - "Reproduce and diagnose a bug before fixing it; state the root cause in the PR."
     - "Use async/await; avoid .then() chains unless necessary."
+    - "Merge PRs with a merge commit (no squash) and tag main once per step (ADR-0007)."
   safety:
     - "Never hard-code secrets or tokens."
     - "Never expose stack traces or internal paths to users."

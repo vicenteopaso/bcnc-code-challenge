@@ -2,8 +2,6 @@
 
 The Constitution is the highest-precedence document in this repository. It holds only stable invariants. Everything else — standards, patterns, tooling — can change; these cannot change without the amendment process below.
 
-> **Template note:** the invariants below are a vetted baseline for web applications. Keep them, tighten them, or add project-specific ones. Do not leave placeholders in a live project.
-
 ## Supremacy
 
 When two artifacts conflict, the one higher in this list wins:
@@ -49,14 +47,15 @@ CONSTITUTION-07: New architectural layers or cross-cutting mechanisms MUST NOT b
 CONSTITUTION-08: Security controls (authentication, authorization, rate limiting, bot protection, origin checks, security headers, sanitization) MUST NOT be weakened, bypassed, or removed to unblock a change. Fix the root cause instead.
 CONSTITUTION-09: Secrets and credentials MUST NEVER be committed to the repository. An exposed secret MUST be rotated immediately; removing it in a later commit or force-pushing is not sufficient.
 CONSTITUTION-10: All external input MUST be validated against an explicit schema at the system boundary before it is used.
-CONSTITUTION-11: Errors MUST NOT fail silently. User-facing error messages MUST be generic; diagnostic detail (stack traces, internal paths, environment values) MUST go only to server-side logs and observability tooling.
+CONSTITUTION-11: [RETIRED] Superseded by CONSTITUTION-19 ([ADR-0006](./adr/0006-log-errors-to-the-browser-console.md)). Was: diagnostic detail goes only to server-side logs and observability tooling.
+CONSTITUTION-19: Errors MUST NOT fail silently. User-facing error messages MUST be generic. Diagnostic detail (message, stack trace, context) MUST be written only through the central logging helper, which prints it to the browser console on the client and to the server log during rendering. Diagnostics MUST NOT include secrets or environment values.
 
 ### Quality
 
 CONSTITUTION-12: Accessibility MUST NOT regress. WCAG 2.1 AA is the minimum conformance level.
 CONSTITUTION-13: Behavior changes MUST ship with tests, and bug fixes MUST ship with a regression test. Failing tests MUST NOT be skipped, deleted, or weakened to make a change pass.
 CONSTITUTION-14: Required CI checks and local hooks MUST NOT be bypassed or disabled (for example `--no-verify`, blanket lint-rule disables, lowered thresholds) except through an approved amendment or ADR.
-CONSTITUTION-15: SEO-critical behavior (metadata, canonical URLs, structured data, indexability) and performance budgets MUST NOT regress. _(Web profile — retire if the project is not a public website.)_
+CONSTITUTION-15: [RETIRED] By [ADR-0008](./adr/0008-right-size-quality-gates-for-the-challenge.md). Was: SEO-critical behavior and performance budgets MUST NOT regress.
 
 ## Optional invariants
 
