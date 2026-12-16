@@ -19,6 +19,7 @@ Review feedback on the running app: the accent colour is a default blue, the fil
 - A distinctive accent colour, applied through the existing role tokens.
 - A sticky, compact header with a more prominent progress bar on its bottom edge, visible at any scroll position.
 - A squarer filter input.
+- Home tiles reveal with a very short rise-and-fade once they are in view and their artwork has loaded; episode rows enter with a 25ms stagger.
 - Descriptions and titles from Apple wrap correctly; nothing overflows the sidebar.
 
 **Non-goals**
@@ -33,6 +34,7 @@ Review feedback on the running app: the accent colour is a default blue, the fil
 | US-01 | P1       | As a listener, I want to see that a page is loading even after I scrolled.     |
 | US-02 | P1       | As a listener, I want to read a podcast's description without it overflowing.  |
 | US-03 | P2       | As a visitor, I want the interface to look modern and distinctive.             |
+| US-04 | P2       | As a visitor, I want tiles to appear with their artwork, never as empty boxes. |
 
 ## 4. Requirements
 
@@ -42,6 +44,10 @@ Review feedback on the running app: the accent colour is a default blue, the fil
 - REQ-0008-04: The podcast sidebar's sticky offset MUST include the header height, and the document MUST set `scroll-padding-top` to the header height.
 - REQ-0008-05: The filter input MUST use `--radius-sm`, not the full radius, and keep a visible focus indicator.
 - REQ-0008-06: Non-breaking spaces (U+00A0 and `&nbsp;`) in podcast summaries, episode titles and episode descriptions MUST be replaced with normal spaces before display, and long unbroken strings MUST wrap inside the sidebar.
+- REQ-0008-08: A home tile MUST stay hidden until it is in the viewport and its artwork has loaded (or failed, or 2 seconds have passed since it came into view), then rise 4px and fade in over 150ms; its space MUST be reserved so nothing shifts.
+- REQ-0008-09: Reveals MUST be at least 20ms apart (`lib/reveal-queue.ts`, domain layer), and a reveal MUST NOT be delayed more than 400ms by the queue.
+- REQ-0008-10: Episode rows MUST enter with a 25ms delay between consecutive rows, for the first 24 rows only (later rows share the 600ms delay), each over 140ms.
+- REQ-0008-11: Without JavaScript, and under `prefers-reduced-motion`, tiles and rows MUST be visible with no movement.
 - REQ-0008-07: No hard-coded colour values MUST remain outside `styles/tokens.css`.
 
 ## 5. Acceptance criteria
@@ -50,12 +56,14 @@ Review feedback on the running app: the accent colour is a default blue, the fil
 - AC-0008-02 (REQ-0008-04): Given a scrolled page, then the sidebar's top edge is at or below the header's bottom edge.
 - AC-0008-03 (REQ-0008-06): Given a description of words joined by U+00A0, then it wraps within the sidebar width, with no horizontal overflow.
 - AC-0008-04 (REQ-0008-01): axe reports no violations on any view.
+- AC-0008-05 (REQ-0008-08): Given an artwork request held back, then its tile stays hidden; when released, the tile is revealed.
+- AC-0008-06 (REQ-0008-10): Then the third row's animation delay is 50ms and the thirtieth's is 600ms.
 
 ## 6. Cross-cutting concerns
 
 - **Accessibility:** contrast computed (violet 6.49:1 on white, 5.96:1 on surface); `scroll-padding-top` keeps focused elements out from under the sticky header; reduced motion keeps a static bar.
 - **Security:** none; the sanitizer's allow-list is unchanged, only whitespace is normalized.
-- **Performance:** the blur uses `backdrop-filter`, with a solid fallback.
+- **Performance:** the blur uses `backdrop-filter`, with a solid fallback; reveals use `opacity` and `transform` only; tiles outside the viewport are not scheduled.
 - **Privacy / i18n / SEO:** N/A.
 
 ## 7. Open questions
