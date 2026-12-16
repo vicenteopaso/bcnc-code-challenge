@@ -4,6 +4,18 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-16
+
+### Added
+
+- Podcast view: sidebar (artwork, title, author, description), "Episodes: N" count and an episode table with title link, date and duration ([SPEC-0004](./docs/specs/0004-podcast-view/spec.md)).
+- `PodcastSidebar` and `EpisodeTable` components with docs and tests; loading, empty and "showing the most recent" states.
+- Podcasts outside the top 100 render a full sidebar from the lookup response (`title`, `author`, `image`).
+
+### Changed
+
+- The podcast detail cache key moved to `podcaster:podcast:<id>:v2`; old entries are ignored.
+
 ## [0.4.0] - 2026-12-16
 
 ### Added

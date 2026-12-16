@@ -81,7 +81,7 @@ None. Decided: defer `sanitize-html` and `zod` to the step that uses them; place
 | Dev mode unminified, prod minified; README explains both (Challenge, Guide 16) | **This step**                              |
 | Top 100 list from Apple, filter by title and author, instant filtering | Step 4 ([SPEC-0003](../0003-home-view/spec.md)) |
 | Client cache, refetch only after one day (list and podcast detail) (Guide 14) | Step 3 ([SPEC-0002](../0002-data-layer-and-cache/spec.md)) |
-| Podcast sidebar and episode list (title, date, duration, count) | Step 5                                     |
+| Podcast sidebar and episode list (title, date, duration, count) | Step 5 ([SPEC-0004](../0004-podcast-view/spec.md)) |
 | Episode view: sidebar links, sanitized HTML description, native audio player | Step 6 (ADR-0009)                          |
 | Header: title links home; loading indicator top right during navigation | Step 7                                     |
 | allorigins proxy for CORS                                      | Not needed: iTunes sends CORS headers ([ADR-0010](../../adr/0010-two-tier-cache-and-hooks-layer.md)) |

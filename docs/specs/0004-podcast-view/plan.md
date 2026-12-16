@@ -4,7 +4,7 @@
 | ------ | ----------------------------------------------------- |
 | Spec   | [spec.md](./spec.md)                                  |
 | ADR    | [ADR-0011](../../adr/0011-minimalist-visual-design-language.md) (no new ADR) |
-| Status | draft                                                 |
+| Status | implemented                                                 |
 
 ## 1. Approach
 

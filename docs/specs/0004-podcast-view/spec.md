@@ -2,7 +2,7 @@
 
 | Field   | Value                                                          |
 | ------- | -------------------------------------------------------------- |
-| Status  | draft                                                          |
+| Status  | implemented                                                          |
 | Tier    | 2                                                              |
 | Owner   | @vicenteopaso                                                  |
 | Created | 2026-12-16                                                     |
