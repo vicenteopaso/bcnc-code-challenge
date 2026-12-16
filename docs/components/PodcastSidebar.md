@@ -17,7 +17,7 @@ Podcast summary shown beside its episodes: artwork, title, author and descriptio
 | `author`      | `string` | —       | Yes      | Podcast author                                               |
 | `image`       | `string` | —       | Yes      | Artwork URL; no image is rendered when empty                 |
 | `description` | `string` | —       | Yes      | Plain-text description; the block is omitted when empty      |
-| `href`        | `string` | —       | No       | Links the artwork and title (episode view links back here)   |
+| `href`        | `string` | —       | No       | Links the artwork and title (the episode view links back to the podcast) |
 
 ## Usage
 

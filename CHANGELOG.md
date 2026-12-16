@@ -4,6 +4,20 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-16
+
+### Added
+
+- Episode view: breadcrumb, sidebar linking back to the podcast, title, date and duration, native audio player (`preload="metadata"`), and the description rendered as sanitized HTML ([SPEC-0005](./docs/specs/0005-episode-view/spec.md)).
+- `sanitizeHtml` (allow-list, `sanitize-html`) and the single `SafeHtml` component ([ADR-0009](./docs/adr/0009-sanitize-episode-html-in-one-helper.md)); `usePodcastSidebarData` hook shared by the podcast and episode views.
+- E2E: hostile description fixture, audio metadata check, not-found and navigation tests; fixture audio served by the fixture server.
+- README status table, kept up to date every step.
+
+### Changed
+
+- The sidebar artwork is smaller on narrow screens.
+- New dependencies: `sanitize-html` and `@types/sanitize-html` (approved in ADR-0009).
+
 ## [0.5.0] - 2026-12-16
 
 ### Added

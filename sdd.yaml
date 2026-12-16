@@ -133,6 +133,7 @@ security:
     - "Validate every external input with a schema at the boundary."
   external-services:
     - "Apple iTunes RSS and Lookup APIs (itunes.apple.com): public podcast and episode data; receives only podcast IDs. Called directly from the server and the browser; no CORS proxy is needed (ADR-0010)."
+    - "Podcast audio hosts (varies per podcast): the episode view's native player requests the audio file's metadata when the page opens (`preload=\"metadata\"`), so the host sees the visitor's IP address (SPEC-0005)."
 
 # ---------------------------------------------------------------------------
 # Developer experience and CI

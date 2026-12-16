@@ -4,7 +4,7 @@
 | ------ | ------------------------------------------------------------- |
 | Spec   | [spec.md](./spec.md)                                          |
 | ADR    | [ADR-0009](../../adr/0009-sanitize-episode-html-in-one-helper.md) (no new ADR) |
-| Status | draft                                                         |
+| Status | implemented                                                         |
 
 ## 1. Approach
 
