@@ -32,7 +32,7 @@ describe("useTopPodcasts", () => {
     const { result } = renderHook(() => useTopPodcasts());
 
     await waitFor(() => expect(result.current.data).toEqual([podcast]));
-    expect(window.localStorage.getItem("podcaster:top-podcasts:v1")).not.toBeNull();
+    expect(window.localStorage.getItem("podcaster:top-podcasts:v2")).not.toBeNull();
   });
 });
 
@@ -44,6 +44,6 @@ describe("usePodcastDetail", () => {
 
     await waitFor(() => expect(result.current.data).toEqual(detail));
     expect(fetchPodcastDetail).toHaveBeenCalledWith("7");
-    expect(window.localStorage.getItem("podcaster:podcast:7:v2")).not.toBeNull();
+    expect(window.localStorage.getItem("podcaster:podcast:7:v3")).not.toBeNull();
   });
 });

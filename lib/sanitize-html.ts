@@ -1,4 +1,5 @@
 import sanitize from "sanitize-html";
+import { normalizeSpaces } from "./text";
 
 /** Formatting tags only: no scripts, styles, media, forms or embeds (ADR-0009). */
 const ALLOWED_TAGS = ["p", "br", "strong", "b", "em", "i", "u", "ul", "ol", "li", "a"];
@@ -19,5 +20,6 @@ const OPTIONS: sanitize.IOptions = {
  * removes everything else. The single sanitizer in the codebase (ADR-0009).
  */
 export function sanitizeHtml(html: string): string {
-  return sanitize(html, OPTIONS);
+  // Non-breaking spaces (including the &nbsp; entity, decoded by the sanitizer) cannot wrap.
+  return normalizeSpaces(sanitize(html, OPTIONS));
 }
