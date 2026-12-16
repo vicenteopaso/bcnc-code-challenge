@@ -52,6 +52,7 @@ Never rewrite an accepted ADR to change the decision. Write a new ADR that super
 | [0007](./0007-merge-commits-and-a-tag-per-step.md) | Merge commits and one tag per step | Accepted | 2026-12-16 |
 | [0008](./0008-right-size-quality-gates-for-the-challenge.md) | Right-size quality gates for the challenge | Accepted | 2026-12-16 |
 | [0009](./0009-sanitize-episode-html-in-one-helper.md) | Sanitize episode HTML in one helper | Accepted | 2026-12-16 |
+| [0010](./0010-two-tier-cache-and-hooks-layer.md) | Two-tier one-day cache and a hooks layer | Accepted | 2026-12-16 |
 
 
 ## Resources

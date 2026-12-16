@@ -25,3 +25,4 @@ The process is defined in [`../SDD_GUIDE.md`](../SDD_GUIDE.md). Start a new spec
 | #   | Title | Status | Tier | Links |
 | --- | ----- | ------ | ---- | ----- |
 | 0001 | [Project scaffold](./0001-project-scaffold/spec.md) | implemented | 2 | ADR-0004 to ADR-0009 |
+| 0002 | [Data layer, one-day cache and routing skeleton](./0002-data-layer-and-cache/spec.md) | implemented | 2 | ADR-0010 |

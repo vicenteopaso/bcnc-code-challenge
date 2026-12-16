@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const PORT = 3100;
+const FIXTURE_PORT = 3101;
 
 // Tests run against the production build (`pnpm build` first), the mode graders use.
 export default defineConfig({
@@ -13,12 +14,21 @@ export default defineConfig({
     baseURL: `http://localhost:${PORT}`,
     trace: "on-first-retry",
   },
-  webServer: {
-    command: `pnpm exec next start -p ${PORT}`,
-    url: `http://localhost:${PORT}`,
-    reuseExistingServer: !process.env.CI,
-    timeout: 60_000,
-  },
+  webServer: [
+    {
+      // Stands in for itunes.apple.com so tests are deterministic (ADR-0010).
+      command: `node e2e/fixtures/server.mjs`,
+      url: `http://localhost:${FIXTURE_PORT}/health`,
+      reuseExistingServer: !process.env.CI,
+    },
+    {
+      command: `pnpm exec next start -p ${PORT}`,
+      url: `http://localhost:${PORT}`,
+      env: { ITUNES_API_BASE_URL: `http://localhost:${FIXTURE_PORT}` },
+      reuseExistingServer: !process.env.CI,
+      timeout: 60_000,
+    },
+  ],
   projects: [
     {
       name: "e2e",

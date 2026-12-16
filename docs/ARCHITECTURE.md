@@ -17,9 +17,8 @@ Non-goals: a backend, authentication, i18n, SEO budgets, a dark theme, and small
 flowchart LR
   U[Browser] -->|first request| N[Next.js server<br/>server-rendered HTML]
   U -->|client-side navigation| U
-  N -->|fetch| X[Apple iTunes RSS and Lookup APIs]
-  U -->|fetch, if CORS requires| P[allorigins.win proxy]
-  P --> X
+  N -->|fetch, cached one day| X[Apple iTunes RSS and Lookup APIs]
+  U -->|direct fetch, only if nothing fresh is cached| X
   U --- S[(localStorage<br/>one-day cache)]
   CI[CI/CD] -->|deploys prebuilt artifact| V[Vercel]
   V --> N
@@ -31,14 +30,15 @@ There is no backend of our own. Third-party services and the data they receive a
 
 | Layer  | Location          | Responsibility                                                         | May import | Must not import |
 | ------ | ----------------- | ---------------------------------------------------------------------- | ---------- | --------------- |
-| UI     | `app/components`  | Presentational components and interaction; props in, events out        | domain     | infra           |
-| Routes | `app/**/page`, `app/layout` | Fetch through infra, validate, pass data to UI; metadata     | ui, domain, infra | n/a      |
+| UI     | `app/components`  | Presentational components and interaction; props in, events out        | domain     | infra, state    |
+| State  | `app/hooks`, `app/providers` | Cache-first hooks and Context providers ([ADR-0010](./adr/0010-two-tier-cache-and-hooks-layer.md)) | domain, infra | ui |
+| Routes | `app/**/page`, `app/layout`, route containers | Load data on the server, compose UI with state; metadata | ui, state, domain, infra | n/a |
 | Domain | `lib`             | Pure logic, schemas, types, formatting; no React or Next               | n/a        | ui, infra       |
 | Infra  | `lib/infra`       | External I/O: iTunes client, proxy, browser-storage cache              | domain     | ui              |
 
 Rules (CONSTITUTION-04 to -07):
 
-1. Dependencies point inward: UI, routes and infra depend on domain; domain depends on nothing.
+1. Dependencies point inward: UI, state, routes and infra depend on domain; domain depends on nothing.
 2. UI does no I/O: no `fetch`, no storage, no `process.env`.
 3. Infra is the only layer that calls `fetch` or `localStorage`, and it validates every response with a schema before returning it.
 4. A new layer needs an ADR and an `sdd.yaml` update.
@@ -49,22 +49,25 @@ Rules (CONSTITUTION-04 to -07):
 ```mermaid
 sequenceDiagram
   participant B as Browser
-  participant P as Page (server or client)
-  participant I as Infra adapter
-  participant S as Schema
-  participant D as Domain
-  B->>P: navigate to a view
-  P->>I: load podcasts or episodes
-  I->>I: cache fresh (under one day)? return it
-  I->>S: parse the API response
-  S-->>I: typed data, or an error logged through lib/error-logging.ts
-  I-->>P: typed data
-  P->>D: filter, format dates and durations
-  D-->>P: view data
-  P-->>B: HTML and props for UI components
+  participant P as Page (server)
+  participant I as Infra client
+  participant H as Hook (browser)
+  participant C as localStorage
+  B->>P: first request for a view
+  P->>I: load list or detail (Next data cache, one day)
+  I->>I: fetch, then validate with zod
+  I-->>P: typed data (or undefined after a logged failure)
+  P-->>B: HTML plus initialData for the client container
+  B->>H: hydrate: useCachedResource(key, initialData)
+  H->>C: read entry
+  alt entry at most one day old
+    C-->>H: use it, no request
+  else stale or missing
+    H->>C: seed from initialData, or load in the browser when there is none, then write
+  end
 ```
 
-The cache step arrives with the data layer and its own ADR ([ADR-0004](./adr/0004-nextjs-ssr-with-client-side-navigation.md) follow-up).
+Cache keys are `podcaster:top-podcasts:v1` and `podcaster:podcast:<id>:v1`; entries are `{ fetchedAt, data }` and are validated on read. The decision and trade-offs are in [ADR-0010](./adr/0010-two-tier-cache-and-hooks-layer.md).
 
 ## 5. Data and contracts
 
@@ -88,10 +91,14 @@ The cache step arrives with the data layer and its own ADR ([ADR-0004](./adr/000
 ```text
 app/                    Routes, layouts, global styles
   components/           Presentational components (CSS Modules next to each)
+  hooks/                Cache-first data hooks (state layer)
+  providers/            Context providers (state layer)
+  podcast/              Podcast and episode routes with their containers
 lib/                    Domain logic, schemas, types, error-logging.ts (no React)
   infra/                External adapters: iTunes client, storage cache
+  podcasts/             Schemas, mappers, filter and formatters
 styles/                 Design tokens (tokens.css)
-e2e/                    Playwright flows (*.spec.ts) and axe audits (*.a11y.ts)
+e2e/                    Playwright flows (*.spec.ts), axe audits (*.a11y.ts), fixture server
 docs/                   Governance, standards, ADRs, specs, component docs
 scripts/                Repo automation (checks, audits)
 .github/                CI, templates, ownership, dependency automation
@@ -101,9 +108,9 @@ Unit and component tests sit next to the code they cover as `*.test.ts(x)`.
 
 ## 8. Decision trees
 
-**Where do I add a page?** Create the route under `app/`, load data through an infra adapter, add an e2e test and an axe test.
+**Where do I add a page?** Create the route under `app/`, load data with a loader in `app/server-data.ts`, read it in a client container through a hook, and add an e2e test and an axe case.
 
-**Where does this logic go?** If it has no React or I/O: `lib/`. If it calls `fetch` or `localStorage`: `lib/infra`, called from a page or hook. If it only shapes pixels: `app/components`.
+**Where does this logic go?** If it has no React or I/O: `lib/`. If it calls `fetch` or `localStorage`: `lib/infra`, called from a page loader or a hook. If it only shapes pixels: `app/components`.
 
 **Do I need to update `sdd.yaml`?** Yes when you add a layer, change a boundary, add an external service, change CI gates or coverage thresholds, or add a new class of dependency. Otherwise no.
 
