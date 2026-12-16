@@ -88,11 +88,12 @@ describe("EpisodeView", () => {
     expect(within(nav).getByText("Episode One")).toHaveAttribute("aria-current", "page");
   });
 
+  // REQ-0005-02, REQ-0009-01: image, title and author link back to the podcast.
   it("links the sidebar back to the podcast", () => {
     renderView("5001", detail);
 
     const sidebar = screen.getByRole("complementary", { name: "About this podcast" });
-    expect(within(sidebar).getByRole("link", { name: "Alpha Radio" })).toHaveAttribute(
+    expect(within(sidebar).getByRole("link", { name: "Alpha Radio Ana" })).toHaveAttribute(
       "href",
       "/podcast/111",
     );
