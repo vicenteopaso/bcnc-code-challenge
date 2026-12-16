@@ -44,6 +44,8 @@
 - REQ-0004-07: The layout MUST be two columns on wide screens (sticky sidebar) and one column on narrow screens, with no horizontal scroll.
 - REQ-0004-08: Following an episode link MUST NOT reload the document.
 - REQ-0004-09: Styling MUST use only tokens; text contrast ≥ 4.5:1; motion honors `prefers-reduced-motion`.
+- REQ-0004-10: All artwork MUST use `next/image`; `images.remotePatterns` MUST allow only Apple's image CDN (`*.mzstatic.com/image/**`), plus the fixture server's `/art/**` and `dangerouslyAllowLocalIP` only when `ITUNES_API_BASE_URL` is set at build time (e2e).
+- REQ-0004-11: The podcast view MUST show a breadcrumb "Podcasts › {title}" whose first item links to `/`; the last item MUST be marked `aria-current="page"`. The component is reusable for the episode view.
 
 ## 5. Acceptance criteria
 
@@ -53,19 +55,21 @@
 - AC-0004-04 (REQ-0004-05): Given no detail yet, then "Loading episodes…" is announced; given zero episodes, then "No episodes available."
 - AC-0004-05 (REQ-0004-07, -08): At 375px there is one column and no horizontal scroll; at 1280px the sidebar sits beside the table; clicking an episode keeps a `window` marker.
 - AC-0004-06 (REQ-0004-09): axe finds no violations on the podcast view.
+- AC-0004-07 (REQ-0004-10): Given the home view, then every artwork loads through `/_next/image` with a non-zero natural width.
+- AC-0004-08 (REQ-0004-11): Given the podcast view reached from the list, when I follow "Podcasts", then the list opens and a `window` marker survives.
 
 ## 6. Cross-cutting concerns
 
 - **Accessibility:** one `h1` (podcast title), a captioned semantic table with `scope="col"` headers, link text is the episode title, loading and empty states in `role="status"`.
 - **Security:** artwork and text come from schema-validated data; no HTML is rendered (the description is plain text).
-- **Privacy:** no new external service.
+- **Privacy:** no new external service; artwork is fetched by the Next.js image optimizer from Apple's CDN, so the server (not the browser) requests it.
 - **Performance:** at most 200 rows rendered; artwork has explicit dimensions.
 - **Error states:** a failed detail load is logged by the hook (SPEC-0002) and the view shows the empty state.
 - **i18n / localization:** N/A. **SEO:** the table is server-rendered.
 
 ## 7. Open questions
 
-None. Decided: extend the detail with title, author and image (cache `v2`); show the 200-episode note; the description stays plain text.
+None. Decided: extend the detail with title, author and image (cache `v2`); show the 200-episode note; the description stays plain text; `next/image` replaces `<img>`; a breadcrumb gives a way back (added in review).
 
 ## 8. Matrix updates
 

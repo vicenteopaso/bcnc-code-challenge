@@ -17,6 +17,7 @@ One-off page-private components do not need a doc.
 | `PodcastCard` | One podcast as a card in the home grid | [PodcastCard](./PodcastCard.md) |
 | `FilterBar` | Search field with a live result count | [FilterBar](./FilterBar.md) |
 | `PodcastSidebar` | Podcast artwork, title, author and description | [PodcastSidebar](./PodcastSidebar.md) |
+| `Breadcrumbs` | Trail back through the views | [Breadcrumbs](./Breadcrumbs.md) |
 | `EpisodeTable` | Episodes with title link, date and duration | [EpisodeTable](./EpisodeTable.md) |
 
 ## Quality bar for a doc

@@ -23,7 +23,7 @@ Columns: **Scope** is where the value is available (`Server`, `Client`, `Build`,
 | ---------------------- | ------ | -------- | ------ | ------------------------------------------------ |
 | `NEXT_PUBLIC_SITE_URL` | Client | Yes      | No     | Canonical origin, no trailing slash              |
 | `NODE_ENV`             | Both   | Auto     | No     | Set by the framework/runtime                     |
-| `ITUNES_API_BASE_URL`  | Server | No       | No     | Base URL for server-side iTunes calls; defaults to `https://itunes.apple.com`. Set only by the e2e suite to point at the fixture server (ADR-0010). The browser always calls Apple. |
+| `ITUNES_API_BASE_URL`  | Server | No       | No     | Base URL for server-side iTunes calls; defaults to `https://itunes.apple.com`. Set only by the e2e suite to point at the fixture server (ADR-0010); because Next bakes image settings into the build, it is also read by `next.config.mjs` at build time to allow the fixture artwork host and local addresses. Never set it for a production build. The browser always calls Apple. |
 
 ### Error tracking
 

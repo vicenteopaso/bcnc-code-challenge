@@ -25,6 +25,8 @@ Presentational `PodcastSidebar` and `EpisodeTable` in `app/components` (UI layer
 - **State:** `usePodcastDetail` key `podcaster:podcast:<id>:v2`.
 - **UI:** `PodcastSidebar` (`podcast`, optional `href`), `EpisodeTable` (`podcastId`, `episodes`).
 - **Route container:** `PodcastView` picks the catalog podcast or the detail fallback, shows loading, empty and over-cap states.
+- **Images:** `next/image` with `sizes`; `next.config.mjs` allows Apple's CDN only. The e2e server builds with `ITUNES_API_BASE_URL`, which adds the fixture host and allows local addresses for that build only.
+- **Navigation:** `Breadcrumbs` (`items`) above the sidebar and table; reused by the episode view in step 6.
 - **Layout:** CSS Grid, `18rem` sticky sidebar plus fluid column above a breakpoint token.
 
 ## 4. Testing strategy

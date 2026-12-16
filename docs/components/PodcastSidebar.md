@@ -30,7 +30,7 @@ Podcast summary shown beside its episodes: artwork, title, author and descriptio
 
 - **Role / semantics:** an `aside` labelled "About this podcast". Without `href` the title is the page's `h1`; with `href` it is a link and the page supplies its own `h1`.
 - **Keyboard:** with `href`, `Tab` reaches the link and `Enter` follows it.
-- **Screen reader:** artwork has `alt=""` because the title is adjacent text.
+- **Screen reader:** artwork (`next/image`, preloaded as the likely LCP image) has `alt=""` because the title is adjacent text.
 - **Contrast / motion:** muted text uses `--color-text-muted`; the hover colour change honors `prefers-reduced-motion` through the motion tokens.
 
 ## Design tokens
