@@ -4,7 +4,7 @@
 | ------ | ---------------------------------------------------------------------------------- |
 | Spec   | [spec.md](./spec.md)                                                               |
 | ADR    | [ADR-0013](../../adr/0013-violet-accent-sticky-header-and-squarer-controls.md)     |
-| Status | draft                                                                              |
+| Status | implemented                                                                              |
 
 ## 1. Approach
 

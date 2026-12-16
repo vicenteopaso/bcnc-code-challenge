@@ -31,4 +31,4 @@ The process is defined in [`../SDD_GUIDE.md`](../SDD_GUIDE.md). Start a new spec
 | 0005 | [Episode view with sanitized description and audio player](./0005-episode-view/spec.md) | implemented | 2 | ADR-0009 |
 | 0006 | [Navigation indicator](./0006-navigation-indicator/spec.md) | implemented | 2 | ADR-0012 |
 | 0007 | [Final README, requirements checklist and deployment](./0007-final-readme-and-deployment/spec.md) | implemented | 2 | ADR-0007 |
-| 0008 | [UI polish](./0008-ui-polish/spec.md) | draft | 2 | ADR-0013 |
+| 0008 | [UI polish](./0008-ui-polish/spec.md) | implemented | 2 | ADR-0013 |

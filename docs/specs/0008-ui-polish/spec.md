@@ -2,7 +2,7 @@
 
 | Field   | Value                                                     |
 | ------- | --------------------------------------------------------- |
-| Status  | draft                                                     |
+| Status  | implemented                                                     |
 | Tier    | 2                                                         |
 | Owner   | @vicenteopaso                                             |
 | Created | 2026-12-16                                                |
@@ -38,7 +38,7 @@ Review feedback on the running app: the accent colour is a default blue, the fil
 
 - REQ-0008-01: `--color-accent` and `--color-focus` MUST be `#5b35f2` and MUST keep at least 4.5:1 contrast against `--color-bg` and `--color-surface`; hover MUST use a darker shade from a token.
 - REQ-0008-02: The header MUST be `position: sticky` at the top, with its height in a `--header-height` token.
-- REQ-0008-03: The navigation bar MUST sit on the header's bottom edge, be at least 3px tall and, while active, MUST be inside the viewport at any scroll position.
+- REQ-0008-03: The navigation bar MUST be the header's bottom divider and always present (a 1px line while idle), MUST thicken to 3px with a sweeping accent segment while a navigation is pending, and MUST be inside the viewport at any scroll position.
 - REQ-0008-04: The podcast sidebar's sticky offset MUST include the header height, and the document MUST set `scroll-padding-top` to the header height.
 - REQ-0008-05: The filter input MUST use `--radius-sm`, not the full radius, and keep a visible focus indicator.
 - REQ-0008-06: Non-breaking spaces (U+00A0 and `&nbsp;`) in podcast summaries, episode titles and episode descriptions MUST be replaced with normal spaces before display, and long unbroken strings MUST wrap inside the sidebar.

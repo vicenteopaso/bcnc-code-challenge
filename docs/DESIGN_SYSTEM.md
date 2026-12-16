@@ -26,9 +26,11 @@ Define **roles**, not raw hues. Components reference roles.
 | `--color-surface`       | `#f5f5f7` | Cards, dialogs                   | —                         |
 | `--color-text`          | `#1a1a1a` | Body text                        | 4.5:1                     |
 | `--color-text-muted`    | `#6b6b70` | Secondary text                   | 4.5:1                     |
-| `--color-accent`        | `#0a5bd3` | Links, primary actions           | 4.5:1 (text), 3:1 (UI)    |
+| `--color-accent`        | `#5b35f2` | Links, primary actions (electric violet, [ADR-0013](./adr/0013-violet-accent-sticky-header-and-squarer-controls.md)) | 6.49:1 on bg, 5.96:1 on surface |
+| `--color-accent-hover`  | `#4521d1` | Link hover                       | 4.5:1 (text)              |
+| `--color-accent-soft`   | `#efebff` | Tints: loading track, focus halo | decorative                |
 | `--color-border`        | `#e8e8ec` | Dividers, inputs                 | 3:1 for input boundaries  |
-| `--color-focus`         | `#0a5bd3` | Focus ring                       | 3:1                       |
+| `--color-focus`         | `#5b35f2` | Focus ring                       | 3:1                       |
 | `--color-control-border` | `#8e8e93` | Input boundary                   | 3:1                       |
 | `--color-danger`        |       | Errors, destructive actions      | 4.5:1                     |
 | `--color-success`       |       | Confirmation                     | 4.5:1                     |

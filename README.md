@@ -18,6 +18,7 @@ Built in tagged steps, one pull request per step ([ADR-0007](./docs/adr/0007-mer
 | 6    | `v0.6.0` | Episode view: sanitized HTML description and native audio player                  | Done    |
 | 7    | `v0.7.0` | Header navigation indicator: a top progress bar (deliberate deviation, ADR-0012)  | Done    |
 | 8    | `v0.8.0` | Full README, requirements checklist and Vercel deployment setup                    | Done    |
+| 9    | `v0.9.0` | UI polish: violet accent, sticky header with a divider bar, squarer input, text wrapping fix | Done    |
 
 ## What it does
 
@@ -98,7 +99,7 @@ More detail: [Architecture](./docs/ARCHITECTURE.md), component docs in [`docs/co
 Two tiers, one day of freshness ([ADR-0010](./docs/adr/0010-two-tier-cache-and-hooks-layer.md)):
 
 1. **Server:** Next's data cache keeps Apple's responses for 86,400 seconds, so the server-rendered HTML is built from cached data.
-2. **Browser:** `localStorage` entries `{ fetchedAt, data }`, validated with zod when read. A fresh entry is used as is; a stale or invalid one triggers a refetch. Keys are versioned (`podcaster:top-podcasts:v1`, `podcaster:podcast:<id>:v2`).
+2. **Browser:** `localStorage` entries `{ fetchedAt, data }`, validated with zod when read. A fresh entry is used as is; a stale or invalid one triggers a refetch. Keys are versioned (`podcaster:top-podcasts:v2`, `podcaster:podcast:<id>:v3`).
 
 Podcast detail is fetched with Apple's lookup API, which also supplies the episodes, so episode deep links work without visiting the podcast first. Apple's CORS headers allow direct browser calls, so the suggested CORS proxy is not used.
 
@@ -133,7 +134,7 @@ it("stays pending until every overlapping navigation has ended", () => {
 The decisions are recorded as ADRs. Two are **deliberate deviations from the challenge text**, taken on purpose:
 
 1. **Own visual design instead of the mockups** ([ADR-0011](./docs/adr/0011-minimalist-visual-design-language.md)): a minimalist, clean language of my own, not copied from the mockups or from Apple.
-2. **A top progress bar instead of a top-right indicator** ([ADR-0012](./docs/adr/0012-top-progress-bar-for-navigation.md)): easier to notice, independent of the header layout and quieter.
+2. **A progress bar instead of a top-right indicator** ([ADR-0012](./docs/adr/0012-top-progress-bar-for-navigation.md), refined by [ADR-0013](./docs/adr/0013-violet-accent-sticky-header-and-squarer-controls.md)): the header's divider line becomes the bar, so it is always visible in the sticky header, independent of the header layout and quieter.
 
 | ADR | Decision |
 | --- | -------- |
@@ -146,6 +147,7 @@ The decisions are recorded as ADRs. Two are **deliberate deviations from the cha
 | [0010](./docs/adr/0010-two-tier-cache-and-hooks-layer.md) | Two-tier one-day cache and a hooks layer |
 | [0011](./docs/adr/0011-minimalist-visual-design-language.md) | Minimalist visual design language, not the mockups |
 | [0012](./docs/adr/0012-top-progress-bar-for-navigation.md) | A top progress bar for navigation, a deliberate deviation from "upper right corner" |
+| [0013](./docs/adr/0013-violet-accent-sticky-header-and-squarer-controls.md) | Violet accent, a sticky header with a bottom progress bar, and squarer controls |
 
 ## Known limits
 

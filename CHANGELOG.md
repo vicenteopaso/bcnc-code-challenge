@@ -4,6 +4,19 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-16
+
+### Added
+
+- UI polish ([SPEC-0008](./docs/specs/0008-ui-polish/spec.md), [ADR-0013](./docs/adr/0013-violet-accent-sticky-header-and-squarer-controls.md)): electric violet accent (`#5b35f2`) with hover and soft tokens; a sticky, compact header; the navigation bar is now the header's always-present divider, thickening and sweeping while a navigation is pending.
+- `normalizeSpaces`: Apple's non-breaking spaces are replaced with normal spaces in titles, authors and descriptions, and sidebar text wraps instead of overflowing.
+
+### Changed
+
+- The filter input uses a small radius instead of a full pill, with a soft focus halo; the `--radius-full` token was removed.
+- The podcast and episode sidebars stick below the header; the document keeps focus targets clear of it (`scroll-padding-top`).
+- Cache keys bumped to `podcaster:top-podcasts:v2` and `podcaster:podcast:<id>:v3` so entries cached before the text fix are ignored.
+
 ### Changed
 
 - README and checklist link the live deployment, <https://bcnc.opa.so>; smoke test recorded.

@@ -67,7 +67,7 @@ sequenceDiagram
   end
 ```
 
-Cache keys are `podcaster:top-podcasts:v1` and `podcaster:podcast:<id>:v1`; entries are `{ fetchedAt, data }` and are validated on read. The decision and trade-offs are in [ADR-0010](./adr/0010-two-tier-cache-and-hooks-layer.md).
+Cache keys are `podcaster:top-podcasts:v2` and `podcaster:podcast:<id>:v3`; entries are `{ fetchedAt, data }` and are validated on read. The decision and trade-offs are in [ADR-0010](./adr/0010-two-tier-cache-and-hooks-layer.md).
 
 ## 5. Data and contracts
 
