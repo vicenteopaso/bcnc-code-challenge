@@ -57,5 +57,12 @@ export function parsePodcastDetail(json: unknown, podcastId: string): PodcastDet
     });
   }
 
-  return { id: podcastId, episodeCount: podcast.data.trackCount, episodes };
+  return {
+    id: podcastId,
+    episodeCount: podcast.data.trackCount,
+    title: podcast.data.collectionName ?? "",
+    author: podcast.data.artistName ?? "",
+    image: podcast.data.artworkUrl600 ?? "",
+    episodes,
+  };
 }

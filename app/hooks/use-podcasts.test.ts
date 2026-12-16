@@ -10,7 +10,14 @@ const { fetchTopPodcasts, fetchPodcastDetail } = vi.hoisted(() => ({
 vi.mock("@/lib/infra/itunes-client", () => ({ fetchTopPodcasts, fetchPodcastDetail }));
 
 const podcast: Podcast = { id: "1", title: "T", author: "A", image: "i", summary: "s" };
-const detail: PodcastDetail = { id: "7", episodeCount: 1, episodes: [] };
+const detail: PodcastDetail = {
+  id: "7",
+  episodeCount: 1,
+  title: "Alpha Radio",
+  author: "Ana",
+  image: "",
+  episodes: [],
+};
 
 beforeEach(() => {
   window.localStorage.clear();
@@ -37,6 +44,6 @@ describe("usePodcastDetail", () => {
 
     await waitFor(() => expect(result.current.data).toEqual(detail));
     expect(fetchPodcastDetail).toHaveBeenCalledWith("7");
-    expect(window.localStorage.getItem("podcaster:podcast:7:v1")).not.toBeNull();
+    expect(window.localStorage.getItem("podcaster:podcast:7:v2")).not.toBeNull();
   });
 });

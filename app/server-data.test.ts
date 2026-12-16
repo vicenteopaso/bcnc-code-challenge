@@ -16,7 +16,14 @@ afterEach(() => {
 describe("server loaders", () => {
   it("load with a one-day revalidate window", async () => {
     fetchTopPodcasts.mockResolvedValue([]);
-    fetchPodcastDetail.mockResolvedValue({ id: "7", episodeCount: 0, episodes: [] });
+    fetchPodcastDetail.mockResolvedValue({
+      id: "7",
+      episodeCount: 0,
+      title: "Alpha Radio",
+      author: "Ana",
+      image: "",
+      episodes: [],
+    });
 
     await loadTopPodcasts();
     await loadPodcastDetail("7");

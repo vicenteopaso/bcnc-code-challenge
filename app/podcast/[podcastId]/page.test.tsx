@@ -9,7 +9,14 @@ vi.mock("@/app/providers/CatalogProvider", () => ({
   useCatalog: () => ({ podcasts: undefined, status: "ready" }),
 }));
 
-const detail: PodcastDetail = { id: "111", episodeCount: 2, episodes: [] };
+const detail: PodcastDetail = {
+  id: "111",
+  episodeCount: 2,
+  title: "Alpha Radio",
+  author: "Ana",
+  image: "",
+  episodes: [],
+};
 
 beforeEach(() => {
   window.localStorage.clear();
