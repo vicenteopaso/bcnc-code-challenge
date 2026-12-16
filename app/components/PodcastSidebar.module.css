@@ -1,0 +1,49 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.link {
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  text-decoration: none;
+}
+
+.link:hover .title {
+  color: var(--color-accent);
+}
+
+.artwork {
+  aspect-ratio: 1;
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  height: auto;
+  margin-bottom: var(--space-3);
+  width: 100%;
+}
+
+.title {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--line-height-heading);
+  margin: 0;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.author {
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.description {
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  margin: var(--space-4) 0 0;
+  padding-top: var(--space-4);
+}
