@@ -2,13 +2,13 @@
 
 Shared language for UI: tokens, patterns, and rules. Tokens are the contract between design and code; components consume tokens and never invent values.
 
-> Styling is hand-written CSS: CSS Modules per component plus CSS custom properties for tokens. No Tailwind, CSS-in-JS, or UI component libraries ([ADR-0005](./adr/0005-hand-written-css-without-tailwind.md)). Token values are filled in from the challenge design in the scaffold step.
+> Styling is hand-written CSS: CSS Modules per component plus CSS custom properties for tokens. No Tailwind, CSS-in-JS, or UI component libraries ([ADR-0005](./adr/0005-hand-written-css-without-tailwind.md)). The visual language is minimalist and deliberately not the challenge mockups ([ADR-0011](./adr/0011-minimalist-visual-design-language.md)).
 
 ## 1. Principles
 
 1. **Tokens, not magic numbers.** Color, spacing, type, radius, shadow, and motion come from tokens.
 2. **Accessible by construction.** Approved color pairs already meet contrast. Using them is how you stay compliant.
-3. **One theme.** A single light theme that follows the challenge design. Tokens stay in one file so a second theme could be added later.
+3. **One theme.** A single light theme in the minimalist language of ADR-0011. Tokens stay in one file so a second theme could be added later.
 4. **Consistent patterns.** Reuse an existing component before creating a variant.
 5. **Documented.** A component without a doc in `docs/components/` is unfinished.
 
@@ -22,13 +22,14 @@ Define **roles**, not raw hues. Components reference roles.
 
 | Role                    | Value | Used for                         | Min contrast against `bg` |
 | ----------------------- | ----- | -------------------------------- | ------------------------- |
-| `--color-bg`            |       | Page background                  | —                         |
-| `--color-surface`       |       | Cards, dialogs                   | —                         |
-| `--color-text`          |       | Body text                        | 4.5:1                     |
-| `--color-text-muted`    |       | Secondary text                   | 4.5:1                     |
-| `--color-accent`        |       | Links, primary actions           | 4.5:1 (text), 3:1 (UI)    |
-| `--color-border`        |       | Dividers, inputs                 | 3:1 for input boundaries  |
-| `--color-focus`         |       | Focus ring                       | 3:1                       |
+| `--color-bg`            | `#ffffff` | Page background                  | —                         |
+| `--color-surface`       | `#f5f5f7` | Cards, dialogs                   | —                         |
+| `--color-text`          | `#1a1a1a` | Body text                        | 4.5:1                     |
+| `--color-text-muted`    | `#6b6b70` | Secondary text                   | 4.5:1                     |
+| `--color-accent`        | `#0a5bd3` | Links, primary actions           | 4.5:1 (text), 3:1 (UI)    |
+| `--color-border`        | `#e8e8ec` | Dividers, inputs                 | 3:1 for input boundaries  |
+| `--color-focus`         | `#0a5bd3` | Focus ring                       | 3:1                       |
+| `--color-control-border` | `#8e8e93` | Input boundary                   | 3:1                       |
 | `--color-danger`        |       | Errors, destructive actions      | 4.5:1                     |
 | `--color-success`       |       | Confirmation                     | 4.5:1                     |
 
@@ -38,9 +39,9 @@ Validate pairs with a contrast checker or an automated test; record any exceptio
 
 | Token            | Value | Use                    |
 | ---------------- | ----- | ---------------------- |
-| `--font-sans`    |       | UI and body            |
+| `--font-sans`    | `system-ui` stack, no font download | UI and body            |
 | `--font-mono`    |       | Code                   |
-| `--text-xs`…`--text-4xl` |  | Modular type scale     |
+| `--text-sm`…`--text-2xl` | 0.875–2.25rem | Modular type scale     |
 | Line height      | 1.5 body, 1.2–1.3 headings | Readability |
 
 Body text is at least 16 px; allow user zoom; use relative units (`rem`).

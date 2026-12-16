@@ -7,6 +7,10 @@ import { createServer } from "node:http";
 const PORT = Number(process.env.FIXTURE_PORT ?? 3101);
 const fixture = (name) => readFile(new URL(`./${name}`, import.meta.url), "utf8");
 
+// A flat placeholder square so artwork requests succeed without touching the network.
+const ARTWORK =
+  '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200" fill="#d8d8de"/></svg>';
+
 function send(response, status, body) {
   response.writeHead(status, { "content-type": "application/json; charset=utf-8" });
   response.end(body);
@@ -16,6 +20,10 @@ createServer(async (request, response) => {
   const url = new URL(request.url ?? "/", `http://localhost:${PORT}`);
 
   if (url.pathname === "/health") return send(response, 200, "{}");
+  if (url.pathname.startsWith("/art/")) {
+    response.writeHead(200, { "content-type": "image/svg+xml" });
+    return response.end(ARTWORK);
+  }
   if (url.pathname.startsWith("/us/rss/toppodcasts/")) {
     return send(response, 200, await fixture("top-podcasts.json"));
   }

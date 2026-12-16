@@ -14,9 +14,8 @@ One-off page-private components do not need a doc.
 
 | Component | Purpose | Doc |
 | --------- | ------- | --- |
-|           |         |     |
-
-_No components documented yet._
+| `PodcastCard` | One podcast as a card in the home grid | [PodcastCard](./PodcastCard.md) |
+| `FilterBar` | Search field with a live result count | [FilterBar](./FilterBar.md) |
 
 ## Quality bar for a doc
 

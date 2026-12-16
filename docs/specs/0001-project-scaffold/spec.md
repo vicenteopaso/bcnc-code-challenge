@@ -79,7 +79,7 @@ None. Decided: defer `sanitize-html` and `zod` to the step that uses them; place
 | Three views and clean URLs (`/`, `/podcast/{id}`, `/podcast/{id}/episode/{id}`), no hash | Steps 4–6 (routing skeleton in step 3)     |
 | SPA: navigation never reloads the document                    | Step 3 (e2e check), steps 4–6              |
 | Dev mode unminified, prod minified; README explains both (Challenge, Guide 16) | **This step**                              |
-| Top 100 list from Apple, filter by title and author, instant filtering | Step 4                                     |
+| Top 100 list from Apple, filter by title and author, instant filtering | Step 4 ([SPEC-0003](../0003-home-view/spec.md)) |
 | Client cache, refetch only after one day (list and podcast detail) (Guide 14) | Step 3 ([SPEC-0002](../0002-data-layer-and-cache/spec.md)) |
 | Podcast sidebar and episode list (title, date, duration, count) | Step 5                                     |
 | Episode view: sidebar links, sanitized HTML description, native audio player | Step 6 (ADR-0009)                          |
@@ -98,7 +98,7 @@ None. Decided: defer `sanitize-html` and `zod` to the step that uses them; place
 | Custom hooks (Guide 11)                                        | Steps 3–7                                  |
 | Full TypeScript typing (Guide 12)                              | **This step** (strict), all steps          |
 | Components from scratch, no UI libraries, Context API (Guide 13, 18) | Steps 3–7; no UI dependency here (ADR-0005) |
-| Design fidelity to the mockups (Guide 15)                      | Steps 4–7, checked against the PDF         |
+| Design fidelity to the mockups (Guide 15)                      | Deliberate deviation: own minimalist language ([ADR-0011](../../adr/0011-minimalist-visual-design-language.md)) |
 | SSR (Guide 19)                                                 | **This step** (App Router), steps 4–6      |
 | Deployment (Guide 19)                                          | Step 8 (Vercel)                            |
 | Requirements met exactly (Guide 17, 20)                        | Step 8 checklist against this matrix       |
