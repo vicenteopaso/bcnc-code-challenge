@@ -104,4 +104,29 @@ describe("useCachedResource", () => {
       expect.objectContaining({ key: KEY }),
     );
   });
+
+  it("ignores a result that arrives after unmount", async () => {
+    let resolveLoad: (value: string[]) => void = () => {};
+    const load = vi.fn(() => new Promise<string[]>((resolve) => (resolveLoad = resolve)));
+
+    const { result, unmount } = renderHook(() => useCachedResource({ key: KEY, schema, load }));
+    unmount();
+    resolveLoad(["late"]);
+    await Promise.resolve();
+
+    expect(result.current.status).toBe("loading");
+  });
+
+  it("ignores a failure that arrives after unmount", async () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    let rejectLoad: (reason: Error) => void = () => {};
+    const load = vi.fn(() => new Promise<string[]>((_, reject) => (rejectLoad = reject)));
+
+    const { result, unmount } = renderHook(() => useCachedResource({ key: KEY, schema, load }));
+    unmount();
+    rejectLoad(new Error("late failure"));
+    await waitFor(() => expect(error).toHaveBeenCalled());
+
+    expect(result.current.status).toBe("loading");
+  });
 });

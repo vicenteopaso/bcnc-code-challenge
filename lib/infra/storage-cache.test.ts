@@ -77,4 +77,15 @@ describe("storage cache", () => {
     expect(readCacheEntry("default-key", schema)).toEqual({ fetchedAt: 5, data: ["x"] });
     window.localStorage.clear();
   });
+
+  it("treats blocked localStorage access as unavailable", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.spyOn(window, "localStorage", "get").mockImplementation(() => {
+      throw new Error("SecurityError");
+    });
+
+    expect(readCacheEntry("k", schema)).toBeUndefined();
+    expect(() => writeCacheEntry("k", ["a"], 1)).not.toThrow();
+    expect(warn).toHaveBeenCalled();
+  });
 });
