@@ -1,13 +1,14 @@
 "use client";
 
-import Link from "next/link";
 import { usePodcastDetail } from "@/app/hooks/use-podcasts";
 import { useCatalog } from "@/app/providers/CatalogProvider";
-import { formatDate, formatDuration } from "@/lib/podcasts/format";
+import { Breadcrumbs } from "@/app/components/Breadcrumbs";
+import { EpisodeTable } from "@/app/components/EpisodeTable";
+import { PodcastSidebar } from "@/app/components/PodcastSidebar";
 import type { PodcastDetail } from "@/lib/podcasts/schemas";
-import styles from "@/app/page.module.css";
+import styles from "./PodcastView.module.css";
 
-/** Podcast view container: unstyled details and episode list until the designed view lands. */
+/** Podcast view container: sidebar, episode count and the episode table. */
 export function PodcastView({
   podcastId,
   initialDetail,
@@ -16,31 +17,48 @@ export function PodcastView({
   initialDetail?: PodcastDetail;
 }) {
   const { podcasts } = useCatalog();
-  const { data: detail } = usePodcastDetail(podcastId, initialDetail);
-  const podcast = podcasts?.find((candidate) => candidate.id === podcastId);
+  const { data: detail, status } = usePodcastDetail(podcastId, initialDetail);
+  const catalogEntry = podcasts?.find((candidate) => candidate.id === podcastId);
+
+  // The catalog is the primary source; the detail covers podcasts outside the top 100.
+  const sidebar = {
+    title: catalogEntry?.title || detail?.title || `Podcast ${podcastId}`,
+    author: catalogEntry?.author || detail?.author || "",
+    image: catalogEntry?.image || detail?.image || "",
+    description: catalogEntry?.summary ?? "",
+  };
 
   return (
-    <main className={styles.main}>
-      <h1>{podcast?.title ?? `Podcast ${podcastId}`}</h1>
-      {podcast && (
-        <>
-          <p>by {podcast.author}</p>
-          <p>{podcast.summary}</p>
-        </>
-      )}
-      {detail && (
-        <>
-          <h2>Episodes: {detail.episodeCount}</h2>
-          <ul>
-            {detail.episodes.map((episode) => (
-              <li key={episode.id}>
-                <Link href={`/podcast/${podcastId}/episode/${episode.id}`}>{episode.title}</Link>{" "}
-                {formatDate(episode.releaseDate)} {formatDuration(episode.durationMs)}
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
+    <main className={styles.layout}>
+      <div className={styles.breadcrumbs}>
+        <Breadcrumbs items={[{ label: "Podcasts", href: "/" }, { label: sidebar.title }]} />
+      </div>
+      <div className={styles.sidebar}>
+        <PodcastSidebar {...sidebar} />
+      </div>
+      <section className={styles.episodes} aria-label="Episodes">
+        {status === "loading" && (
+          <p role="status" className={styles.message}>
+            Loading episodes…
+          </p>
+        )}
+        {detail && (
+          <>
+            <h2 className={styles.count}>Episodes: {detail.episodeCount}</h2>
+            {detail.episodeCount > detail.episodes.length && detail.episodes.length > 0 && (
+              <p className={styles.note}>Showing the {detail.episodes.length} most recent.</p>
+            )}
+          </>
+        )}
+        {status !== "loading" && (detail?.episodes.length ?? 0) === 0 && (
+          <p role="status" className={styles.message}>
+            No episodes available.
+          </p>
+        )}
+        {detail && detail.episodes.length > 0 && (
+          <EpisodeTable podcastId={podcastId} episodes={detail.episodes} />
+        )}
+      </section>
     </main>
   );
 }

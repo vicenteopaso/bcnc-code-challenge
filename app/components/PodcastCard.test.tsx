@@ -29,11 +29,19 @@ describe("PodcastCard", () => {
     const { container } = render(<PodcastCard podcast={podcast} />);
 
     const image = container.querySelector("img");
-    expect(image).toHaveAttribute("src", "https://example.test/a.jpg");
+    // next/image serves the artwork through its optimizer, passing the original URL along.
+    expect(image?.getAttribute("src")).toContain(encodeURIComponent("https://example.test/a.jpg"));
     expect(image).toHaveAttribute("alt", "");
     expect(image).toHaveAttribute("width", "200");
     expect(image).toHaveAttribute("height", "200");
     expect(image).toHaveAttribute("loading", "lazy");
+  });
+
+  it("renders an empty placeholder instead of an image when there is no artwork", () => {
+    const { container } = render(<PodcastCard podcast={{ ...podcast, image: "" }} />);
+
+    expect(container.querySelector("img")).toBeNull();
+    expect(screen.getByRole("link", { name: "Alpha Radio" })).toBeInTheDocument();
   });
 
   it("loads the artwork immediately when eager", () => {

@@ -27,7 +27,7 @@ One podcast in the home grid: artwork, title and author. Use it for podcast list
 - **Role / semantics:** an `article` with one real link (the title). The link's pseudo-element stretches its hit area over the card, so the link name is exactly the title.
 - **Keyboard:** `Tab` reaches the link; `Enter` follows it.
 - **Focus:** the focus ring is drawn around the artwork when the link has `:focus-visible`.
-- **Screen reader:** artwork has `alt=""` because the title is adjacent text; the author is a paragraph.
+- **Screen reader:** artwork (`next/image`) has `alt=""` because the title is adjacent text; the author is a paragraph. A podcast without artwork shows an empty `aria-hidden` placeholder.
 - **Contrast / motion:** text uses `--color-text` and `--color-text-muted`; the hover lift is disabled under `prefers-reduced-motion` through the motion tokens.
 
 ## Design tokens

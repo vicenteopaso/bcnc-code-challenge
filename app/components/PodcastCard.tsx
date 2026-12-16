@@ -1,8 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Podcast } from "@/lib/podcasts/schemas";
 import styles from "./PodcastCard.module.css";
 
 const ARTWORK_SIZE = 200;
+/** Rendered width: the grid column on wide screens, the viewport minus page padding on narrow ones. */
+const ARTWORK_SIZES = "(min-width: 48rem) 13rem, calc(100vw - 3rem)";
 
 interface PodcastCardProps {
   podcast: Podcast;
@@ -17,16 +20,20 @@ interface PodcastCardProps {
 export function PodcastCard({ podcast, eager = false }: PodcastCardProps) {
   return (
     <article className={styles.card}>
-      {/* Decorative: the title is the adjacent text, so the image has an empty alt (REQ-0003-06). */}
-      {/* eslint-disable-next-line @next/next/no-img-element -- ADR-0011: plain img, no image proxy */}
-      <img
-        className={styles.artwork}
-        src={podcast.image}
-        alt=""
-        width={ARTWORK_SIZE}
-        height={ARTWORK_SIZE}
-        loading={eager ? "eager" : "lazy"}
-      />
+      {podcast.image ? (
+        // Decorative: the title is the adjacent text, so the image has an empty alt (REQ-0003-06).
+        <Image
+          className={styles.artwork}
+          src={podcast.image}
+          alt=""
+          width={ARTWORK_SIZE}
+          height={ARTWORK_SIZE}
+          sizes={ARTWORK_SIZES}
+          loading={eager ? "eager" : "lazy"}
+        />
+      ) : (
+        <span className={styles.artwork} aria-hidden="true" />
+      )}
       <Link href={`/podcast/${podcast.id}`} className={styles.link}>
         {podcast.title}
       </Link>

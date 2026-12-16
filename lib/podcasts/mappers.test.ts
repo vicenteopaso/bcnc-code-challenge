@@ -40,7 +40,14 @@ describe("parseTopPodcasts", () => {
   });
 });
 
-const podcastResult = { wrapperType: "track", kind: "podcast", trackCount: 66 };
+const podcastResult = {
+  wrapperType: "track",
+  kind: "podcast",
+  trackCount: 66,
+  collectionName: "Song Exploder",
+  artistName: "Hrishikesh Hirway",
+  artworkUrl600: "https://example.com/600.jpg",
+};
 const episodeResult = {
   wrapperType: "podcastEpisode",
   trackId: 1000807596830,
@@ -56,6 +63,9 @@ describe("parsePodcastDetail", () => {
     expect(parsePodcastDetail({ results: [podcastResult, episodeResult] }, "42")).toEqual({
       id: "42",
       episodeCount: 66,
+      title: "Song Exploder",
+      author: "Hrishikesh Hirway",
+      image: "https://example.com/600.jpg",
       episodes: [
         {
           id: "1000807596830",
@@ -67,6 +77,15 @@ describe("parsePodcastDetail", () => {
         },
       ],
     });
+  });
+
+  // REQ-0004-06
+  it("defaults the podcast name, author and artwork when the lookup omits them", () => {
+    const detail = parsePodcastDetail(
+      { results: [{ wrapperType: "track", kind: "podcast", trackCount: 1 }] },
+      "42",
+    );
+    expect(detail).toMatchObject({ title: "", author: "", image: "" });
   });
 
   it("coerces a string trackCount and defaults a missing description", () => {

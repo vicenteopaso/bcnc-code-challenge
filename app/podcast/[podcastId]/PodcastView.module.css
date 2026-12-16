@@ -1,0 +1,47 @@
+.layout {
+  display: grid;
+  gap: var(--space-8) var(--space-12);
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0 auto;
+  max-width: var(--content-max-width);
+  padding: var(--space-12) var(--space-6) var(--space-16);
+}
+
+.breadcrumbs {
+  grid-column: 1 / -1;
+}
+
+.sidebar {
+  max-width: 18rem;
+}
+
+.count {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  margin: 0 0 var(--space-1);
+}
+
+.note,
+.message {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  margin: 0 0 var(--space-4);
+}
+
+.message {
+  font-size: var(--text-base);
+}
+
+/* Custom properties cannot be used in media queries, so the breakpoint is literal. */
+@media (min-width: 48rem) {
+  .layout {
+    grid-template-columns: 17rem minmax(0, 1fr);
+  }
+
+  .sidebar {
+    align-self: start;
+    position: sticky;
+    top: var(--space-6);
+  }
+}

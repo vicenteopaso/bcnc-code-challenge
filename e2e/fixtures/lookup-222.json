@@ -5,7 +5,10 @@
       "wrapperType": "track",
       "kind": "podcast",
       "collectionId": 222,
-      "trackCount": 1
+      "trackCount": 1,
+      "collectionName": "Beta Beats",
+      "artistName": "Ben",
+      "artworkUrl600": "http://localhost:3101/art/222-600.png"
     },
     {
       "wrapperType": "podcastEpisode",

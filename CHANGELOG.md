@@ -4,6 +4,21 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-16
+
+### Added
+
+- Podcast view: sidebar (artwork, title, author, description), "Episodes: N" count and an episode table with title link, date and duration ([SPEC-0004](./docs/specs/0004-podcast-view/spec.md)).
+- `PodcastSidebar` and `EpisodeTable` components with docs and tests; loading, empty and "showing the most recent" states.
+- Podcasts outside the top 100 render a full sidebar from the lookup response (`title`, `author`, `image`).
+
+- `Breadcrumbs` component and a "Podcasts › {title}" trail on the podcast view, so there is a visible way back to the list.
+
+### Changed
+
+- Podcast artwork uses `next/image` (Apple's CDN allowed in `next.config.mjs`) instead of `<img>`; the e2e server now builds with the fixture URL so fixture artwork can be optimized.
+- The podcast detail cache key moved to `podcaster:podcast:<id>:v2`; old entries are ignored.
+
 ## [0.4.0] - 2026-12-16
 
 ### Added

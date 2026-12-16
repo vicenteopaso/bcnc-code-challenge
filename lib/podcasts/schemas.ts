@@ -30,6 +30,10 @@ export const podcastDetailSchema = z.object({
   id: z.string(),
   /** The podcast's total episode count; can exceed `episodes.length` (API cap). */
   episodeCount: z.number(),
+  /** Podcast name, author and artwork from the lookup, for podcasts outside the top 100. */
+  title: z.string(),
+  author: z.string(),
+  image: z.string(),
   episodes: z.array(episodeSchema),
 });
 export type PodcastDetail = z.infer<typeof podcastDetailSchema>;
@@ -57,6 +61,9 @@ export const lookupResponseSchema = z.object({ results: z.array(z.unknown()) });
 export const lookupPodcastSchema = z.object({
   kind: z.literal("podcast"),
   trackCount: z.coerce.number(),
+  collectionName: z.string().optional(),
+  artistName: z.string().optional(),
+  artworkUrl600: z.string().optional(),
 });
 
 export const lookupEpisodeSchema = z.object({

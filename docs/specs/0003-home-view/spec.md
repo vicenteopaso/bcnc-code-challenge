@@ -22,7 +22,7 @@ The home route lists podcasts as a plain bulleted list. The challenge requires a
 **Non-goals**
 
 - Podcast and episode views (steps 5–6) and the navigation indicator (step 7).
-- Dark mode, URL-synced filter text, and `next/image`.
+- Dark mode and URL-synced filter text.
 
 ## 3. User stories
 
@@ -40,7 +40,7 @@ The home route lists podcasts as a plain bulleted list. The challenge requires a
 - REQ-0003-03: A counter next to the input MUST show the number of visible podcasts (100 when the filter is empty).
 - REQ-0003-04: When no podcast matches, the view MUST say so in an `aria-live` region.
 - REQ-0003-05: The grid MUST adapt from one column on narrow screens to four or more on wide screens without horizontal scrolling.
-- REQ-0003-06: Artwork MUST use `<img>` with explicit dimensions, lazy loading below the fold and empty `alt` (the title is adjacent text).
+- REQ-0003-06: Artwork MUST use `next/image` (revised in SPEC-0004; Forbidden Patterns require the framework `Image`) with explicit dimensions, lazy loading below the fold and empty `alt` (the title is adjacent text); a podcast without artwork shows an empty placeholder.
 - REQ-0003-07: Styling MUST use only tokens from `styles/tokens.css`; text colours MUST meet 4.5:1; transitions MUST be disabled under `prefers-reduced-motion`.
 - REQ-0003-08: Following a card MUST NOT reload the document (kept from SPEC-0002).
 
@@ -64,7 +64,7 @@ The home route lists podcasts as a plain bulleted list. The challenge requires a
 
 ## 7. Open questions
 
-None. Decided: no new dependencies, `<img>` over `next/image`, counter shows the filtered count, design per ADR-0011.
+None. Decided: no new dependencies, `next/image` (first `<img>`, revised in step 5), counter shows the filtered count, design per ADR-0011.
 
 ## 8. Matrix updates
 

@@ -9,6 +9,9 @@ vi.mock("@/app/server-data", () => ({ loadPodcastDetail }));
 const detail: PodcastDetail = {
   id: "111",
   episodeCount: 1,
+  title: "Alpha Radio",
+  author: "Ana",
+  image: "",
   episodes: [
     { id: "5001", title: "Episode One", releaseDate: "2016-03-01T08:00:00Z", description: "" },
   ],

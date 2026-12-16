@@ -17,4 +17,24 @@ test.describe("home view", () => {
     await expect(page.getByRole("link", { name: "Podcaster" })).toHaveAttribute("href", "/");
     expect(problems).toEqual([]);
   });
+
+  // REQ-0003-06: artwork goes through the Next.js image optimizer and must actually load.
+  test("loads the artwork through the image optimizer", async ({ page }) => {
+    await page.goto("/");
+
+    const images = page.locator("img");
+    await expect(images).toHaveCount(3);
+    await expect
+      .poll(() =>
+        images.evaluateAll((nodes) =>
+          nodes.every((node) => {
+            const image = node as HTMLImageElement;
+            return (
+              image.complete && image.naturalWidth > 0 && image.currentSrc.includes("/_next/image")
+            );
+          }),
+        ),
+      )
+      .toBe(true);
+  });
 });

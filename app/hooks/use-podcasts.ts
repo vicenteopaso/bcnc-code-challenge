@@ -25,7 +25,7 @@ export function usePodcastDetail(
   initialData?: PodcastDetail,
 ): CachedResource<PodcastDetail> {
   return useCachedResource({
-    key: `podcaster:podcast:${podcastId}:v1`,
+    key: `podcaster:podcast:${podcastId}:v2`,
     schema: podcastDetailSchema,
     load: () => fetchPodcastDetail(podcastId),
     initialData,
