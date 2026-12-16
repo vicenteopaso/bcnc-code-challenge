@@ -7,7 +7,7 @@ Renders third-party HTML (episode descriptions) after sanitizing it. It is the o
 | Location | `app/components/SafeHtml.tsx`   |
 | Type     | Server-compatible               |
 | Status   | stable                          |
-| Spec     | SPEC-0005                       |
+| Spec     | SPEC-0005, SPEC-0009            |
 
 ## Props
 
@@ -28,7 +28,7 @@ Renders third-party HTML (episode descriptions) after sanitizing it. It is the o
 
 ## Accessibility
 
-Descriptions keep real links and paragraphs; text uses `--color-text` and links `--color-accent`.
+Descriptions keep real links and paragraphs; a plain-text description (no block markup) keeps its paragraphs too, because `paragraphsFromLineBreaks` (`lib/text.ts`) turns blank lines into `p` and single line breaks into `br` before sanitizing (REQ-0009-04); text uses `--color-text` and links `--color-accent`.
 
 ## Design tokens
 

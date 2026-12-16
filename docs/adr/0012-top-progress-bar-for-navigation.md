@@ -1,8 +1,8 @@
-# ADR-0012: A top progress bar for navigation, not a top-right indicator
+# ADR-0012: A progress bar for navigation, not a top-right indicator
 
 |                |                                                                        |
 | -------------- | ---------------------------------------------------------------------- |
-| **Status**     | Accepted                                                               |
+| **Status**     | Accepted; placement amended by ADR-0013                                |
 | **Date**       | 2026-12-16                                                             |
 | **Deciders**   | Vicente Opaso                                                          |
 | **Area**       | Frontend · UX                                                          |
@@ -10,7 +10,7 @@
 
 ## Context and problem statement
 
-The challenge says that, while the app is navigating between views, a loading indicator must appear in the **upper right corner** of the header. The owner prefers a different presentation and decided, knowingly, to depart from that wording.
+The challenge's "Cabecera" section says that, every time a client-side navigation starts, a visual indicator must appear in the **upper right corner of the page** ("en la esquina superior derecha de la página") and disappear when the transition to the new view ends. The owner prefers a different presentation and decided, knowingly, to depart from that wording.
 
 ## Decision drivers
 
@@ -21,11 +21,13 @@ The challenge says that, while the app is navigating between views, a loading in
 ## Considered options
 
 1. **A small spinner in the header's top-right corner** (the challenge's wording).
-2. **A thin progress bar along the top edge of the page**, shown while a navigation is pending.
+2. **A thin progress bar across the full width**, shown while a navigation is pending.
 
 ## Decision
 
-**Chosen option:** "Thin top progress bar". This is an **intentional deviation from the challenge text**, taken by the owner, not an oversight.
+**Chosen option:** "Thin progress bar". This is an **intentional deviation from the challenge text**, taken by the owner, not an oversight.
+
+> **Amended by [ADR-0013](./0013-violet-accent-sticky-header-and-squarer-controls.md):** the bar first ran along the top edge of the page. It is now the sticky header's bottom divider: a 1px line while idle that thickens to 3px with a sweeping accent segment while a navigation is pending, so it is visible at any scroll position. The reasons below still hold.
 
 Reasons recorded for the decision:
 
@@ -56,4 +58,4 @@ What stays the same: the indicator belongs to the header, appears when a navigat
 
 ## Follow-ups
 
-- [ ] (step 8) README "design decisions" explains the deviation in step 8
+- [x] (step 8) README "design decisions" explains the deviation
