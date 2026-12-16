@@ -28,3 +28,4 @@ The process is defined in [`../SDD_GUIDE.md`](../SDD_GUIDE.md). Start a new spec
 | 0002 | [Data layer, one-day cache and routing skeleton](./0002-data-layer-and-cache/spec.md) | implemented | 2 | ADR-0010 |
 | 0003 | [Home view with filter and counter](./0003-home-view/spec.md) | implemented | 2 | ADR-0011 |
 | 0004 | [Podcast view with sidebar and episode list](./0004-podcast-view/spec.md) | implemented | 2 | ADR-0011 |
+| 0005 | [Episode view with sanitized description and audio player](./0005-episode-view/spec.md) | draft | 2 | ADR-0009 |
