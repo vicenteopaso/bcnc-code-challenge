@@ -4,7 +4,8 @@ import nextTypescript from "eslint-config-next/typescript";
 
 /**
  * Layer contract from sdd.yaml (standards.architecture.layers):
- *   ui     app/components  may import domain; not infra
+ *   ui     app/components  may import domain; not infra, hooks or providers
+ *   state  app/hooks, app/providers  may import domain and infra; not UI (ADR-0010)
  *   domain lib             pure: no React, Next, UI or infra
  *   infra  lib/infra       may import domain; not UI
  * Patterns cover both the "@/" alias and relative paths.
@@ -14,6 +15,25 @@ const restrict = (message, ...groups) => ({
 });
 
 const UI = ["@/app/*", "**/app/components/*", "**/app/components"];
+const STATE = [
+  "@/app/hooks",
+  "@/app/hooks/*",
+  "@/app/providers",
+  "@/app/providers/*",
+  "**/app/hooks",
+  "**/app/hooks/*",
+  "**/app/providers",
+  "**/app/providers/*",
+  "../hooks/*",
+  "../providers/*",
+];
+const UI_ONLY = [
+  "@/app/components",
+  "@/app/components/*",
+  "**/app/components",
+  "**/app/components/*",
+  "../components/*",
+];
 const INFRA = ["@/lib/infra", "@/lib/infra/*", "**/lib/infra", "**/lib/infra/*"];
 // Relative imports from inside lib/ (siblings and parents) that reach the infra folder.
 const INFRA_FROM_LIB = [...INFRA, "./infra", "./infra/*", "../infra", "../infra/*"];
@@ -41,7 +61,16 @@ export default defineConfig([
   {
     // UI layer: no I/O adapters.
     files: ["app/components/**/*.{ts,tsx}"],
-    rules: restrict("The UI layer must not import the infra layer (sdd.yaml layers).", INFRA),
+    rules: restrict(
+      "The UI layer must not import the infra, hooks or providers layers (sdd.yaml layers).",
+      INFRA,
+      STATE,
+    ),
+  },
+  {
+    // State layer (hooks and providers): domain and infra only, never UI.
+    files: ["app/hooks/**/*.{ts,tsx}", "app/providers/**/*.{ts,tsx}"],
+    rules: restrict("The state layer must not import UI components (sdd.yaml layers).", UI_ONLY),
   },
   {
     // Domain layer: pure, no framework, UI or infra.
