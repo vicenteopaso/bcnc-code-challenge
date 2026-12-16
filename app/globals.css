@@ -4,6 +4,11 @@
   box-sizing: border-box;
 }
 
+html {
+  /* Keep focused elements and anchors out from under the sticky header. */
+  scroll-padding-top: var(--header-height);
+}
+
 body {
   margin: 0;
   background: var(--color-bg);
@@ -21,6 +26,10 @@ h3 {
 
 a {
   color: var(--color-accent);
+}
+
+a:hover {
+  color: var(--color-accent-hover);
 }
 
 :focus-visible {

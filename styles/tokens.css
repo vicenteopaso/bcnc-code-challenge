@@ -6,10 +6,14 @@
   --color-surface: #f5f5f7;
   --color-text: #1a1a1a;
   --color-text-muted: #6b6b70;
-  --color-accent: #0a5bd3;
+  /* Electric violet (ADR-0013): 6.49:1 on bg, 5.96:1 on surface. */
+  --color-accent: #5b35f2;
+  --color-accent-hover: #4521d1;
+  --color-accent-soft: #efebff;
   --color-border: #e8e8ec;
   --color-control-border: #8e8e93;
-  --color-focus: #0a5bd3;
+  --color-focus: #5b35f2;
+  --color-header-bg: rgb(255 255 255 / 85%);
 
   /* Typography: the generic system family, no font download */
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -37,11 +41,11 @@
 
   /* Layout */
   --content-max-width: 75rem;
+  --header-height: 3.5rem;
 
   /* Shape and elevation */
   --radius-sm: 0.5rem;
   --radius-md: 0.875rem;
-  --radius-full: 999px;
   --shadow-soft: 0 1px 2px rgb(0 0 0 / 6%), 0 4px 12px rgb(0 0 0 / 6%);
   --shadow-lift: 0 2px 4px rgb(0 0 0 / 8%), 0 12px 28px rgb(0 0 0 / 10%);
 
