@@ -14,7 +14,7 @@ Built in tagged steps, one pull request per step ([ADR-0007](./docs/adr/0007-mer
 | 4    | `v0.4.0` | Home view: card grid, instant filter and counter                                  | Done    |
 | 5    | `v0.5.0` | Podcast view: sidebar, episode count and episode table, `next/image`, breadcrumb  | Done    |
 | 6    | `v0.6.0` | Episode view: sanitized HTML description and native audio player                  | Done    |
-| 7    | —        | Header navigation indicator                                                       | Pending |
+| 7    | `v0.7.0` | Header navigation indicator: a top progress bar (deliberate deviation, ADR-0012)  | Done    |
 | 8    | —        | Full README, Vercel deployment and the final requirements checklist               | Pending |
 
 ## What this is
@@ -35,7 +35,7 @@ Stack: Next.js App Router (server-rendered first load, client-side navigation), 
 | [0009](./docs/adr/0009-sanitize-episode-html-in-one-helper.md) | Sanitize episode HTML in one helper |
 | [0010](./docs/adr/0010-two-tier-cache-and-hooks-layer.md) | Two-tier one-day cache and a hooks layer |
 | [0011](./docs/adr/0011-minimalist-visual-design-language.md) | Minimalist visual design language, not the mockups |
-
+| [0012](./docs/adr/0012-top-progress-bar-for-navigation.md) | A top progress bar for navigation, a deliberate deviation from "upper right corner" |
 ## How it works
 
 ```text

@@ -4,6 +4,19 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-16
+
+### Added
+
+- Navigation indicator: a thin top progress bar in the header, with a polite "Loading page" status, shown while a link navigation is pending ([SPEC-0006](./docs/specs/0006-navigation-indicator/spec.md)).
+- `NavLink` (the single link component), a pending-navigation store in `lib/navigation-status.ts` and the `useNavigationPending` hook.
+- Lint rule: `next/link` can only be imported by `NavLink`.
+
+### Changed
+
+- **Intentional deviation from the challenge text:** a top progress bar instead of an indicator in the upper right corner, decided by the owner ([ADR-0012](./docs/adr/0012-top-progress-bar-for-navigation.md)).
+- All internal links use `NavLink`; the header gained an `indicator` slot.
+
 ## [0.6.0] - 2026-12-16
 
 ### Added

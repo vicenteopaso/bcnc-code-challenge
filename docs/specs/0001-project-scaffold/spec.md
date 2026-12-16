@@ -83,7 +83,7 @@ None. Decided: defer `sanitize-html` and `zod` to the step that uses them; place
 | Client cache, refetch only after one day (list and podcast detail) (Guide 14) | Step 3 ([SPEC-0002](../0002-data-layer-and-cache/spec.md)) |
 | Podcast sidebar and episode list (title, date, duration, count) | Step 5 ([SPEC-0004](../0004-podcast-view/spec.md)) |
 | Episode view: sidebar links, sanitized HTML description, native audio player | Step 6 ([SPEC-0005](../0005-episode-view/spec.md), ADR-0009) |
-| Header: title links home; loading indicator top right during navigation | Step 7                                     |
+| Header: title links home; loading indicator top right during navigation | Step 7 ([SPEC-0006](../0006-navigation-indicator/spec.md)); a top progress bar by owner decision ([ADR-0012](../../adr/0012-top-progress-bar-for-navigation.md)) |
 | allorigins proxy for CORS                                      | Not needed: iTunes sends CORS headers ([ADR-0010](../../adr/0010-two-tier-cache-and-hooks-layer.md)) |
 | Errors only in the console with message and trace; clean console (Guide 5) | **This step** (helper, lint, e2e); each later step |
 | Desktop Chrome only                                            | All steps (e2e on Chromium)                |

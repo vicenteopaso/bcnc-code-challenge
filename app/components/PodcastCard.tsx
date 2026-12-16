@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { NavLink } from "./NavLink";
 import type { Podcast } from "@/lib/podcasts/schemas";
 import styles from "./PodcastCard.module.css";
 
@@ -34,9 +34,9 @@ export function PodcastCard({ podcast, eager = false }: PodcastCardProps) {
       ) : (
         <span className={styles.artwork} aria-hidden="true" />
       )}
-      <Link href={`/podcast/${podcast.id}`} className={styles.link}>
+      <NavLink href={`/podcast/${podcast.id}`} className={styles.link}>
         {podcast.title}
-      </Link>
+      </NavLink>
       <p className={styles.author}>{podcast.author}</p>
     </article>
   );

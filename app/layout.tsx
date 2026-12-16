@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Header } from "./components/Header";
+import { NavigationStatus } from "./NavigationStatus";
 import { CatalogProvider } from "./providers/CatalogProvider";
 import { loadTopPodcasts } from "./server-data";
 import "../styles/tokens.css";
@@ -21,7 +22,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     <html lang="en">
       <body>
         <CatalogProvider initialPodcasts={podcasts}>
-          <Header />
+          <Header indicator={<NavigationStatus />} />
           {children}
         </CatalogProvider>
       </body>

@@ -18,6 +18,8 @@ One-off page-private components do not need a doc.
 | `FilterBar` | Search field with a live result count | [FilterBar](./FilterBar.md) |
 | `PodcastSidebar` | Podcast artwork, title, author and description | [PodcastSidebar](./PodcastSidebar.md) |
 | `Breadcrumbs` | Trail back through the views | [Breadcrumbs](./Breadcrumbs.md) |
+| `NavLink` | The one link component; reports pending navigation | [NavLink](./NavLink.md) |
+| `NavigationIndicator` | Top progress bar while a navigation is pending | [NavigationIndicator](./NavigationIndicator.md) |
 | `SafeHtml` | The only place raw HTML is rendered, after sanitizing | [SafeHtml](./SafeHtml.md) |
 | `EpisodeTable` | Episodes with title link, date and duration | [EpisodeTable](./EpisodeTable.md) |
 

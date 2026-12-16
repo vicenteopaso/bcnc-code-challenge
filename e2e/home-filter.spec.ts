@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 test.describe("home filter", () => {
   test("filters on every keystroke and updates the counter (AC-0003-01, -02)", async ({ page }) => {
     await page.goto("/");
-    const counter = page.getByRole("status");
+    const counter = page.getByRole("main").getByRole("status");
     const filter = page.getByRole("searchbox", { name: "Filter podcasts" });
 
     await expect(counter).toHaveText("3 podcasts");

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { NavLink } from "./NavLink";
 import styles from "./PodcastSidebar.module.css";
 
 const ARTWORK_SIZE = 240;
@@ -36,10 +36,10 @@ export function PodcastSidebar({ title, author, image, description, href }: Podc
   return (
     <aside className={styles.sidebar} aria-label="About this podcast">
       {href ? (
-        <Link href={href} className={styles.link}>
+        <NavLink href={href} className={styles.link}>
           {artwork}
           <span className={styles.title}>{title}</span>
-        </Link>
+        </NavLink>
       ) : (
         <>
           {artwork}

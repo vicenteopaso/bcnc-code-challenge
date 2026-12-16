@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { usePodcastDetail, usePodcastSidebarData } from "@/app/hooks/use-podcasts";
+import { NavLink } from "@/app/components/NavLink";
 import { Breadcrumbs } from "@/app/components/Breadcrumbs";
 import { PodcastSidebar } from "@/app/components/PodcastSidebar";
 import { SafeHtml } from "@/app/components/SafeHtml";
@@ -78,7 +78,7 @@ export function EpisodeView({
           <>
             <h1 className={styles.title}>Episode not found.</h1>
             <p className={styles.message}>
-              <Link href={podcastHref}>Back to {sidebar.title}</Link>
+              <NavLink href={podcastHref}>Back to {sidebar.title}</NavLink>
             </p>
           </>
         )}
