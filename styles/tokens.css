@@ -1,0 +1,33 @@
+/* Design tokens: the single source of names and values (ADR-0005, docs/DESIGN_SYSTEM.md).
+   Components reference these custom properties and never hard-code a value. */
+:root {
+  /* Color roles. Text pairs meet WCAG 2.1 AA (4.5:1) on --color-surface and --color-bg. */
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-text: #333333;
+  --color-text-muted: #666666;
+  --color-accent: #337ab7;
+  --color-border: #e5e5e5;
+  --color-focus: #1a5a96;
+
+  /* Typography */
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --line-height-body: 1.5;
+  --line-height-heading: 1.25;
+
+  /* Spacing: 4px base scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  /* Layout */
+  --content-max-width: 75rem;
+  --radius-sm: 0.25rem;
+}
