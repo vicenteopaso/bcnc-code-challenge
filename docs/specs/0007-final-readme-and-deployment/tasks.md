@@ -9,4 +9,4 @@
 - [x] T-04 Wrap-up: **README status table**, changelog `0.8.0`, version, SPEC-0001 matrix _(REQ-0007-06)_
   - Done when: `check-doc-links`, `check-sdd-refs`, `check-version-sync` pass
 - [x] T-05 `pnpm verify`; spec status `implemented`
-- [ ] T-06 Live smoke on the deployed URL (after the owner's Vercel setup) _(AC-0007-03)_
+- [x] T-06 Live smoke on the deployed URL (2026-12-16: 100 podcasts, filter, podcast, episode with audio metadata, no console errors) _(AC-0007-03)_

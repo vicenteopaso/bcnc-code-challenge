@@ -39,7 +39,7 @@ Run `pnpm verify` to re-check what is automated; the e2e and a11y suites need `p
 | Full TypeScript typing (Guide 12) | Done | All | `strict` TypeScript, `pnpm typecheck`; `no-explicit-any` lint |
 | Components from scratch, no UI libraries, Context API (Guide 13, 18) | Done | Steps 3–7 | `app/components/`, `app/providers/CatalogProvider.tsx`; dependencies are only `next`, `react`, `react-dom`, `zod`, `sanitize-html` |
 | SSR (Guide 19) | Done | Steps 2–6 | The layout and routes load data on the server and pass `initialData`; [ADR-0004](./adr/0004-nextjs-ssr-with-client-side-navigation.md) |
-| Deployment (Guide 19) | Done once the owner sets up Vercel | Step 8 | [Deployment](./DEPLOYMENT.md); README links the live URL |
+| Deployment (Guide 19) | Done | Step 8 | Live at <https://bcnc.opa.so>; smoke-tested on 2026-12-16 (see [Deployment](./DEPLOYMENT.md)) |
 | Requirements met exactly (Guide 17, 20) | Done | Step 8 | This checklist; the only departures are the two Deviations above |
 
 ## Beyond the brief

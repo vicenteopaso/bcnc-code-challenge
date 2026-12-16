@@ -4,6 +4,10 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+### Changed
+
+- README and checklist link the live deployment, <https://bcnc.opa.so>; smoke test recorded.
+
 ## [0.8.0] - 2026-12-16
 
 ### Added

@@ -2,7 +2,7 @@
 
 Podcaster: a Next.js single-page app to browse Apple's top 100 music podcasts and play their episodes (BCNC / Inditex front-end technical challenge).
 
-**Live app:** _to be added once the Vercel project is connected, see [Deployment](./docs/DEPLOYMENT.md)._ · **Requirements:** [checklist](./docs/REQUIREMENTS_CHECKLIST.md)
+**Live app:** <https://bcnc.opa.so> (Vercel; see [Deployment](./docs/DEPLOYMENT.md)). · **Requirements:** [checklist](./docs/REQUIREMENTS_CHECKLIST.md)
 
 ## Status
 

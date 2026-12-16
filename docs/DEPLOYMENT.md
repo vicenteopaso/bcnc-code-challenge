@@ -48,6 +48,8 @@ Set in GitHub: **Settings → Secrets and variables → Actions**.
 
 Runtime application variables are set on the platform per environment. See [Configuration](./CONFIGURATION.md).
 
+> **Current state (2026-12-16):** the Vercel project was imported through Vercel's Git integration, so it deploys on every push to `main` and serves <https://bcnc.opa.so>. The CI-driven path below (build in CI, deploy the prebuilt artifact) is not enabled yet: it needs the token, project ID and team ID from steps 3–5, and step 2 (turn off Git-triggered deploys) at the same time, or every push would deploy twice.
+
 ### First-time setup for Podcaster (Vercel, one time, owner only)
 
 The app needs **no environment variables** in any environment, and `ITUNES_API_BASE_URL` must stay unset (it is for the end-to-end tests only).
