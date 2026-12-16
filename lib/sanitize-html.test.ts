@@ -73,3 +73,14 @@ describe("sanitizeHtml", () => {
     expect(sanitizeHtml("<p>a\u00a0b&nbsp;c</p>")).toBe("<p>a b c</p>");
   });
 });
+
+// REQ-0009-04
+describe("sanitizeHtml with plain text", () => {
+  it("keeps the paragraphs of a plain-text description", () => {
+    expect(sanitizeHtml("First.\n\nSecond\nline")).toBe("<p>First.</p><p>Second<br />line</p>");
+  });
+
+  it("still removes unsafe markup after adding paragraphs", () => {
+    expect(sanitizeHtml("Hi\n\n<script>steal()</script>there")).toBe("<p>Hi</p><p>there</p>");
+  });
+});
