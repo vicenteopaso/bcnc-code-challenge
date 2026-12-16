@@ -26,10 +26,23 @@ const SKIP_DIRS = new Set([
   "worktrees",
 ]);
 
+/**
+ * Remove HTML comments, repeating until none are left. A single pass can
+ * rebuild a comment from nested input such as `<!<!-- x -->-- y -->`.
+ */
+export function stripComments(markdown) {
+  let previous;
+  let current = markdown;
+  do {
+    previous = current;
+    current = current.replace(/<!--[\s\S]*?-->/g, "");
+  } while (current !== previous);
+  return current;
+}
+
 /** Remove HTML comments, fenced code blocks, and inline code so sample links are not checked. */
 export function stripCode(markdown) {
-  return markdown
-    .replace(/<!--[\s\S]*?-->/g, "")
+  return stripComments(markdown)
     .replace(/^(```|~~~)[^\n]*\n[\s\S]*?^\1[^\n]*$/gm, "")
     .replace(/`[^`\n]*`/g, "");
 }
