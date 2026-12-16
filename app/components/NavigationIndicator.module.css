@@ -1,0 +1,53 @@
+.root {
+  inset: 0 0 auto 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.bar {
+  height: 2px;
+  opacity: 0;
+  overflow: hidden;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.bar[data-active="true"] {
+  opacity: 1;
+}
+
+.bar::after {
+  animation: slide 1.1s var(--ease-out) infinite;
+  background: var(--color-accent);
+  content: "";
+  display: block;
+  height: 100%;
+  width: 35%;
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(286%);
+  }
+}
+
+/* No motion: show a static bar instead of the sliding one. */
+@media (prefers-reduced-motion: reduce) {
+  .bar::after {
+    animation: none;
+    width: 100%;
+  }
+}
+
+.message {
+  border: 0;
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
