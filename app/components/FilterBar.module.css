@@ -6,12 +6,24 @@
 }
 
 .count {
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-  font-variant-numeric: tabular-nums;
+  display: inline-flex;
 }
 
-.label {
+.badge {
+  background: var(--color-accent);
+  border-radius: var(--radius-sm);
+  color: var(--color-on-accent);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-semibold);
+  line-height: var(--line-height-heading);
+  min-width: 2.25em;
+  padding: var(--space-1) var(--space-2);
+  text-align: center;
+}
+
+.label,
+.visuallyHidden {
   border: 0;
   clip-path: inset(50%);
   height: 1px;

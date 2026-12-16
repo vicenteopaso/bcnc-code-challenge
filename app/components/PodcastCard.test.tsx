@@ -21,7 +21,15 @@ describe("PodcastCard", () => {
       "/podcast/111",
     );
     expect(screen.getAllByRole("link")).toHaveLength(1);
-    expect(screen.getByText("Ana")).toBeInTheDocument();
+    // REQ-0009-02
+    expect(screen.getByText("Author: Ana")).toBeInTheDocument();
+  });
+
+  // REQ-0009-02
+  it("shows no author line when the author is unknown", () => {
+    render(<PodcastCard podcast={{ ...podcast, author: "" }} />);
+
+    expect(screen.queryByText(/Author:/)).not.toBeInTheDocument();
   });
 
   // REQ-0003-06
