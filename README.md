@@ -2,13 +2,24 @@
 
 Podcaster: a Next.js single-page app to browse Apple's top 100 music podcasts and play their episodes (BCNC front-end technical challenge).
 
-> **Using this as a template?** Read [`TEMPLATE_SETUP.md`](./TEMPLATE_SETUP.md) first. It takes about 15 minutes and ends with a repository that has no placeholders left. Delete this notice when done.
+> **Status:** governance set up; application code comes in the next steps. Each step is tagged on `main` (`v0.0.0` is the untouched template clone).
 
 ## What this is
 
-A repository skeleton for building a web application with **spec-driven development (SDD)** — humans and AI agents working from the same written, versioned, machine-checked intent. It ships governance, documentation, CI gates, and agent configuration. It deliberately ships **no application code**, so you choose the stack.
+A solution to the BCNC / Inditex front-end technical challenge, built with **spec-driven development (SDD)**: humans and AI agents work from the same written, versioned, machine-checked intent. The repository started from [web-app-sdd-template](https://github.com/vicenteopaso/web-app-sdd-template) and was adapted to the challenge rules.
 
-The defaults assume a TypeScript web app (Next.js App Router, pnpm, Vitest, Playwright, Tailwind, Vercel). Each default is marked as swappable in [`sdd.yaml`](./sdd.yaml); the governance model does not depend on any of them.
+Stack: Next.js App Router (server-rendered first load, client-side navigation), React with strict TypeScript, Context API, hand-written CSS with custom properties, pnpm, Vitest, Playwright, Vercel.
+
+## Design decisions
+
+| ADR | Decision |
+| --- | -------- |
+| [0004](./docs/adr/0004-nextjs-ssr-with-client-side-navigation.md) | Next.js App Router with server rendering and client-side navigation |
+| [0005](./docs/adr/0005-hand-written-css-without-tailwind.md) | Hand-written CSS with custom properties instead of Tailwind |
+| [0006](./docs/adr/0006-log-errors-to-the-browser-console.md) | Log errors to the browser console through one helper |
+| [0007](./docs/adr/0007-merge-commits-and-a-tag-per-step.md) | Merge commits and one tag per step |
+| [0008](./docs/adr/0008-right-size-quality-gates-for-the-challenge.md) | Right-size quality gates for the challenge |
+| [0009](./docs/adr/0009-sanitize-episode-html-in-one-helper.md) | Sanitize episode HTML in one helper |
 
 ## How it works
 
@@ -27,7 +38,7 @@ Read [`docs/SDD_GUIDE.md`](./docs/SDD_GUIDE.md) for the workflow.
 | --------------------- | ------------------------------------------------------------------------------------------ |
 | Governance            | [Constitution](./docs/CONSTITUTION.md), [`sdd.yaml`](./sdd.yaml) + schema, [ADRs](./docs/adr/README.md), [spec templates](./docs/specs/README.md) |
 | AI-agent setup        | [`AGENTS.md`](./AGENTS.md), [`CLAUDE.md`](./CLAUDE.md), Copilot instructions, [slash commands](./.claude/commands), [AI guardrails](./docs/AI_GUARDRAILS.md), [forbidden patterns](./docs/FORBIDDEN_PATTERNS.md) |
-| Engineering docs      | [Standards](./docs/ENGINEERING_STANDARDS.md), [architecture](./docs/ARCHITECTURE.md), [testing](./docs/TESTING.md), [errors](./docs/ERROR_HANDLING.md), [API patterns](./docs/API_PATTERNS.md), [accessibility](./docs/ACCESSIBILITY.md), [SEO](./docs/SEO_GUIDE.md), [design system](./docs/DESIGN_SYSTEM.md) |
+| Engineering docs      | [Standards](./docs/ENGINEERING_STANDARDS.md), [architecture](./docs/ARCHITECTURE.md), [testing](./docs/TESTING.md), [errors](./docs/ERROR_HANDLING.md), [API patterns](./docs/API_PATTERNS.md), [accessibility](./docs/ACCESSIBILITY.md), [design system](./docs/DESIGN_SYSTEM.md) |
 | Operations docs       | [Configuration](./docs/CONFIGURATION.md), [deployment](./docs/DEPLOYMENT.md), [releases](./docs/RELEASE_PROCESS.md), [observability](./docs/OBSERVABILITY.md), [security](./docs/SECURITY_POLICY.md) |
 | Review                | [Review checklist](./docs/REVIEW_CHECKLIST.md), PR and issue templates                     |
 | Automation            | GitHub Actions (CI, CodeQL, audit, release notes, labels), Dependabot, CODEOWNERS          |
@@ -35,7 +46,7 @@ Read [`docs/SDD_GUIDE.md`](./docs/SDD_GUIDE.md) for the workflow.
 
 The full map is in [`docs/README.md`](./docs/README.md).
 
-## Quick start (after setup)
+## Quick start (once the app is scaffolded)
 
 ```bash
 corepack enable

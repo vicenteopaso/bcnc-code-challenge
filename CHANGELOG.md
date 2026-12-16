@@ -1,18 +1,33 @@
 # Changelog
 
-All notable changes are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to [Semantic Versioning](https://semver.org/).
+All notable changes are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to [Semantic Versioning](https://semver.org/). Each challenge step is one tagged release ([ADR-0007](./docs/adr/0007-merge-commits-and-a-tag-per-step.md)).
 
 ## [Unreleased]
 
-### Added
-
-- Initial governance baseline: Constitution, `sdd.yaml` and schema, ADRs 0001–0003, spec templates, AI guardrails, engineering and operations docs, CI workflows, PR and issue templates, and dependency-free governance scripts.
-
-## [0.1.0] - 2026-01-01
+## [0.1.0] - 2026-12-16
 
 ### Added
 
-- First release of the template.
+- ADRs 0004–0009: Next.js with SSR and client-side navigation, hand-written CSS, console error logging, merge commits with a tag per step, trimmed quality gates, and episode HTML sanitizing.
+- CONSTITUTION-19: errors are logged to the browser console through one helper.
+
+### Changed
+
+- Template placeholders filled in for this project; contact points use GitHub instead of email.
+- `sdd.yaml`: stack (no Tailwind; CSS Modules and custom properties; React Context; `sanitize-html`), external services, coverage thresholds 80/80/75/80, required checks without `lighthouse`.
+- Merge strategy: merge commits instead of squash.
+
+### Removed
+
+- CONSTITUTION-11 and CONSTITUTION-15 retired.
+- Lighthouse CI workflow and budgets, visual regression tests, dark theme, SEO guide, and the template setup guide.
+
+## [0.0.0] - 2026-12-16
+
+### Added
+
+- Untouched clone of web-app-sdd-template.
 
 [Unreleased]: https://github.com/vicenteopaso/bcnc-code-challenge/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/vicenteopaso/bcnc-code-challenge/releases/tag/v0.1.0
+[0.1.0]: https://github.com/vicenteopaso/bcnc-code-challenge/compare/v0.0.0...v0.1.0
+[0.0.0]: https://github.com/vicenteopaso/bcnc-code-challenge/releases/tag/v0.0.0
