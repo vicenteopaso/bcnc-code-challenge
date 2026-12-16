@@ -48,14 +48,14 @@ Set in GitHub: **Settings → Secrets and variables → Actions**.
 
 Runtime application variables are set on the platform per environment. See [Configuration](./CONFIGURATION.md).
 
-> **Current state (2026-12-16):** the Vercel project was imported through Vercel's Git integration, so it deploys on every push to `main` and serves <https://bcnc.opa.so>. The CI-driven path below (build in CI, deploy the prebuilt artifact) is not enabled yet: it needs the token, project ID and team ID from steps 3–5, and step 2 (turn off Git-triggered deploys) at the same time, or every push would deploy twice.
+> **Current state (2026-12-16):** deploys are CI-driven. The `DEPLOY_TOKEN` secret and the `DEPLOY_PROJECT_ID` and `DEPLOY_ORG_ID` variables are set, Vercel's Git-triggered builds are turned off (Ignored Build Step: "Don't build anything"), and a manual run of the Deploy workflow succeeded. A push to `main` deploys to production at <https://bcnc.opa.so>; a pull request deploys a preview. The project was first imported through Vercel's Git integration, which is why step 2 is a setting and not a disconnect.
 
 ### First-time setup for Podcaster (Vercel, one time, owner only)
 
 The app needs **no environment variables** in any environment, and `ITUNES_API_BASE_URL` must stay unset (it is for the end-to-end tests only).
 
 1. **Create the project.** In Vercel, _Add New → Project_, import `vicenteopaso/bcnc-code-challenge`, framework preset _Next.js_, leave build settings and environment variables as they are, and deploy once (or cancel the first build).
-2. **Turn off Git-triggered deploys.** Project → _Settings → Git_ → disable deployments from the Git integration (or set the ignored build step to `exit 0`), so only CI deploys.
+2. **Turn off Git-triggered builds.** Project → _Settings → Build and Deployment → Ignored Build Step_ → Behavior: **Don't build anything** → _Save_. (The _Git_ settings page has no deploy toggle; _Disconnect_ would also remove the PR comments and the repository link, so do not use it.) Deploys made with the CLI and `--prebuilt`, as `deploy.yml` does, are not affected.
 3. **Create a token.** Vercel account → _Settings → Tokens_ → create a token scoped to the team with a short expiry you will renew.
 4. **Find the IDs.** Project → _Settings → General_ → copy the **Project ID**; team → _Settings_ → copy the **Team ID** (for a personal account, the account ID).
 5. **Set them in GitHub** (_Settings → Secrets and variables → Actions_): secret `DEPLOY_TOKEN`, variables `DEPLOY_PROJECT_ID` and `DEPLOY_ORG_ID`. Create the GitHub environments `preview` and `production` if prompted.

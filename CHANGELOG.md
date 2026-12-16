@@ -7,6 +7,7 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 ### Changed
 
 - README and checklist link the live deployment, <https://bcnc.opa.so>; smoke test recorded.
+- Deployment documented as CI-driven: Git-triggered Vercel builds are turned off and the Deploy workflow is enabled.
 
 ## [0.8.0] - 2026-12-16
 
